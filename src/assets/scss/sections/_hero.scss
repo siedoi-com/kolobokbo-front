@@ -1,38 +1,36 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .hero {
     display: flex;
     flex-direction: column;
     align-self: stretch;
     background: var(--color-white);
-    border-bottom: 0.1rem solid var(--color-black);
+    border-block-end: 1px solid var(--color-black);
     position: relative;
     overflow: hidden;
-    gap: 1.2rem;
+    gap: 0.75rem;
 
     @include media.L {
         flex-direction: row;
-        height: 46rem;
+        height: fluid(460, 550, 1024, 1440);
     }
 
     @include media.XL {
         align-content: flex-end;
-        height: 55rem;
     }
 
     &__left {
-        padding: var(--size_64) var(--size_16) var(--size_48);
+        // mobile 64/16/48 → desktop 96/80/64 (inline-end drops at L)
+        padding-block: fluid(64, 96) fluid(48, 64);
+        padding-inline: fluid(16, 80) var(--size_16);
         align-self: stretch;
         position: relative;
-        margin-top: auto;
+        margin-block-start: auto;
 
         @include media.L {
-            padding: var(--size_64) 0 var(--size_64) var(--size_48);
-            margin-top: 0;
-        }
-
-        @include media.XL {
-            padding: var(--size_96) 0 var(--size_64) var(--size_80);
+            padding-inline-end: 0;
+            margin-block-start: 0;
         }
     }
 
@@ -41,24 +39,16 @@
         z-index: 1;
 
         @include media.L {
-            width: 32.5rem;
-        }
-
-        @include media.XL {
-            width: 41.7rem;
+            width: fluid(325, 417, 1024, 1440);
         }
     }
 
     &__title {
-        padding-top: var(--size_24);
-
-        @include media.L {
-            padding-top: 1.5rem;
-        }
+        padding-block-start: fluid(24, 15);
 
         h1 {
             color: var(--color-black);
-            font-size: var(--size_40);
+            font-size: fluid(40, 72);
             font-weight: 900;
             line-height: 1;
             text-transform: uppercase;
@@ -66,49 +56,27 @@
             span {
                 color: var(--color-secondary-accent);
             }
-
-            @include media.L {
-                font-size: var(--size_56);
-            }
-
-            @include media.XL {
-                font-size: var(--size_72);
-            }
         }
 
         p {
-            margin-top: var(--size_15);
+            margin-block-start: fluid(15, 10);
             color: var(--color-black);
-            font-size: var(--size_16);
+            font-size: fluid(16, 18);
             font-weight: 400;
             line-height: normal;
-
-            @include media.L {
-                margin-top: 1.5rem;
-            }
-
-            @include media.XL {
-                font-size: var(--size_18);
-                margin-top: 1rem;
-            }
         }
     }
 
     &__btn {
-        margin-top: var(--size_40);
+        margin-block-start: var(--size_40);
         display: flex;
         align-items: center;
         justify-content: center;
         width: 100%;
 
         @include media.L {
-            width: 26rem;
-            height: var(--size_52);
-        }
-
-        @include media.XL {
-            width: 26rem;
-            height: var(--size_56);
+            width: 16.25rem;
+            height: fluid(52, 56, 1024, 1440);
         }
     }
 
@@ -119,7 +87,7 @@
             display: block;
             position: relative;
             flex-grow: 1;
-            width: 60rem;
+            width: 37.5rem;
         }
 
         @include media.XL {
@@ -128,54 +96,40 @@
     }
 
     &__image-inner {
-        height: 40rem;
+        height: 25rem;
         overflow: hidden;
 
         @include media.L {
             height: 100%;
-            margin-inline-start: 2rem;
-        }
-
-        @include media.XL {
-            margin-inline-start: 25rem;
+            margin-inline-start: fluid(20, 250, 1024, 1440);
         }
     }
 
     &__image-pic {
         width: 100%;
-        height: 48rem;
+        height: 30rem;
         object-fit: cover;
-        object-position: left 0rem bottom 4rem;
+        object-position: left 0 bottom 2.5rem;
         display: block;
 
         @include media.L {
             object-position: center;
-            width: 100%;
-            height: 47rem;
-        }
-
-        @include media.XL {
-            object-position: center;
-            width: 100%;
-            height: 55rem;
+            height: fluid(470, 550, 1024, 1440);
         }
     }
 
     &__blob {
         position: absolute;
         color: var(--color-secondary-accent);
-        bottom: 0;
-        inset-inline-end: 28rem;
+        inset-block-end: 0;
+        inset-inline-end: 17.5rem;
         z-index: 1;
 
         @include media.L {
-            top: 40rem;
-            inset-inline-start: 3rem;
-        }
-
-        @include media.XL {
-            top: 44rem;
-            inset-inline-start: 15rem;
+            inset-block-start: fluid(400, 440, 1024, 1440);
+            inset-inline-start: fluid(30, 150, 1024, 1440);
+            inset-block-end: auto;
+            inset-inline-end: auto;
         }
     }
 }

@@ -1,12 +1,12 @@
 .container {
-    width: 100%;
-    max-width: var(--layout-max);
-    margin-inline: auto;
-    padding-inline: var(--layout-gutter);
+  width: 100%;
+  // Project: --container-max is the outer cap (1440), gutters sit inside — matches prior layout-max.
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
 
-    // Sliders/cards that must flush to the viewport's trailing edge
-    &--bleed-end {
-        padding-inline-end: 0;
-    }
+  // Sliders/cards that must flush to the viewport's trailing edge
+  &--bleed-end {
+    padding-inline-end: 0;
+  }
 }
-// End inner

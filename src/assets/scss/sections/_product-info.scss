@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .product-info {
     display: flex;
@@ -7,67 +8,47 @@
     overflow: hidden;
 
     &__container {
-        padding-block: var(--size_45);
-
-        @include media.L {
-            padding-block: 5rem;
-        }
-
-        @include media.XL {
-            padding-block: 5.6rem 6.8rem;
-        }
+        padding-block: fluid(45, 56) fluid(45, 68);
     }
 
     &__title {
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 950;
         line-height: 1;
         text-transform: uppercase;
         text-align: center;
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-        }
     }
 
     &__content {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: var(--size_32);
-        margin-top: var(--size_32);
+        gap: fluid(32, 48);
+        margin-block-start: fluid(32, 30);
         width: 100%;
 
         @include media.L {
             flex-direction: row;
             align-items: center;
-            gap: var(--size_48);
-            margin-top: var(--size_32);
         }
 
         @include media.XL {
             justify-content: center;
             align-content: center;
-            margin-top: 3rem;
         }
     }
 
     &__text {
         display: flex;
         flex-direction: column;
-        gap: var(--size_22);
+        gap: fluid(22, 40);
         width: 100%;
 
         @include media.L {
             align-items: flex-start;
-            gap: 4rem;
             flex: 1 0 0;
-            min-width: 28rem;
+            min-width: 17.5rem;
         }
 
         @include media.XL {
@@ -84,23 +65,19 @@
         @include media.XL {
             display: flex;
             flex-direction: column;
-            gap: 11rem;
+            gap: 6.875rem;
             align-items: flex-start;
-            height: 32.4rem;
-            min-width: 27.6rem;
+            height: 20.25rem;
+            min-width: 17.25rem;
         }
     }
 
     &__item {
         &:not(:first-child) {
-            margin-top: var(--size_22);
-
-            @include media.L {
-                margin-top: 4rem;
-            }
+            margin-block-start: fluid(22, 40);
 
             @include media.XL {
-                margin-top: 0;
+                margin-block-start: 0;
             }
         }
     }
@@ -112,22 +89,14 @@
 
     &__item-title {
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 18);
         font-weight: 800;
         line-height: 1.4;
-
-        @include media.L {
-            font-size: var(--size_18);
-        }
-
-        @include media.XL {
-            font-size: var(--size_18);
-        }
     }
 
     &__item-underline {
         position: absolute;
-        bottom: calc(0rem - var(--size_8));
+        inset-block-end: calc(0rem - var(--size_8));
         inset-inline-start: 0;
         width: 100%;
         height: var(--size_8);
@@ -135,21 +104,19 @@
         pointer-events: none;
 
         @include media.XL {
-            top: 4rem;
-            bottom: auto;
+            inset-block-start: 2.5rem;
+            inset-block-end: auto;
         }
     }
 
     &__item-desc {
-        margin-top: var(--size_8);
+        margin-block-start: fluid(8, 40);
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 18);
         font-weight: 400;
         line-height: 1.4;
 
         @include media.XL {
-            margin-top: 4rem;
-            font-size: var(--size_18);
             font-weight: 600;
         }
     }
@@ -157,8 +124,8 @@
     &__image-wrap {
         position: relative;
         width: 100%;
-        max-width: 38.6rem;
-        margin: 0 auto;
+        max-width: 24.125rem;
+        margin-inline: auto;
 
         @include media.L {
             max-width: none;
@@ -178,13 +145,8 @@
         object-fit: contain;
 
         @include media.L {
-            width: 53.4rem;
-            margin-inline-start: 10rem;
-        }
-
-        @include media.XL {
-            width: 55rem;
-            margin-inline-start: 8rem;
+            width: fluid(534, 550, 1024, 1440);
+            margin-inline-start: fluid(100, 80, 1024, 1440);
         }
     }
 
@@ -196,17 +158,10 @@
         color: var(--color-blob-vegan);
 
         @include media.L {
-            top: 3.5rem;
-            inset-inline-start: 12rem;
-            width: 51.3rem;
-            height: 50.4rem;
-        }
-
-        @include media.XL {
-            top: 6rem;
-            inset-inline-start: 10rem;
-            width: 51.3rem;
-            height: 50.4rem;
+            inset-block-start: fluid(35, 60, 1024, 1440);
+            inset-inline-start: fluid(120, 100, 1024, 1440);
+            width: 32.0625rem;
+            height: 31.5rem;
         }
     }
 
@@ -217,49 +172,36 @@
         color: var(--color-black);
 
         &--lines {
-            top: 0.9rem;
-            inset-inline-start: 0.7rem;
-            width: 6rem;
-            height: 6rem;
+            inset-block-start: 0.5625rem;
+            inset-inline-start: 0.4375rem;
+            width: 3.75rem;
+            height: 3.75rem;
 
             @include media.L {
-                top: -4.5rem;
-                inset-inline-start: 8rem;
-                width: 6.45rem;
-                height: 13.95rem;
-            }
-
-            @include media.XL {
-                top: -2.5rem;
-                inset-inline-start: 5rem;
-                width: 6.45rem;
-                height: 13.95rem;
+                inset-block-start: fluid(-45, -25, 1024, 1440);
+                inset-inline-start: fluid(80, 50, 1024, 1440);
+                width: 4.0313rem;
+                height: 8.7188rem;
             }
         }
 
         &--highlight {
-            inset-inline-end: -0.6rem;
-            bottom: -2rem;
-            width: 11rem;
-            height: 12.4rem;
+            inset-inline-end: -0.375rem;
+            inset-block-end: -1.25rem;
+            width: 6.875rem;
+            height: 7.75rem;
 
             @include media.L {
-                top: 42rem;
-                inset-inline-start: 47rem;
-                width: 24.7rem;
-                height: 24.7rem;
-            }
-
-            @include media.XL {
-                top: 44rem;
-                inset-inline-start: 44rem;
-                width: 26rem;
-                height: 24.7rem;
+                inset-block-start: fluid(420, 440, 1024, 1440);
+                inset-inline-start: fluid(470, 440, 1024, 1440);
+                inset-block-end: auto;
+                inset-inline-end: auto;
+                width: fluid(247, 260, 1024, 1440);
+                height: 15.4375rem;
             }
         }
     }
 
-    // XL-only selectors
     &__list:first-of-type {
         @include media.XL {
             order: 1;

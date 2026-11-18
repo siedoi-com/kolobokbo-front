@@ -1,18 +1,20 @@
-@use "../global/media";
+@use "../global/functions" as *;
 
+// Static top banner (before-header). Not for the scrolling ticker — that is .running-line.
 .promo-line {
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem 1rem 0.6rem;
+    padding: 0.625rem 0.625rem 0.375rem;
     background: var(--color-black);
     color: var(--color-white);
-    font-size: var(--size_16);
+    font-size: fluid(16, 18);
     font-weight: 500;
     text-transform: uppercase;
     text-align: center;
-    @include media.XL{
-      font-size: var(--size_18);
+
+    &--static {
+        // reserved for compact/fixed tweaks if needed later
     }
- }
+}

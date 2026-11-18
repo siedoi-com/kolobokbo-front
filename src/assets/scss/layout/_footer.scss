@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .footer {
     display: flex;
@@ -10,31 +11,61 @@
         flex-direction: column;
         align-items: center;
         gap: var(--size_32);
-        padding: var(--size_24) var(--size_8);
+        padding-block: fluid(24, 64) var(--size_24);
+        padding-inline: fluid(8, 80);
+
+        @include media.XL {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
     }
 
     &__logo-link {
         display: flex;
+
+        @include media.XL {
+            flex-basis: 100%;
+            justify-content: center;
+        }
     }
 
     &__logo {
-        width: 7.8rem;
-        height: 8rem;
+        width: 4.875rem;
+        height: 5rem;
     }
 
     &__row {
         display: flex;
         gap: var(--size_40);
         width: 100%;
+
+        @include media.L {
+            flex-direction: column;
+            justify-content: start;
+            align-items: start;
+        }
+
+        @include media.XL {
+            align-items: flex-start;
+            gap: var(--size_24);
+            width: auto;
+            margin-block-start: 1.375rem;
+        }
     }
 
     &__menu {
         display: flex;
         flex-direction: column;
-        gap: var(--size_16);
+        gap: fluid(16, 24);
         list-style: none;
         margin: 0;
         padding: 0;
+
+        @include media.L {
+            flex-direction: row;
+        }
     }
 
     &__link {
@@ -42,7 +73,7 @@
         text-decoration: none;
         font-size: var(--size_16);
         font-weight: 700;
-        transition:  var(--transition);
+        transition: var(--transition);
 
         &:hover {
             color: var(--color-secondary-accent);
@@ -52,8 +83,18 @@
     &__contacts {
         display: flex;
         flex-direction: column;
-        gap: var(--size_16);
-        margin-inline-start: 3rem;
+        gap: fluid(16, 70);
+        margin-inline-start: 1.875rem;
+        font-size: fluid(14, 16);
+
+        @include media.L {
+            flex-direction: row;
+            margin-inline-start: 0;
+        }
+
+        @include media.XL {
+            margin-block-start: 1.25rem;
+        }
     }
 
     &__contact-item {
@@ -62,12 +103,22 @@
         gap: var(--size_12);
         color: var(--color-black);
         text-decoration: none;
-        font-size: var(--size_14);
+        font-size: fluid(14, 16);
         font-weight: 600;
-        transition:  var(--transition);
+        transition: var(--transition);
 
         &:hover {
             color: var(--color-secondary-accent);
+        }
+
+        // Non-monotonic gap (12 → 48 → 15) — cannot be a single fluid(); keep steps
+        @include media.L {
+            font-weight: 400;
+            gap: var(--size_48);
+        }
+
+        @include media.XL {
+            gap: 0.9375rem;
         }
     }
 
@@ -82,6 +133,17 @@
         flex-direction: column;
         gap: var(--size_16);
         width: 100%;
+
+        @include media.L {
+            align-items: start;
+            justify-content: space-between;
+        }
+
+        @include media.XL {
+            align-items: flex-start;
+            width: auto;
+            margin-block-start: 1.375rem;
+        }
     }
 
     &__subscribe-title {
@@ -89,40 +151,70 @@
         font-size: var(--size_16);
         font-weight: 800;
         line-height: 1.3;
+
+        @include media.L {
+            width: 33.125rem;
+            flex-shrink: 0;
+        }
     }
 
     &__subscribe-form {
         display: flex;
         flex-direction: column;
         width: 100%;
+
+        @include media.L {
+            flex-direction: row;
+            width: 33.125rem;
+        }
     }
 
     &__subscribe-input {
         width: 100%;
         box-sizing: border-box;
         padding: var(--size_16);
-        border: 0.1rem solid var(--color-black);
+        border: 1px solid var(--color-black);
         background: var(--color-white);
         color: var(--color-black);
         font-size: var(--size_16);
-        font-family: var(--font-secondary);
+        font-family: var(--font-main);
 
         &::placeholder {
             color: var(--color-black);
             opacity: 0.5;
         }
+
+        @include media.L {
+            width: 16.75rem;
+        }
     }
 
     &__subscribe-btn {
         width: 100%;
+
+        @include media.L {
+            width: 16.25rem;
+            height: 3.25rem;
+        }
     }
 
     &__bottom {
         display: flex;
         flex-direction: column;
         gap: var(--size_16);
-        padding: var(--size_24) var(--size_16);
+        padding-block: fluid(24, 16) fluid(24, 16);
+        padding-inline: fluid(16, 80);
         background-color: var(--color-black);
+
+        @include media.L {
+            flex-direction: row;
+            justify-content: space-between;
+            padding-block: var(--size_12);
+        }
+
+        @include media.XL {
+            padding-block: var(--size_16);
+        }
     }
 
     &__bottom-left {
@@ -137,14 +229,14 @@
 
     &__copyright {
         color: var(--color-white);
-        font-size: var(--size_12);
+        font-size: fluid(12, 14);
     }
 
     &__legal-link {
         color: var(--color-white);
         text-decoration: underline;
-        font-size: var(--size_12);
-        transition:  var(--transition);
+        font-size: fluid(12, 14);
+        transition: var(--transition);
 
         &:hover {
             color: var(--color-secondary-accent);
@@ -155,7 +247,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: var(--size_16);
+        gap: fluid(16, 32);
     }
 
     &__payments {
@@ -168,11 +260,19 @@
         width: auto;
 
         &--visa {
-            height: 2.6rem;
+            height: 1.625rem;
+
+            @include media.L {
+                width: 5.125rem;
+            }
         }
 
         &--mastercard {
-            height: 2.6rem;
+            height: 1.625rem;
+
+            @include media.L {
+                width: 2.75rem;
+            }
         }
     }
 
@@ -185,7 +285,7 @@
     &__social-link {
         display: flex;
         color: var(--color-white);
-        transition:  var(--transition);
+        transition: var(--transition);
 
         &:hover {
             color: var(--color-secondary-accent);
@@ -193,149 +293,7 @@
     }
 
     &__social-icon {
-        width: 3.5rem;
-        height: 3.5rem;
-    }
-}
-
-@include media.L {
-    .footer {
-        &__container {
-            padding: var(--size_24) var(--size_48);
-        }
-
-        &__row {
-            flex-direction: column;
-            justify-content: start;
-            align-items: start;
-        }
-
-        &__menu {
-            flex-direction: row;
-            gap: var(--size_24);
-        }
-
-        &__contacts {
-            flex-direction: row;
-            gap: var(--size_32);
-            font-size: var(--size_16);
-            margin: 0;
-        }
-
-        &__contact-item {
-            font-size: var(--size_16);
-            font-weight: 400;
-            gap: var(--size_48);
-        }
-
-        &__subscribe {
-            flex-direction: column;
-            align-items: start;
-            justify-content: space-between;
-        }
-
-        &__subscribe-title {
-            width: 53rem;
-            flex-shrink: 0;
-        }
-
-        &__subscribe-form {
-            flex-direction: row;
-            width: 53rem;
-        }
-
-        &__subscribe-input {
-            width: 26.8rem;
-        }
-
-        &__subscribe-btn {
-            width: 26rem;
-            height: 5.2rem;
-        }
-
-        &__bottom {
-            flex-direction: row;
-            justify-content: space-between;
-            padding: var(--size_12) var(--size_48);
-        }
-
-        &__copyright {
-            font-size: var(--size_14);
-        }
-
-        &__legal-link {
-            font-size: var(--size_14);
-        }
-
-        &__bottom-right {
-            gap: var(--size_32);
-        }
-
-        &__payment-icon {
-            &--visa {
-                height: 2.6rem;
-                width: 8.2rem;
-            }
-
-            &--mastercard {
-                height: 2.6rem;
-                width: 4.4rem;
-            }
-        }
-    }
-}
-
-@include media.XL {
-    .footer {
-        &__container {
-            flex-direction: row;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: var(--size_64) var(--size_80) var(--size_24);
-        }
-
-        &__logo-link {
-            flex-basis: 100%;
-            justify-content: center;
-        }
-
-        &__row {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: var(--size_24);
-            width: auto;
-            margin-top: 2.2rem;
-        }
-
-        &__menu {
-            flex-direction: row;
-        }
-
-        &__contacts {
-            flex-direction: row;
-            margin-top: 2rem;
-            gap: 7rem;
-        }
-
-        &__contact-item {
-            gap: 1.5rem;
-        }
-
-        &__subscribe {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: var(--size_16);
-            width: auto;
-            margin-top: 2.2rem;
-        }
-
-        &__subscribe-form {
-            flex-direction: row;
-        }
-
-        &__bottom {
-            padding: var(--size_16) var(--size_80);
-        }
+        width: 2.1875rem;
+        height: 2.1875rem;
     }
 }

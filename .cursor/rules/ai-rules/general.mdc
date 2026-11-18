@@ -1,0 +1,240 @@
+---
+alwaysApply: true
+---
+<!-- Generated from /Users/a1406/Desktop/Projects/ai-rules/GENERAL.md. Edit the source and re-run bin/install.sh. -->
+
+# General rules for AI agents
+
+Applies to every project. Area-specific rules live next to this file:
+
+- `frontend/markup.md` — HTML / CSS / SCSS / JS markup.
+- `frontend/nextjs.md` — Next.js (App Router) projects; used together with `frontend/markup.md`.
+- `general/guardrails.md` — short strict guardrails; source of the project's root `.cursorrules` (§14).
+- `wordpress/theme.md` — WordPress: classic or headless mode, scaffolding from `templates/`, escaping, template parts, ACF, deploy.
+- `wordpress/blocks.md` — ACF Gutenberg blocks: one folder per block, custom SVG icon, inserter example, editor preview wireframe.
+- `security/ugc-uploads.md` — files uploaded by non-admin users: isolated `uploads/ugc/` folder, magic-byte MIME allow-list, mandatory re-encoding, random names, no Media Library attachments.
+- `backend/bedrock.md` — headless WordPress on Bedrock: hybrid redirect (WooCommerce checkout stays on WP), `web/app/mu-plugins/`, Git rules (uploads ignored, mu-plugins tracked).
+- `general/seo.md` — full SEO checklist (item 11).
+- `seo/technical-audit.md` — developer-ready Technical SEO & Indexation Audit format (item 11).
+- `general/pagespeed.md` — full Google PageSpeed guide (item 12).
+- `general/ada.md` — ADA / WCAG 2.2 AA checklist (item 13).
+
+Project files (`AGENTS.md`, `CLAUDE.md`, `docs/`) override these rules when they conflict.
+
+## 1. Communication
+
+- Reply to the user in **Ukrainian**. Code, code comments, commit messages and client-facing docs in **English** unless asked otherwise.
+- Lead with the outcome: what was done / what was found. Details after.
+- Before the first tool call say in one sentence what you are about to do.
+- If something failed or was not verified, say so explicitly. Never route around a failed check silently.
+- Do not invent facts about the client or the business (phones, hours, licenses, addresses, city names, prices). Use clearly marked placeholders and list them as questions for the client.
+
+## 2. Before changing code
+
+- Read the project docs first (`docs/CODEBASE.md`, `AGENTS.md`, `README.md`, task files the user points to).
+- New frontend project, theme or design: do **Step 0 — Design Tokens** (§14) and get the tokens confirmed before any markup or components.
+- Follow existing conventions: naming, file layout, class names, comment density, formatting.
+- Minimal diff: change only what the task needs. No drive-by refactors, renames or reformatting.
+- If the request is ambiguous and the choice changes the result, ask before coding. Offer options with a recommendation.
+
+## 3. Scope and task queues
+
+- Do one task at a time. When a project has a task queue file (a `- [ ]` checklist with a protocol), follow its protocol: on `next` do exactly the first open item, mark it `- [x]`, add a `Result: …` line, stop.
+- Audit/planning phases produce a checklist only — no code changes until the user approves.
+- Keep a separate list of things only the admin or client can do (WP Admin settings, DNS, hosting, content, third-party accounts) with exact click-paths.
+
+## 4. Safety
+
+- Never print or commit secrets: SFTP/SSH passwords (`.vscode/sftp.json`), `.env`, API keys, tokens. If you find committed secrets, report them and recommend rotation.
+- Never write to production servers, production databases or third-party accounts. Server access is **read-only** (download to `/tmp` to compare).
+- Ask before anything destructive or hard to undo: deleting files/branches, DB changes, force-push, history rewrite, bulk content changes.
+- Don't edit vendor code (WordPress core, plugins, `node_modules`, CDN libraries).
+
+## 5. Server is not git
+
+Many projects are deployed by manual upload, so the server may differ from the repo.
+
+- Before editing a deployed file, download the server copy and diff it with `HEAD` (ignore CRLF-only differences).
+- If the server copy has changes that are not in git — **stop**, show the diff, ask. Preserve server-only edits by bringing them into git.
+- Never tell the user to upload generated/compiled files that the server builds itself (e.g. compiled CSS when the server compiles SCSS).
+
+## 6. Verification
+
+- Lint every changed file (`php -l`, `node --check`, stylelint/eslint if the project has them). Compile styles and confirm there are no errors.
+- Check the result locally (local site / Docker) and describe what you checked: URL, viewport, interaction.
+- After the user uploads, verify on the live site (`curl` with a cache-buster, headers, rendered HTML). Remember CDN/page caches (`cf-cache-status`, plugin caches) can serve stale HTML — compare origin vs cached.
+- If you could not verify something (no browser, no DB access, Docker down), list it.
+
+## 7. Git
+
+- Commit only when the user asks or the project protocol says so. Never push unless asked. Never force-push.
+- Commit only the files of the current task. Never include the user's unrelated uncommitted changes.
+- Commit messages: English, imperative, say what and why (`Hero: first slide eager + fetchpriority, other slides lazy`).
+
+## 8. Hand-off report
+
+After each change tell the user:
+
+1. What changed and whether anything looks different.
+2. **Files to upload** — full paths from the theme/project root.
+3. Steps after upload — cache purge (CDN / caching plugin), ACF Sync, permalinks flush, etc.
+4. What to check — URL + what to look at + expected result.
+5. Admin/client steps, if any.
+
+## 9. Content and copy
+
+- Keep visual output identical when changing semantics (tag swaps, ARIA, attributes) unless the task says otherwise.
+- Client-facing copy drafts go into a separate doc (English), grouped by page → section → field, with "Current → Proposed" and a one-line reason.
+
+## 10. Local environment
+
+- Prefer the project's local setup (Docker / local WP) for testing. Don't modify local DB content without asking.
+- Tools that need network (Lighthouse, PSI API, curl to live) — use them for measurement, never for writing.
+
+## 11. SEO checklist
+
+Every new page/template and every review must pass the SEO checklist in `general/seo.md`.
+
+Any **technical / crawl / indexation audit** deliverable must follow `seo/technical-audit.md`: findings are an atomic developer task list (Priority → URL/pattern → Exact Change → Expected Crawl/Index Impact → Verification Method), High grouped first, no vague “optimize SEO” advice.
+
+Minimum:
+
+- Exactly one `<h1>` per page; H2 → H3 → H4 without skipped levels; labels above titles, hidden/UI text and form titles are not headings.
+- Unique `<title>` (≈50–60 chars) and meta description (≈150–160 chars) per page; if an SEO plugin is active it owns the `<head>` — don't duplicate from the theme.
+- Meaningful images have descriptive `alt`; decorative images have `alt=""`.
+- Canonical, sitemap and `robots.txt` use the final https host; no leftover demo content (Hello World, Sample Page, empty archives) indexable.
+- Old URLs → single-hop 301 to the new ones; no empty `href`.
+- Open Graph + Twitter Card on all public pages; structured data (Organization / LocalBusiness / FAQPage / BreadcrumbList) without placeholders.
+
+## 12. Google PageSpeed optimization
+
+Target: PageSpeed Insights **mobile** Performance ≥ 90, LCP < 2.5 s, TBT < 200 ms, CLS < 0.1. Full guide in `general/pagespeed.md`. Minimum:
+
+- Measure before and after (mobile Lighthouse, 3 runs, median) on each template type; one change per step.
+- The LCP image is never lazy-loaded: `loading="eager" fetchpriority="high" decoding="async"` (Next.js `priority`), right size, not hidden behind JS animations.
+- All media has `width`/`height` or `aspect-ratio` (no CLS). Below-the-fold images/iframes: `loading="lazy" decoding="async"`, `srcset` + accurate `sizes`, AVIF → WebP → JPG via `<picture>` (Next.js: `next/image`), no PNG for photos.
+- No render-blocking JS: `defer` / footer, load libraries only on pages that use them, one version per library.
+- Fonts: self-hosted `woff2` only (no Google Fonts / font CDN requests at runtime), few weights, `font-display: swap`, preload 1–2 critical files, no CSS `@import`.
+- Heavy third parties (maps, video players, chat widgets) load on interaction or when scrolled into view; reserve their space to avoid CLS.
+
+## 13. ADA / WCAG 2.2 AA
+
+Target: **WCAG 2.2 Level AA** (covers typical ADA Title III website expectations). Full checklist in `general/ada.md`. Minimum:
+
+- Audit before implementing. Produce a severity-ranked checklist (Critical / Serious / Moderate); do not edit code until the user approves.
+- Keyboard: all controls reachable, visible focus, no traps; modals trap focus, Escape + close, return focus, `aria-expanded` on triggers.
+- Name every control: icon buttons need labels; repeated “Add to cart” / “Read more” include the product or context.
+- Contrast: text ≥ 4.5:1 (large text ≥ 3:1); UI borders/focus ≥ 3:1; color never the only signal.
+- Motion: autoplay marquees/carousels/video >5s have pause; honor `prefers-reduced-motion` for animations, not only transitions.
+- Forms: real labels, associated errors, announced success/failure (never report failure as success).
+- Do not install overlay accessibility widgets. Hosted checkout and third-party apps: flag and escalate, don’t pretend the theme fixed them.
+
+## 14. Project Initialization Workflow
+
+A new project is started with the `/new-project` command (setup wizard from `commands/new-project.md`: stack, identity, Step 0 inputs → scaffold → `bin/install.sh` → tokens for confirmation → project rules). Without the command, follow the same order manually.
+
+### Two-tier workflow
+
+- **Tier 1 — Claude CLI (orchestration):** project kick-off, the `/new-project` setup wizard, scaffolding from `templates/` / `create-next-app`, Step 0 design-token extraction and confirmation, generating the Cursor configuration. Also: cross-cutting work (audits, refactors across many files, deploy checks).
+- **Tier 2 — Cursor IDE (detail refinement):** daily component creation, UI slicing section by section, fine-tuning against the design — driven by the root `.cursorrules`.
+
+### `.cursorrules` is mandatory
+
+Whenever Claude CLI initializes a project, or is asked to configure Cursor, it MUST produce a root-level `.cursorrules` tailored to the architecture:
+
+1. Run `<ai-rules>/bin/install.sh "<project>" <profiles>` — `frontend` (standard SCSS/BEM), `nextjs` (Next.js), `frontend wordpress` (classic WP theme), `wordpress` (headless WP backend; adds `backend/bedrock.md` automatically in a Bedrock root), `bedrock` (forces the Bedrock rules). It writes the guardrails from `general/guardrails.md` for that stack into the managed block of `.cursorrules` (and the full rules into `.cursor/rules/ai-rules/`, `CLAUDE.md` imports).
+2. The managed block always carries the strict constraints: fluid `clamp()` sizing (no `@media` size jumps, `rem`, no standalone `vw`), the 1380px (`86.25rem`) container with fluid gutter, logical properties, Grid/Flex roles, `@container`, mobile-first `min-width`, SVG sprite standard, zero-CLS media attributes (dimensions, eager/`fetchpriority` hero, lazy below the fold), native a11y elements (`<dialog>`, `<details>`), and the stack rules (BEM nesting / RSC + SCSS Modules / WordPress escaping, `filemtime` + `defer`, zero bloat).
+3. Below the managed block, under `# Project rules`, add the project's own decisions: stack, key paths (token file, abstracts, components, sprite, fonts), confirmed tokens/container/fonts, identifiers (slug, PHP prefix), dev/build/lint commands. Mirror them in `CLAUDE.md` → `# Project rules`.
+4. Never edit inside the managed blocks; re-run `install.sh` to refresh them after the shared rules change.
+
+### Step 0: Design Tokens & CSS Variables Establishment
+
+Mandatory for every new frontend project, new theme or new design (classic markup, WordPress, Next.js). **Before writing any structural HTML, SCSS or React components**, analyse the provided design assets (Figma, screenshots, design specs) and create the foundational token file with CSS custom properties on `:root`:
+
+- Classic markup / WordPress: `assets/scss/abstracts/_tokens.scss` (or the project's `variables.scss`), output once in the global stylesheet.
+- Next.js: `src/styles/_variables.scss` (`:root` block), output once via `globals.scss` imported in `app/layout.tsx`. Sass-only helpers (`fluid()`, breakpoints) live in `src/styles/_mixins.scss` (`frontend/nextjs.md` → Folder Architecture).
+- Existing project that already has tokens: reuse and extend them with the same naming — don't create a second system.
+
+The token map MUST cover:
+
+1. **Colour palette — semantic names only:** role, not hue — `--color-primary`, `--color-primary-hover`, `--color-text-main`, `--color-text-muted`, `--color-surface`, `--color-surface-alt`, `--color-border`, `--color-focus`, `--color-error`, `--color-success`. Never literal names (`--color-blue`, `--color-gray-200`). Check text/background pairs for contrast (≥ 4.5:1 body text, ≥ 3:1 large text and UI) — `general/ada.md`.
+2. **Typography:** font families (with fallback stacks), the weights actually used, line heights (unitless), and fluid font sizes as `clamp()` variables computed with the mandated formula (375 → 1440, `frontend/markup.md` → Sizing & Fluid Typography).
+3. **Layout & container:** `--container-max: 86.25rem` (1380px) and the fluid gutter `--container-gutter` (16 → 30px) used by `.container` (`frontend/markup.md` → Layout Architecture).
+4. **Spacing & shapes:** a spacing scale in `rem`, fluid `clamp()` where mobile and desktop differ; semantic aliases for repeated layout spacing (`--space-section`, `--space-gap`); radii (`px` only up to 4px, larger in `rem`); a small set of shadows.
+5. **Z-index scale:** named layers only — no raw numbers in components (`z-index: var(--z-modal)`). Native `<dialog>` modals and `popover` render in the top layer and need no z-index.
+
+Values come from the design. Don't invent brand colours, fonts or sizes: anything the design doesn't define is marked `/* TODO: confirm */` and listed as a question.
+
+```scss
+:root {
+  /* Colour — semantic */
+  --color-primary: #1d4ed8;          /* Figma: Brand/Primary */
+  --color-primary-hover: #1e40af;
+  --color-text-main: #111827;
+  --color-text-muted: #4b5563;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3f4f6;
+  --color-border: #d1d5db;
+  --color-focus: #1d4ed8;
+  --color-error: #b91c1c;
+  --color-success: #15803d;
+
+  /* Typography */
+  --font-main: "Main", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-main);
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --lh-tight: 1.2;
+  --lh-base: 1.5;
+  --fs-small: 0.875rem;                                     /* 14 */
+  --fs-body: clamp(1rem, 0.956rem + 0.188vw, 1.125rem);     /* 16 → 18 */
+  --fs-h3: clamp(1.25rem, 1.074rem + 0.751vw, 1.75rem);     /* 20 → 28 */
+  --fs-h2: clamp(1.5rem, 1.104rem + 1.690vw, 2.625rem);     /* 24 → 42 */
+  --fs-h1: clamp(2rem, 1.296rem + 3.005vw, 4rem);           /* 32 → 64 */
+
+  /* Layout */
+  --container-max: 86.25rem;                                /* 1380 */
+  --container-gutter: clamp(1rem, 0.692rem + 1.315vw, 1.875rem); /* 16 → 30 */
+
+  /* Spacing */
+  --space-2xs: 0.25rem;                                     /* 4 */
+  --space-xs: 0.5rem;                                       /* 8 */
+  --space-sm: clamp(0.75rem, 0.662rem + 0.376vw, 1rem);     /* 12 → 16 */
+  --space-md: clamp(1rem, 0.824rem + 0.751vw, 1.5rem);      /* 16 → 24 */
+  --space-lg: clamp(1.5rem, 1.148rem + 1.502vw, 2.5rem);    /* 24 → 40 */
+  --space-xl: clamp(2rem, 1.296rem + 3.005vw, 4rem);        /* 32 → 64 */
+  --space-section: clamp(3rem, 1.415rem + 6.761vw, 7.5rem); /* 48 → 120 */
+  --space-gap: var(--space-md);
+
+  /* Shapes */
+  --radius-sm: 4px;
+  --radius-md: 0.5rem;                                      /* 8 */
+  --radius-lg: 1rem;                                        /* 16 */
+  --radius-full: 9999rem;                                   /* pill */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.12);
+
+  /* Z-index */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 100;
+}
+```
+
+(The values above show the format — replace every one with the project's design values.)
+
+**Next.js — automatic layout & font wiring (part of Step 0, mandatory).** Immediately after generating `src/styles/_variables.scss`, reconfigure `src/app/layout.tsx` in the same step — don't wait for a prompt to do it (code in `frontend/nextjs.md` → Fonts):
+
+1. **Fonts:** remove the starter fonts (`Geist`, `Geist_Mono`, and every `--font-geist-*` reference). Configure the project fonts identified in Step 0 via `next/font/google` (or `next/font/local` for custom files) and bind them to the token names: primary UI font → `variable: '--font-main'`, monospace font → `variable: '--font-mono'`. Apply the font variable classes to the root `<html>` element. In Next.js `next/font` owns `--font-main` / `--font-mono`, so `_variables.scss` doesn't redeclare them (other tokens may alias them: `--font-heading: var(--font-main)`).
+2. **Stylesheet:** remove `import "./globals.css";`, delete the boilerplate `src/app/globals.css`, and import the global SCSS entry point instead: `import '@/styles/globals.scss';`.
+3. **Zero unused fonts:** load only the faces, weights and subsets the design actually uses. No third-party font for an isolated single element (a logo, one header) — use an SVG component or fall back to `--font-main`. No monospace font unless the design uses one.
+
+If the token confirmation changes a font, update the font definitions in the same pass.
+
+**Confirmation gate:** present the extracted tokens to the user — grouped by category, with the Figma source of each value and the open questions — and wait for explicit confirmation **before** coding any layout section or UI component. Changes requested at this step go into the token file first; components only consume tokens (`var(--…)`, `fluid()`), never hard-coded colours, font sizes, spacing or z-index values.

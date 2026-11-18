@@ -5,7 +5,7 @@
     z-index: 1;
     width: 100%;
     background: var(--color-white);
-    box-shadow: 0 0.4rem 1.2rem 0 rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0.25rem 0.75rem 0 rgba(0, 0, 0, 0.08);
     margin-top: var(--size_12);
     padding: var(--size_24) var(--size_8);
 
@@ -43,7 +43,7 @@
         padding: var(--size_24);
 
         &:not(:first-child) {
-            border-top: 0.1rem solid var(--color-card-border);
+            border-top: 1px solid var(--color-card-border);
         }
 
         @include media.L {
@@ -52,7 +52,7 @@
 
             &:not(:first-child) {
                 border-top: none;
-                border-inline-start: 0.1rem solid var(--color-card-border);
+                border-inline-start: 1px solid var(--color-card-border);
                 padding: var(--size_24);
                 align-items: flex-start;
             }
@@ -62,7 +62,7 @@
     &__row--reversed-border {
 
         @include media.L {
-            border-top: 0.1rem solid var(--color-card-border);
+            border-top: 1px solid var(--color-card-border);
             padding: var(--size_8) 0;
             display: flex;
             gap: var(--size_24);
@@ -112,7 +112,7 @@
     }
 
     .status-badge {
-        margin-top: 0.8rem;
+        margin-top: 0.5rem;
 
         @include media.XL {
             margin-top: 0;

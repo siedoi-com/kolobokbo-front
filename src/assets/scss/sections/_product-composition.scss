@@ -20,7 +20,7 @@
         align-items: flex-start;
         gap: var(--size_8);
         width: 100%;
-        max-width: 144rem;
+        max-width: 90rem;
 
         @include media.L {
             flex-direction: row;
@@ -37,12 +37,12 @@
         align-self: stretch;
 
         @include media.L {
-            width: 30.9rem;
+            width: 19.3125rem;
             flex-shrink: 0;
         }
 
         @include media.XL {
-            width: 39.3rem;
+            width: 24.5625rem;
         }
     }
 
@@ -67,7 +67,7 @@
         font-size: var(--size_16);
         font-weight: 600;
         line-height: 1.4;
-        margin-top: 1.5rem;
+        margin-top: 0.9375rem;
         width: 80%;
 
         @include media.L {
@@ -114,17 +114,17 @@
     }
 
     .ingredient-card__img {
-        width: 6.8rem;
-        height: 6rem;
+        width: 4.25rem;
+        height: 3.75rem;
 
         @include media.L {
-            width: 10rem;
-            height: 10.3rem;
+            width: 6.25rem;
+            height: 6.4375rem;
         }
 
         @include media.XL {
-            width: 11.3rem;
-            height: 10rem;
+            width: 7.0625rem;
+            height: 6.25rem;
         }
     }
 

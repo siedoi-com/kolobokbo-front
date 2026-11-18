@@ -1,32 +1,52 @@
-// Breakpoints
-// Design/QA only targets base (mobile, 420) / L (tablet, 1024) / XL (desktop, 1440).
-// S, M, XXL exist for future use — do not add new breakpoints without design sign-off.
-@mixin S() {
-    @media screen and (min-width: 420px) {
-        @content;
-    }
+@use "sass:map";
+
+// Rules scale (min-width only). Legacy L/XL aliases kept for existing includes.
+$breakpoints: (
+  "sm": 36rem,   // 576
+  "md": 48rem,   // 768
+  "lg": 64rem,   // 1024
+  "xl": 80rem,   // 1280
+  "2xl": 90rem,  // 1440
+);
+
+@mixin media($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use: #{map.keys($breakpoints)}";
+  }
+
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
 }
+
+// Legacy aliases (PART 0 compatibility) — prefer media("lg") / media("2xl") in new code
+@mixin S() {
+  @include media("sm") {
+    @content;
+  }
+}
+
 @mixin M() {
-    @media screen and (min-width: 640px) {
-        @content;
-    }
+  @include media("md") {
+    @content;
+  }
 }
 
 @mixin L() {
-    @media screen and (min-width: 1024px) {
-        @content;
-    }
+  @include media("lg") {
+    @content;
+  }
 }
 
 @mixin XL() {
-    @media screen and (min-width: 1440px) {
-        @content;
-    }
+  @include media("2xl") {
+    @content;
+  }
 }
 
 @mixin XXL() {
-    @media screen and (min-width: 1920px) {
-        @content;
-    }
+  @media (min-width: 120rem) {
+    // 1920 — rare; avoid for new layout
+    @content;
+  }
 }
-// End Breakpoints

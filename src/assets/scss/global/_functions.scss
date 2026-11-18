@@ -1,0 +1,21 @@
+@use "sass:math";
+
+// Fluid sizing: Figma mobile 375 → desktop 1440, 1rem = 16px
+$fluid-min-vw: 375;
+$fluid-max-vw: 1440;
+$root-font-size: 16;
+
+@function to-rem($px) {
+  @return math.div($px, $root-font-size) * 1rem;
+}
+
+// fluid(16, 20) → clamp(1rem, 0.912rem + 0.376vw, 1.25rem)
+@function fluid($min-px, $max-px, $min-vw: $fluid-min-vw, $max-vw: $fluid-max-vw) {
+  $slope: math.div($max-px - $min-px, $max-vw - $min-vw);
+  $intercept: $min-px - $slope * $min-vw;
+  $base: math.div(math.round(math.div($intercept, $root-font-size) * 1000), 1000) * 1rem;
+  $vw: math.div(math.round($slope * 100 * 1000), 1000) * 1vw;
+  $lower: to-rem(math.min($min-px, $max-px));
+  $upper: to-rem(math.max($min-px, $max-px));
+  @return clamp(#{$lower}, #{$base} + #{$vw}, #{$upper});
+}

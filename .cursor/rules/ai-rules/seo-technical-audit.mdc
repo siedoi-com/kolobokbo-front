@@ -1,0 +1,140 @@
+---
+description: Developer-ready Technical SEO and indexation audit - use for crawl/index audits; each finding needs Priority, URL pattern, Exact Change, crawl impact, verification
+alwaysApply: false
+---
+<!-- Generated from /Users/a1406/Desktop/Projects/ai-rules/seo/technical-audit.md. Edit the source and re-run bin/install.sh. -->
+
+# Developer-Ready Technical SEO & Indexation Audit
+
+Use when producing any technical, crawling, or indexing audit deliverable (site audit, crawl report, indexation review, sitemap/robots review, parameter-URL cleanup).
+
+**Mandatory rule:** every finding must be an atomic, actionable task a developer can implement immediately — no clarifying questions required.
+
+Audit/planning produces the task list only. Do **not** change code until the user approves.
+
+Companion checklist for page-level SEO (titles, headings, alt, OG, schema, content): `general/seo.md`.
+
+---
+
+## 1. Mandatory finding schema
+
+Each identified issue is a **single table row or bullet** with exactly these five fields:
+
+| Field | Requirement |
+| --- | --- |
+| **Priority** | `High` \| `Medium` \| `Low`. Group strictly by priority — never interleave. |
+| **URL / URL Pattern** | Exact target URL or regex/pattern (e.g. `https://example.com/catalog?sort=*`). |
+| **Exact Change** | Concrete, unambiguous action in code, server config, Next.js route/middleware, Bedrock mu-plugin, or template files. |
+| **Expected Crawl/Index Impact** | Precise crawler result (crawl-budget savings, duplicate indexation removed, link equity consolidated, etc.). |
+| **Verification Method** | Step-by-step check: exact `curl -I` / expected header, GSC URL Inspection flow, Screaming Frog filter, etc. |
+
+### Forbidden output
+
+Generalized advice is **strictly forbidden**, including (non-exhaustive):
+
+- “improve content” / “optimize SEO” / “fix the canonical tag” without exact URLs and code directives
+- “review robots.txt” without the exact `Disallow`/`Allow` lines to add or remove
+- “clean up the sitemap” without listing the bad URLs/patterns and the desired inclusion rule
+
+### Preferred formats
+
+**Table (preferred for multi-finding reports):**
+
+```markdown
+| Priority | URL / URL Pattern | Exact Change | Expected Crawl/Index Impact | Verification Method |
+| --- | --- | --- | --- | --- |
+| High | `https://example.com/catalog?sort=*` | … | … | … |
+```
+
+**Bullet (acceptable for a single finding or task-queue files):**
+
+```markdown
+- Priority: High
+  - URL / URL Pattern: `https://example.com/catalog?sort=*`
+  - Exact Change: …
+  - Expected Crawl/Index Impact: …
+  - Verification Method: …
+```
+
+---
+
+## 2. Priority classifications
+
+List **all High** findings first (one contiguous block), then **Medium**, then **Low**. Do not mix priorities inside a section.
+
+### High — critical crawl / index blockers
+
+Scope (must escalate to High when present):
+
+- `Disallow` or `noindex` on URLs that should be indexable
+- Canonical traps / loops (A → B → A, or canonical to a non-200 / non-indexable URL)
+- 4xx / 5xx on critical paths (home, key templates, conversion pages, sitemap endpoints)
+- Invalid or broken URLs in `sitemap.xml` / `sitemap_index.xml`
+- Duplicate parameter URLs (`?sort=*`, `?filter=*`, similar faceted/query variants indexed or listed in the sitemap)
+
+**Example finding (High):**
+
+| Priority | URL / URL Pattern | Exact Change | Expected Crawl/Index Impact | Verification Method |
+| --- | --- | --- | --- | --- |
+| High | `https://example.com/catalog?sort=price` (and all `?sort=*`) | Configure `<link rel="canonical">` to clean `/catalog` (no query) **or** emit `noindex,follow` for parameter URLs; remove these URLs from `sitemap.xml` | Halts duplicate sort indexation and consolidates crawl budget on the canonical category | GSC URL Inspection on a sample `?sort=` URL + `site:` query confirming zero `?sort=` URLs within 1–2 crawl cycles |
+
+### Medium & Low — non-blocking improvements
+
+List only **after** the High block, in dedicated sections.
+
+Typical Medium/Low scope (examples — still use the five-field schema):
+
+- Core Web Vitals / performance (pair with `general/pagespeed.md` for the fix detail)
+- Pagination link markup (`rel="next"`/`prev` or equivalent internal linking)
+- Internal link distribution
+- Schema.org JSON-LD structured data
+- Open Graph / Twitter Card tags
+
+---
+
+## 3. Report structure
+
+Deliver audits in this order:
+
+1. **Scope** — host(s) audited, crawl tool/date, sitemap URL(s), environments excluded (staging must stay `noindex`).
+2. **High** — table or bullets; five fields each; no Medium/Low mixed in.
+3. **Medium** — same schema.
+4. **Low** — same schema.
+5. **Admin / Client only** — items that cannot be fixed in code (DNS, GSC property, CDN, SEO-plugin UI). Still use Exact Change with click-paths where possible; do not put them in the developer High table unless a code change is also required.
+6. **Out of scope / not verified** — anything you could not check (auth walls, blocked crawls, missing credentials).
+
+When the project uses a task-queue checklist (`- [ ]` items), each open item must still embed the five fields (or link to the row that does).
+
+---
+
+## 4. Exact Change — stack hints
+
+Spell out **where** to change things; prefer one concrete option when the stack is known:
+
+| Stack | Typical levers (name the file/route when known) |
+| --- | --- |
+| Next.js (App Router) | `app/robots.ts`, `app/sitemap.ts`, `generateMetadata` / `metadata`, middleware redirects/headers, `next.config` redirects/headers |
+| WordPress / SEO plugin | Theme template / `wp_head` hooks **or** plugin fields (Yoast / Rank Math) — never both; state which owns `<head>` |
+| Bedrock headless | `web/app/mu-plugins/*.php` (redirects, headers), frontend Next.js for public HTML tags |
+| Server / CDN | nginx/`Headers`, Cloudflare page rules / redirect rules — exact directive text |
+
+Always include the target URL pattern in the same finding as the code directive.
+
+---
+
+## 5. Verification Method — minimum bar
+
+Every finding’s verification must be executable without guessing. Prefer:
+
+```bash
+curl -sI "https://example.com/path" | grep -iE 'HTTP/|location:|x-robots-tag:|cf-cache-status:'
+curl -sL "https://example.com/path" | grep -iE 'rel="canonical"|name="robots"|noindex'
+```
+
+Plus, when relevant:
+
+- Google Search Console → URL Inspection → “Coverage” / canonical chosen by Google
+- Screaming Frog (or equivalent): filter by status, indexability, canonical, `robots`
+- `site:example.com inurl:sort=` (or similar) after the next crawl cycle
+
+State the **expected** status code, header value, or GSC state — not only “check that it works”.

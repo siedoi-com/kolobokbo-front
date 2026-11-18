@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .product {
     // Horizontal inset + max-width via .container; vertical rhythm on __container
@@ -8,25 +9,20 @@
         flex-direction: column;
         justify-content: center;
         align-items: stretch;
-        gap: var(--size_24);
-        padding-block-end: var(--size_48);
+        gap: fluid(24, 22);
+        padding-block-end: fluid(48, 68);
 
         @include media.L {
             flex-direction: row;
             align-items: stretch;
-            gap: var(--size_12);
-            padding-block: var(--size_68);
-        }
-
-        @include media.XL {
-            gap: var(--size_22);
-            padding-block: var(--size_80) var(--size_68);
+            padding-block: fluid(68, 80) fluid(68, 68);
+            gap: fluid(12, 22);
         }
     }
 
     &__left {
         display: flex;
-        height: 32rem;
+        height: 20rem;
         flex-direction: column;
         justify-content: center;
         align-items: center;

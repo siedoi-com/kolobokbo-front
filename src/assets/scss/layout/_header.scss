@@ -1,5 +1,6 @@
 @use "../global/media";
 @use "../global/mixins";
+@use "../global/functions" as *;
 
 .header {
     display: flex;
@@ -9,7 +10,7 @@
     background: var(--color-white);
     transform: translateY(0);
     // Only animate hide/show props — not `all` (was fighting sticky top/layout)
-    transition: transform .35s ease-in-out, opacity .35s ease-in-out;
+    transition: transform 0.35s ease-in-out, opacity 0.35s ease-in-out;
 
     // activates after scrolling past 90vh
     &.is-fixed {
@@ -27,7 +28,7 @@
 
     @include media.L {
         align-items: unset;
-        border-block-end: .1rem solid var(--color-black);
+        border-block-end: 1px solid var(--color-black);
         padding: 0;
     }
 
@@ -55,13 +56,10 @@
 
         @include media.L {
             flex-basis: auto;
-            padding: var(--size_24) var(--size_42);
-            border-inline-start: .1rem solid var(--color-black);
+            padding-block: var(--size_24);
+            padding-inline: fluid(42, 68);
+            border-inline-start: 1px solid var(--color-black);
             gap: var(--size_24);
-        }
-
-        @include media.XL {
-            padding-inline: var(--size_68);
         }
     }
 
@@ -72,8 +70,9 @@
             width: auto;
             height: auto;
             align-self: stretch;
-            padding: var(--size_16) var(--size_36);
-            border-inline-end: .1rem solid var(--color-black);
+            padding-block: var(--size_16);
+            padding-inline: fluid(36, 64);
+            border-inline-end: 1px solid var(--color-black);
 
             @include mixins.hover {
                 img {
@@ -82,15 +81,11 @@
             }
         }
 
-        @include media.XL {
-            padding-inline: var(--size_64);
-        }
-
         img {
-            width: 5.4rem;
-            height: 5.6rem;
+            width: 3.375rem;
+            height: 3.5rem;
             flex-shrink: 0;
-            transition: transform .4s ease-in-out;
+            transition: transform 0.4s ease-in-out;
         }
     }
 
@@ -101,7 +96,7 @@
         svg {
             width: var(--size_28);
             height: var(--size_34);
-            transition: color .3s ease-in-out;
+            transition: color 0.3s ease-in-out;
         }
 
         @include media.L {

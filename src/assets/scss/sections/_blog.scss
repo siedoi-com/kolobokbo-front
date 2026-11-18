@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .blog {
     display: flex;
@@ -9,19 +10,13 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--size_34);
-        padding-block: var(--size_45) var(--size_30);
-        border-bottom: 0.1rem solid var(--color-black);
+        gap: fluid(34, 24);
+        padding-block: fluid(45, 60) fluid(30, 52);
+        border-block-end: 1px solid var(--color-black);
 
         @include media.L {
             flex-direction: row;
             align-items: flex-start;
-            gap: var(--size_24);
-            padding-block: var(--size_64) var(--size_52);
-        }
-
-        @include media.XL {
-            padding-block: var(--size_60) var(--size_52);
         }
     }
 
@@ -32,65 +27,41 @@
         width: 100%;
 
         @include media.L {
-            margin-top: 13.5rem;
+            margin-block-start: fluid(135, 125, 1024, 1440);
             flex-shrink: 0;
-            width: 34rem;
-        }
-
-        @include media.XL {
-            margin-top: 12.5rem;
-            width: 38rem;
+            width: fluid(340, 380, 1024, 1440);
         }
     }
 
     &__title {
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 950;
         line-height: 1;
         text-transform: uppercase;
 
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
         @include media.XL {
-            font-size: var(--size_40);
             font-weight: 900;
         }
     }
 
     &__text {
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 18);
         font-weight: 400;
         line-height: 1.4;
-        margin: 1rem 0 3rem;
-
-        @include media.XL {
-            font-size: var(--size_18);
-            margin: 1rem 0;
-        }
+        margin-block: 0.625rem fluid(30, 10);
     }
 
     &__header .button--spread {
         @include media.L {
-            margin-top: 0.8rem;
+            margin-block-start: fluid(8, 25, 1024, 1440);
             font-size: var(--size_16);
             font-weight: 700;
 
             .button__icon {
-                width: var(--size_26);
-                height: var(--size_26);
-            }
-        }
-
-        @include media.XL {
-            margin-top: 2.5rem;
-
-            .button__icon {
-                width: var(--size_32);
-                height: var(--size_32);
+                width: fluid(26, 32, 1024, 1440);
+                height: fluid(26, 32, 1024, 1440);
             }
         }
     }
@@ -102,11 +73,7 @@
         @include media.L {
             flex: 1 1 0;
             width: auto;
-            margin-inline-start: 4.1rem;
-        }
-
-        @include media.XL {
-            margin-inline-start: 1.5rem;
+            margin-inline-start: fluid(41, 15, 1024, 1440);
         }
     }
 
@@ -120,7 +87,7 @@
 
             @include media.L {
                 overflow: hidden;
-                margin-top: 0.2rem;
+                margin-block-start: 0.125rem;
             }
         }
 
@@ -128,11 +95,7 @@
             display: flex;
 
             @include media.L {
-                margin-inline-start: 0.1rem;
-            }
-
-            @include media.XL {
-                margin-inline-start: 0.7rem;
+                margin-inline-start: fluid(1, 7, 1024, 1440);
             }
         }
     }
@@ -144,30 +107,25 @@
         @include media.L {
             flex: 0 0 calc((100% - var(--size_24)) / 1.33);
             margin: 0 var(--size_14);
-            height: 40.8rem;
+            height: 25.5rem;
         }
 
         @include media.XL {
             flex: 0 0 calc((100% - var(--size_24)) / 2);
-            margin: 0 1.2rem;
+            margin: 0 0.75rem;
         }
     }
 
     .article-card__image {
-        padding: 2.4rem 1.2rem 0;
-
-        @include media.XL {
-            padding: 2.4rem 1.6rem 0;
-        }
+        padding: 1.5rem fluid(12, 16) 0;
     }
 
-    // visible only from L
     .article-card__label {
         @include media.L {
             position: absolute;
-            top: 4rem;
-            inset-inline-start: 2rem;
-            padding: 0.8rem 1.2rem;
+            inset-block-start: 2.5rem;
+            inset-inline-start: fluid(20, 30, 1024, 1440);
+            padding: 0.5rem 0.75rem;
             border-radius: var(--size_24);
             background: #FFB800;
             color: var(--color-black);
@@ -176,41 +134,28 @@
             text-transform: uppercase;
             line-height: normal;
         }
-
-        @include media.XL {
-            inset-inline-start: 3rem;
-        }
     }
 
     .article-card__title {
-        font-size: var(--size_14);
-        margin-top: 1.5rem;
+        font-size: fluid(14, 16);
+        margin-block-start: fluid(15, 10);
 
         @include media.L {
-            font-size: var(--size_16);
             -webkit-line-clamp: 2;
             line-clamp: 2;
             min-height: calc(var(--size_16) * 1.4 * 2);
             width: 70%;
         }
-
-        @include media.XL {
-            margin-top: 1rem;
-        }
     }
 
     .article-card__text {
         @include media.L {
-            margin-top: 0;
+            margin-block-start: 0;
         }
     }
 
     .article-card__meta {
-        font-size: var(--size_12);
-
-        @include media.L {
-            font-size: var(--size_14);
-        }
+        font-size: fluid(12, 14);
 
         @include media.XL {
             line-height: 140%;
@@ -225,29 +170,11 @@
     .article-card .button--secondary {
         font-size: var(--size_16);
         font-weight: 700;
-        margin-top: 0.8rem;
+        margin-block-start: fluid(8, 10);
 
         .button__icon {
-            width: var(--size_26);
-            height: var(--size_26);
-        }
-
-        @include media.L {
-            margin-top: 0.5rem;
-
-            .button__icon {
-                width: var(--size_30);
-                height: var(--size_30);
-            }
-        }
-
-        @include media.XL {
-            margin-top: 1rem;
-
-            .button__icon {
-                width: var(--size_32);
-                height: var(--size_32);
-            }
+            width: fluid(26, 32);
+            height: fluid(26, 32);
         }
     }
 
@@ -256,34 +183,22 @@
         flex-direction: column;
         flex: 1 1 0;
         justify-content: space-between;
-        padding: 0 0.8rem 6rem;
-
-        @include media.L {
-            padding: 0 1.2rem 2.4rem;
-        }
+        padding-block: 0 fluid(60, 24);
+        padding-inline: fluid(8, 16);
 
         @include media.XL {
-            padding: 1rem 1.6rem 2.4rem;
+            padding-block-start: 0.625rem;
         }
     }
 
     .slider-controls {
-        margin-top: 2rem;
-
-        @include media.L {
-            margin-top: 1.5rem;
-        }
-
-        @include media.XL {
-            margin-top: 2rem;
-        }
+        margin-block-start: fluid(20, 20);
     }
 
-    // visible only from L
     .slider-controls__button {
         @include media.L {
-            width: 5.6rem;
-            height: 5.6rem;
+            width: 3.5rem;
+            height: 3.5rem;
         }
     }
 }

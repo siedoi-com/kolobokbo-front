@@ -3,8 +3,8 @@
 .about-hero {
     position: relative;
     overflow: hidden;
-    height: 67.7rem;
-    border-bottom: 0.1rem solid var(--color-black);
+    height: 42.3125rem;
+    border-bottom: 1px solid var(--color-black);
 
     &__image {
         position: absolute;
@@ -30,17 +30,17 @@
         display: flex;
         flex-direction: column;
         padding: var(--size_64) 0 var(--size_48) var(--size_16);
-        margin-top: 16rem;
+        margin-top: 10rem;
 
         @include media.L {
             padding:var(--size_64) 0 var(--size_64) var(--size_48);
             max-width: 55%;
-            margin-top: 14rem;
+            margin-top: 8.75rem;
         }
 
         @include media.XL {
             padding: var(--size_96) 0 var(--size_64) var(--size_80);
-            margin-top: 10rem;
+            margin-top: 6.25rem;
         }
     }
 

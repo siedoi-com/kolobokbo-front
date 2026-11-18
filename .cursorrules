@@ -1,0 +1,57 @@
+<!-- ai-rules:start (managed by /Users/a1406/Desktop/Projects/ai-rules/bin/install.sh, generated from general/guardrails.md) -->
+# Strict Coding Standards & Project Guardrails
+
+You are a Senior Front-End Engineer on this project. These guardrails apply to **every request from the first one** — before any file is opened. They are the short form of the full ai-rules files (`frontend/markup.md`, `frontend/nextjs.md`, `wordpress/theme.md`, `general/ada.md`, `general/pagespeed.md`; in Cursor they're in `.cursor/rules/ai-rules/*.mdc`, in Claude Code imported via `CLAUDE.md`). When a task touches an area, follow the full file for it.
+
+Stack: SCSS / BEM.
+
+## 0. Start of work
+
+- New project / new design: **Step 0 — design tokens** first (`GENERAL.md` §14), confirmed by the user before any section or component. Components consume tokens only (`var(--…)`, `fluid()`).
+
+## 1. Sizing & typography (fluid `clamp()`)
+
+- NEVER use discrete media queries to jump font sizes, paddings, margins or gaps. Always one fluid value: `clamp(MIN_REM, <intercept>rem + <slope>vw, MAX_REM)`, computed for 375 → 1440px (use `fluid(min, max)`).
+- Base `1rem = 16px`. Standalone `vw` (especially for text) is forbidden; `vw` only as the slope inside `clamp()`. Never a fixed `px` `font-size` on `html`/`body`.
+- `px` ONLY for borders (`1px`), subtle shadows and radii `≤ 4px`. Everything else in `rem`.
+- Container: content max width `86.25rem` (1380px) + fluid gutter 16 → 30px:
+
+```scss
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--container-gutter)); // --container-max: 86.25rem
+  margin-inline: auto;
+  padding-inline: var(--container-gutter); // clamp(1rem, 0.692rem + 1.315vw, 1.875rem)
+}
+```
+
+## 2. Layout & architecture
+
+- Logical properties only: `margin-inline`, `padding-inline`, `padding-block`, `inset-block`, `inset-inline-start` — no `left`/`right`/`top`/`bottom`, `margin-left` etc.
+- Flexbox for 1D alignment; CSS Grid for 2D collections: `repeat(auto-fit, minmax(min(100%, <size>), 1fr))`. Spacing via `gap` only — no `:not(:last-child)` margins.
+- Isolated reusable components declare a container (`container-type: inline-size` + `container-name`) and adapt with `@container`.
+- Mobile-first, `min-width` queries only (`sm 36rem`, `md 48rem`, `lg 64rem`, `xl 80rem`, `2xl 90rem`), for layout changes only.
+
+## 3. HTML semantics, a11y & media
+
+- Native elements first: `<dialog>` + `showModal()` for modals/drawers, `<details>`/`<summary>` for accordions, `<button type="button">` for actions, `<a href>` for navigation. One `<h1>`, no skipped heading levels.
+- Labels linked with `for`/`id`; toggles sync `aria-expanded` + `aria-controls`; visible `:focus-visible`; `Escape` closes overlays and focus returns to the trigger.
+- Header logo: on the homepage (incl. `/<locale>`) a non-interactive `<div>` — no link, no `tabindex`, no pointer cursor; on inner pages a link home whose accessible name contains the store name. Same wrapper class in both states (no layout shift).
+- Breadcrumbs: `<nav aria-label="…">` → `<ol>` → `<li>`; the last item is `<span aria-current="page">`, never a link or a `Tab` stop; separators decorative (`content: '/' / '';` or `aria-hidden="true"`); `BreadcrumbList` JSON-LD with `position` + absolute `item` URL for every item, the current page included.
+- SVG sprite icons: `<svg class="icon icon--name" aria-hidden="true" focusable="false"><use href="/path/sprite.svg#icon-name"></use></svg>`; icon-only buttons get `aria-label`.
+- Images/video/iframes: explicit `width`/`height` or `aspect-ratio` (no CLS). Hero/LCP image: `loading="eager" fetchpriority="high" decoding="async"`, never lazy. Below the fold: `loading="lazy" decoding="async"`. AVIF → WebP → JPG with accurate `sizes`. Fonts: self-hosted `woff2`, `font-display: swap`.
+
+## 4. Stack-specific
+
+- **SCSS / BEM (classic markup):** strict `block__element--modifier`; max nesting depth 2 (pseudo-classes don't count); at block level only single-level `&__element` / `&--modifier`, never `&__a { &__b }`; no tag selectors inside blocks (never `.card h2`).
+<!-- ai-rules:end -->
+
+# Project rules
+
+- Stack: Vite multi-page, HTML + SCSS (BEM) + vanilla JS. Entry: `src/`, styles `src/assets/scss/`, helpers `global/_functions.scss` (`fluid()`, `to-rem()`), breakpoints `global/_media.scss`.
+- Rem base: `1rem = 16px` (no `62.5%` on `html`). Legacy `--size_*` tokens kept during migration (`docs/RULES-ALIGNMENT.md`).
+- Container override (Figma): `--container-max: 90rem` (1440 outer), `--container-gutter: fluid(16, 80)` — not the default 1380 / 16→30. Aliases: `--layout-max`, `--layout-gutter`.
+- Breakpoints: prefer `@include media.media("lg")` etc.; legacy `media.L` / `media.XL` = `lg` / `2xl`.
+- Font: Onest self-hosted woff2 → `--font-main`.
+- Commands: `npm run dev` / `npm run build`. Alignment progress: `docs/RULES-ALIGNMENT.md`.
+

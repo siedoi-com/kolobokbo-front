@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .ingredients {
     display: flex;
@@ -9,23 +10,17 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 4.2rem;
-        padding-block: var(--size_55) var(--size_52);
+        gap: fluid(42, 48);
+        padding-block: fluid(55, 90);
         align-self: stretch;
         min-width: 0;
         // Wider than the shared --layout-max cap: this section's slider needs the extra room
-        max-width: 160rem;
+        max-width: 100rem;
 
         @include media.L {
             flex-direction: row;
             align-items: center;
-            gap: var(--size_24);
-            padding-block: var(--size_60) var(--size_64);
-        }
-
-        @include media.XL {
-            padding-block: var(--size_90);
-            gap: var(--size_48);
+            gap: fluid(24, 48, 1024, 1440);
         }
     }
 
@@ -37,12 +32,7 @@
         align-self: stretch;
 
         @include media.L {
-            width: 39.3rem;
-            flex-shrink: 0;
-        }
-
-        @include media.XL {
-            width: 38rem;
+            width: fluid(393, 380, 1024, 1440);
             flex-shrink: 0;
         }
     }
@@ -50,31 +40,19 @@
     &__heading {
         align-self: stretch;
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 950;
         line-height: 1;
         text-transform: uppercase;
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-        }
     }
 
     &__text {
         align-self: stretch;
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 18);
         font-weight: 600;
         line-height: 1.4;
-        margin-top: 1.5rem;
-
-        @include media.XL {
-            font-size: var(--size_18);
-        }
+        margin-block-start: 0.9375rem;
     }
 
     &__cards-container {
@@ -107,7 +85,7 @@
             display: flex;
 
             @include media.L {
-                margin-inline-start: 1.6rem;
+                margin-inline-start: 1rem;
             }
 
             @include media.XL {
@@ -121,7 +99,8 @@
         flex: 0 0 43%;
         min-width: 0;
         margin-inline-start: var(--size_16);
-        padding: var(--size_36) var(--size_8);
+        padding-block: fluid(36, 38);
+        padding-inline: fluid(8, 16);
         gap: var(--size_18);
 
         @include media.L {
@@ -129,44 +108,28 @@
         }
 
         @include media.XL {
-            flex: 0 0 19.8rem;
+            flex: 0 0 12.375rem;
             width: auto;
-            padding: var(--size_38) var(--size_16);
         }
     }
 
-    // visible only from L
     .ingredient-card__name {
         @include media.L {
-            font-size: var(--size_14);
+            font-size: fluid(14, 16, 1024, 1440);
         }
 
         @include media.XL {
-            font-size: var(--size_16);
-            margin-top: 1rem;
+            margin-block-start: 0.625rem;
         }
     }
 
-    // visible only from L
     .ingredient-card__desc {
         @include media.L {
-            font-size: var(--size_14);
-        }
-
-        @include media.XL {
             font-size: var(--size_14);
         }
     }
 
     .slider-controls {
-        margin-top: 2.5rem;
-
-        @include media.L {
-            margin-top: 2rem;
-        }
-
-        @include media.XL {
-            margin-top: 1rem;
-        }
+        margin-block-start: fluid(25, 10);
     }
 }

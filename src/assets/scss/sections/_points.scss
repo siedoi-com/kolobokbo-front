@@ -2,8 +2,8 @@
 
 .points {
     padding: var(--size_32) var(--size_16);
-    border-top: 0.1rem solid var(--color-black);
-    border-bottom: 0.1rem solid var(--color-black);
+    border-top: 1px solid var(--color-black);
+    border-bottom: 1px solid var(--color-black);
 
     @include media.L {
         padding: var(--size_32) var(--size_45);
@@ -36,7 +36,7 @@
         }
 
         @include media.L {
-            max-width: 31.6rem;
+            max-width: 19.75rem;
             padding: var(--size_12);
 
             &:not(:first-child) {
@@ -55,14 +55,14 @@
     }
 
     &__icon {
-        width: 3.2rem;
-        height: 3.2rem;
+        width: 2rem;
+        height: 2rem;
         flex-shrink: 0;
         color: var(--color-black);
 
         @include media.L {
-            width: 4rem;
-            height: 4rem;
+            width: 2.5rem;
+            height: 2.5rem;
         }
     }
 

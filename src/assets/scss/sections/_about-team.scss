@@ -3,19 +3,19 @@
 .about-team {
     &__slide {
         flex: 0 0 auto;
-        width: 37.5rem;
-        height: 51.5rem;
+        width: 23.4375rem;
+        height: 32.1875rem;
         margin-inline-end: var(--size_24);
 
         @include media.L {
-            width: 45.3rem;
-            height: 53.3rem;
+            width: 28.3125rem;
+            height: 33.3125rem;
         }
 
         &.is-center {
             @include media.XL {
-                width: 85rem;
-                height: 53.3rem;
+                width: 53.125rem;
+                height: 33.3125rem;
             }
         }
     }

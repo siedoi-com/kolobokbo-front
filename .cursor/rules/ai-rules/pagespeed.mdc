@@ -1,0 +1,101 @@
+---
+description: Google PageSpeed and Core Web Vitals - use for performance work, images, lazy loading, script loading, fonts, CLS, Lighthouse measurements
+alwaysApply: false
+---
+<!-- Generated from /Users/a1406/Desktop/Projects/ai-rules/general/pagespeed.md. Edit the source and re-run bin/install.sh. -->
+
+# Google PageSpeed optimization
+
+Goal: PageSpeed Insights **mobile** in the green zone.
+
+| Metric | Green |
+| --- | --- |
+| Performance score | ≥ 90 |
+| LCP (Largest Contentful Paint) | < 2.5 s |
+| TBT (Total Blocking Time; lab proxy for INP) | < 200 ms |
+| CLS (Cumulative Layout Shift) | < 0.1 |
+| FCP (First Contentful Paint) | < 1.8 s |
+
+Markup patterns (attributes, `<picture>`, preload, fonts): `frontend/markup.md` → Media Optimization & Core Web Vitals; Next.js: `frontend/nextjs.md` → Media Optimization.
+
+## Workflow
+
+1. **Measure first.** Mobile Lighthouse, 3 runs, report the median, on one URL per template type (home, service, location, listing, contact). PSI API needs a key (`PSI_API_KEY`) — without it the shared quota is usually exhausted, so use local Lighthouse:
+   ```bash
+   npx -y lighthouse@12 "$URL" --only-categories=performance --form-factor=mobile \
+     --output=json --output-path=/tmp/lh.json --chrome-flags="--headless=new"
+   ```
+2. From the report take: LCP element + its phases (TTFB / load delay / load time / render delay), render-blocking resources, image savings, unused JS, third-party main-thread time, layout-shift culprits, filmstrip.
+3. Write a checklist ordered by gain ÷ risk. One item = one independent upload. Mark items that change behaviour (e.g. smooth scroll off on mobile, map/video facade) and who owns them (code / admin / client).
+4. Fix one item, verify locally (no console errors, sliders/animations/forms/maps/video still work), then measure live after upload and write before/after numbers.
+5. Purge CDN and page caches after each upload before measuring.
+
+## LCP
+
+- Find the LCP element **on mobile** for every template — it is often not the one you expect (a hero slide, a video thumbnail, a section image lower down).
+- The LCP image: never `loading="lazy"`; use `loading="eager" fetchpriority="high" decoding="async"` (Next.js: `priority`); correct `srcset`/`sizes` so phones don't get the desktop original. One `fetchpriority="high"` image per page.
+- Background-image heroes (CSS) and JS-built sliders are discovered late — use an `<img>` with `object-fit`, or `<link rel="preload" as="image" fetchpriority="high" imagesrcset=… imagesizes=…>`. The preload must match the file actually used: same format (`type="image/avif"` when `<picture>` offers AVIF first — preloading WebP there downloads twice) and the same `srcset`/`sizes`.
+- Don't hide the LCP element behind JS: no `opacity:0` / transform reveal waiting for GSAP/AOS, no JS-only render. Content must be visible before scripts run.
+- Autoplay carousels: later slides become new LCP candidates. Delay autoplay until after load/first interaction, keep later slides lightweight, lazy-load them.
+- Lazy loading belongs only below the fold. A generic "all images lazy" helper must have an eager/priority option for the first large image on the page.
+- Reduce TTFB: page cache, CDN HTML caching, fast hosting; target < 0.8 s.
+
+## Images
+
+- Formats: **AVIF** first, **WebP** second, JPG/PNG fallback via `<picture>` (Next.js: `images.formats: ['image/avif', 'image/webp']`). Quality ~60–70 AVIF, ~75–80 WebP/JPG. Never PNG for photos. Icons/logos: SVG.
+- Max intrinsic size ≈ 2× the largest rendered size (a 400 px wide card doesn't need a 2560 px original).
+- Every `<img>`, `<video>`, `<iframe>`: `width` + `height` (or CSS `aspect-ratio`) to prevent CLS; global `img, picture, video { display: block; max-width: 100%; height: auto; }`.
+- `srcset` + realistic `sizes` for all content images — `sizes` describes the rendered width (3-column card ≈ `33vw` on desktop), capped at the container (`86.25rem`). WordPress: `wp_get_attachment_image()` / attachment ID, not the raw `url`. Next.js: `fill` always with `sizes`.
+- Below the fold: `loading="lazy" decoding="async"` on images and iframes. Hidden slides, modal/tab content: lazy.
+- Background video: `autoplay muted loop playsinline preload="metadata"` + `poster` with dimensions; no audio track; compressed. In the first viewport the poster is the LCP candidate.
+- Existing heavy uploads: convert/compress (image-optimization plugin or manual replace in Media Library) — usually an admin task; the agent can prepare optimized files and a list.
+
+## JavaScript
+
+- Nothing render-blocking in `<head>`: scripts in the footer and/or `defer`. Keep dependency order correct (library → your script).
+- Load libraries only where used (slider library only on pages with sliders, maps only with a map block).
+- One version per library (don't mix plugin versions from different releases). Pin versions; prefer self-hosted or one CDN with long cache.
+- Remove what native APIs cover: axios → `fetch`, jQuery for small DOM work → vanilla.
+- Heavy scroll libraries (smooth scroll, scroll-jacking, parallax) — disable or simplify on touch/mobile and with `prefers-reduced-motion`.
+- Initialise below-the-fold widgets on visibility (IntersectionObserver) or interaction; break long tasks.
+- Third parties:
+  - Maps → static image / "Show map" facade, load API when visible or clicked.
+  - Video (YouTube/Vimeo) → thumbnail + play button facade, load player on click.
+  - Chat widgets → load after first interaction or a delay; reserve space so the launcher doesn't shift layout. Delaying is a **client decision** (it changes behaviour).
+  - Analytics: one install, `async`.
+
+## CSS
+
+- No `@import` in CSS for fonts or other files (creates a request chain). Use `<link>` in `<head>`.
+- Keep main CSS lean: remove unused rules, minify. Consider critical CSS inline only if the project already has a build step.
+- Plugin CSS only on pages that need it (form plugin CSS only on pages with forms; drop legacy IE stylesheets).
+- Avoid huge CSS background images above the fold; if needed, provide mobile versions via media queries.
+
+## Fonts
+
+- **Self-hosted `woff2` only.** No runtime requests to `fonts.googleapis.com` / `fonts.gstatic.com` or other font CDNs in production — download the files (Next.js: `next/font`, which self-hosts at build time).
+- Only the weights/styles actually used; narrow variable-font axes (`wght@400;700` instead of `100..1000`).
+- `font-display: swap`; preload only the 1–2 fonts used above the fold: `<link rel="preload" href="/fonts/main.woff2" as="font" type="font/woff2" crossorigin>`.
+- Size-adjusted fallback (`size-adjust`, `ascent-override`) to reduce CLS on swap, if shifts are measurable.
+
+## CLS
+
+- Dimensions on images, iframes, videos, ad/embed slots. No media renders without a reserved box.
+- Reserve space for anything injected later: cookie banners (overlay, not push-down), chat launchers, notices, sliders before init (set height/aspect-ratio).
+- Don't insert content above existing content after load.
+- Animate with `transform`/`opacity`, not `top`/`height`/`margin`.
+
+## Caching and delivery
+
+- Static assets with long cache TTL (1 year) and versioned URLs (`?ver=filemtime`).
+- Compression (Brotli/gzip), HTTP/2 or HTTP/3, CDN in front.
+- Page cache enabled; know which layer caches HTML (CDN, host, plugin) and how to purge each.
+- Don't double-optimize: if a caching plugin already minifies/defers/combines, don't add the same in the theme (and vice versa) — pick one owner.
+
+## WordPress specifics
+
+- `wp_enqueue_script( $handle, $src, $deps, $ver, $args )` — the 4th parameter is the **version**. Passing `true` there does not move the script to the footer. Use `array( 'in_footer' => true, 'strategy' => 'defer' )` (WP ≥ 6.3) as the 5th argument.
+- Enqueue conditionally (`has_block`, page-builder layout checks, `is_page_template`, etc.).
+- Dequeue plugin assets on pages that don't use them (`wp_dequeue_style/script` with a specific condition) — test forms afterwards.
+- Output images from ACF via attachment ID → `wp_get_attachment_image( $id, $size, false, $attrs )` to get `srcset`, `sizes`, `width`, `height`.
+- Plugin-level options (caching, minify, image conversion, form CSS output) are admin tasks — give exact settings paths.

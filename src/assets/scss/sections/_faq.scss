@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .faq {
     position: relative;
@@ -13,31 +14,17 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding-block: var(--size_48) var(--size_42);
-
-        @include media.L {
-            padding-block: var(--size_64);
-        }
+        padding-block: fluid(48, 64) fluid(42, 64);
     }
 
     &__title {
         color: var(--color-black);
-        font-size: var(--size_40);
+        font-size: fluid(40, 72);
         font-weight: 900;
         line-height: 1;
         text-transform: uppercase;
         text-align: center;
-        margin-top: 3rem;
-
-        @include media.L {
-            font-size: var(--size_56);
-            margin-top: 1.5rem;
-        }
-
-        @include media.XL {
-            font-size: var(--size_72);
-            margin-top: 1rem;
-        }
+        margin-block-start: fluid(30, 10);
     }
 
     &__list {
@@ -45,7 +32,7 @@
         flex-direction: column;
         gap: var(--size_8);
         list-style: none;
-        margin-top: 4.5rem;
+        margin-block-start: 2.8125rem;
         width: 100%;
     }
 
@@ -55,24 +42,19 @@
 
         &--left {
             z-index: 1;
-            top: 26.5rem;
-            inset-inline-start: -15rem;
-            width: 31.2rem;
-            height: 39.4rem;
+            inset-block-start: 16.5625rem;
+            inset-inline-start: -9.375rem;
+            width: fluid(312, 462);
+            height: fluid(394, 404);
             color: var(--color-secondary-accent);
-
-            @include media.L {
-                width: 46.2rem;
-                height: 40.4rem;
-            }
         }
 
         &--right {
             z-index: 0;
-            top: 1rem;
-            inset-inline-end: -19rem;
-            width: 26.7rem;
-            height: 22.9rem;
+            inset-block-start: 0.625rem;
+            inset-inline-end: -11.875rem;
+            width: 16.6875rem;
+            height: 14.3125rem;
             color: var(--color-accent);
 
             @include media.L {
@@ -81,10 +63,10 @@
 
             @include media.XL {
                 display: block;
-                top: 6rem;
-                inset-inline-end: -23rem;
-                width: 34.7rem;
-                height: 32.9rem;
+                inset-block-start: 3.75rem;
+                inset-inline-end: -14.375rem;
+                width: 21.6875rem;
+                height: 20.5625rem;
             }
         }
     }

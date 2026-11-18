@@ -1,41 +1,37 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .partners {
     display: flex;
     flex-direction: column;
-    padding: var(--size_42) var(--size_16) var(--size_48);
-    gap: var(--size_24);
+    padding-block: fluid(42, 64) fluid(48, 64);
+    padding-inline: fluid(16, 80);
+    gap: fluid(24, 32);
     background: var(--color-bg-green-light);
     align-items: flex-start;
     position: relative;
     overflow: hidden;
 
     @include media.L {
-        padding: var(--size_30) var(--size_50) var(--size_48);
-        flex-direction: column;
         justify-content: center;
-        height: 22.4rem;
+        height: 14rem;
     }
 
     @include media.XL {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: var(--size_64) var(--size_80);
-        height: 22.4rem;
-        gap: var(--size_32);
     }
 
     &__left {
         display: flex;
         flex-direction: column;
-        gap: var(--size_20);
+        gap: fluid(20, 32);
         align-items: flex-start;
 
         @include media.XL {
             flex-direction: row;
             align-items: center;
-            gap: var(--size_32);
             flex: 1;
         }
     }
@@ -52,41 +48,29 @@
     }
 
     &__title {
-        font-size: var(--size_16);
+        font-size: fluid(16, 20);
         font-weight: 800;
         text-transform: uppercase;
         color: var(--color-black);
         line-height: normal;
-
-        @include media.L {
-            font-size: var(--size_18);
-        }
-
-        @include media.XL {
-            font-size: var(--size_20);
-        }
     }
 
     &__heart {
         position: absolute;
-        top: calc(0rem - 0.5rem);
+        inset-block-start: calc(0rem - 0.3125rem);
         inset-inline-end: calc(0rem - var(--size_110));
-        width: var(--size_5);
-        height: var(--size_5);
+        width: var(--size_8);
+        height: var(--size_8);
         transform: rotate(2deg);
 
         @include media.L {
-            top: calc(0rem - 1rem);
+            inset-block-start: calc(0rem - 0.625rem);
             inset-inline-end: calc(0rem - var(--size_20));
-            width: var(--size_7);
-            height: var(--size_7);
         }
 
         @include media.XL {
-            top: calc(0rem - 2.3rem);
-            inset-inline-end: 6.3rem;
-            width: var(--size_7);
-            height: var(--size_7);
+            inset-block-start: calc(0rem - 1.4375rem);
+            inset-inline-end: 3.9375rem;
             transform: scaleX(-1) rotate(-27.79deg);
         }
     }
@@ -102,12 +86,6 @@
         @include media.L {
             flex-direction: row;
             align-items: center;
-            gap: var(--size_8);
-        }
-
-        @include media.XL {
-            flex-direction: row;
-            align-items: center;
         }
     }
 
@@ -119,20 +97,13 @@
         align-items: center;
         gap: var(--size_10);
         align-self: stretch;
-        border: 0.1rem solid var(--color-card-border);
+        border: 1px solid var(--color-card-border);
         background: var(--color-white);
 
         @include media.L {
             height: var(--size_96);
-            padding: 0 var(--size_24);
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        @include media.XL {
-            height: var(--size_96);
-            padding: 0 var(--size_24);
+            padding-block: 0;
+            padding-inline: var(--size_24);
         }
 
         img {
@@ -143,7 +114,6 @@
             @include media.L {
                 height: auto;
                 max-height: 100%;
-                width: auto;
             }
         }
     }
@@ -151,21 +121,16 @@
     &__right {
         position: absolute;
         inset-inline-end: 0;
-        bottom: var(--size_60);
-        width: 18.4rem;
-        height: 18.2rem;
+        inset-block-end: var(--size_60);
+        width: fluid(184, 190);
+        height: fluid(182, 190);
 
         @include media.L {
-            bottom: 0;
-            width: 20rem;
-            height: 20rem;
+            inset-block-end: 0;
         }
 
         @include media.XL {
-            bottom: 0;
-            inset-inline-end: 2.5rem;
-            width: 19rem;
-            height: 19rem;
+            inset-inline-end: 1.5625rem;
         }
     }
 
@@ -173,6 +138,6 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        margin-top: calc(0rem - var(--size_15));
+        margin-block-start: calc(0rem - var(--size_15));
     }
 }

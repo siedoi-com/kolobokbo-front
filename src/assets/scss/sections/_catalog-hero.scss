@@ -7,17 +7,17 @@
     flex-direction: column;
     padding: var(--size_24) var(--size_16) var(--size_80);
     background: rgba(253, 248, 243, 1);
-    border-bottom: 0.1rem solid var(--color-black);
+    border-bottom: 1px solid var(--color-black);
     overflow: hidden;
 
     @include media.L {
         padding: var(--size_48);
-        height: 56rem;
+        height: 35rem;
     }
 
     @include media.XL {
-        height: 72rem;
-        padding: 12rem 0 0 8rem;
+        height: 45rem;
+        padding: 7.5rem 0 0 5rem;
     }
 
    &__image-wrap {
@@ -27,7 +27,7 @@
     pointer-events: none;
 
     @include media.L{
-        height: 61rem;
+        height: 38.125rem;
     }
 
     @include media.XL{
@@ -37,7 +37,7 @@
 
 &__image {
     position: absolute;
-    top: 35rem;
+    top: 21.875rem;
     inset-inline-start: 50%;
     width: 190%;
     max-width: none;
@@ -70,11 +70,11 @@
     .breadcrumbs {
         position: relative;
         z-index: 1;
-        margin-top: 7rem;
+        margin-top: 4.375rem;
         color: var(--color-text-additional);
 
         @include media.L {
-            margin-top: 9.5rem;
+            margin-top: 5.9375rem;
             font-size: var(--size_16);
         }
     }
@@ -86,21 +86,21 @@
         flex-direction: column;
         align-items: flex-start;
         gap: var(--size_8);
-        margin-top: 17rem;
+        margin-top: 10.625rem;
 
         .button {
             align-self: stretch;
             justify-content: center;
-            margin-top: 4rem;
+            margin-top: 2.5rem;
 
             @include media.L {
                 align-self: flex-start;
-                margin-top: 3rem;
-                width: 26rem;
+                margin-top: 1.875rem;
+                width: 16.25rem;
             }
 
             @include media.XL {
-                margin-top: 3.5rem;
+                margin-top: 2.1875rem;
             }
         }
 
@@ -128,17 +128,17 @@
         }
 
         @include media.XL {
-            font-size: 7.2rem;
+            font-size: 4.5rem;
         }
     }
 
     &__title-decor {
         display: none;
         position: absolute;
-        top: -4rem;
-        inset-inline-end: -8rem;
-        width: 6.5rem;
-        height: 7.1rem;
+        top: -2.5rem;
+        inset-inline-end: -5rem;
+        width: 4.0625rem;
+        height: 4.4375rem;
         transform: rotate(100deg);
         color: var(--color-black);
         pointer-events: none;
@@ -148,10 +148,10 @@
         }
 
         @include media.XL {
-            top: -3rem;
-            inset-inline-end: -8rem;
-            width: 7.5rem;
-            height: 8.1rem;
+            top: -1.875rem;
+            inset-inline-end: -5rem;
+            width: 4.6875rem;
+            height: 5.0625rem;
         }
     }
 

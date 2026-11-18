@@ -5,17 +5,17 @@
     display: flex;
     align-items: flex-start;
     gap: var(--size_24);
-    min-width: 30.2rem;
+    min-width: 18.875rem;
     padding: var(--size_24) var(--size_24) var(--size_10) 0;
-    border-bottom: 0.1rem solid var(--color-gray-400);
+    border-bottom: 1px solid var(--color-gray-400);
     position: relative;
 
     &__image {
-        width: 10rem;
-        height: 8.6rem;
+        width: 6.25rem;
+        height: 5.375rem;
         object-fit: cover;
         flex-shrink: 0;
-        padding: 2rem 0rem 0rem 1rem;
+        padding: 1.25rem 0rem 0rem 0.625rem;
     }
 
     &__info {
@@ -44,9 +44,9 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        width: 10rem;
+        width: 6.25rem;
         gap: var(--size_8);
-        border: 0.1rem solid var(--color-black);
+        border: 1px solid var(--color-black);
         padding: var(--size_10);
     }
 
@@ -71,7 +71,7 @@
     }
 
     &__counter-input {
-        width: 2.4rem;
+        width: 1.5rem;
         border: none;
         text-align: center;
         font-size: var(--size_12);
@@ -101,7 +101,7 @@
         background: transparent;
         border: none;
         cursor: pointer;
-        margin-top: 1rem;
+        margin-top: 0.625rem;
         flex-shrink: 0;
         transition:  var(--transition);
 

@@ -8,7 +8,7 @@
     overflow: hidden;
     background: var(--color-white);
     padding: var(--size_64) var(--size_16);
-    border-bottom: 0.1rem solid var(--color-black);
+    border-bottom: 1px solid var(--color-black);
     z-index: 2;
 
     @include media.L {
@@ -22,40 +22,40 @@
   &__decor {
     position: absolute;
     z-index: 0;
-    width: 16rem;
+    width: 10rem;
     height: auto;
     color: var(--color-secondary-accent);
     pointer-events: none;
 
     &--left {
         top: 34%;
-        inset-inline-start: -9rem;
-        width: 21rem;
-        height: 26rem;
+        inset-inline-start: -5.625rem;
+        width: 13.125rem;
+        height: 16.25rem;
         color: var(--color-accent);
         transform: rotate(22deg);
 
         @include media.L {
             top: 47%;
-            inset-inline-start: -9rem;
-            width: 26rem;
-            height: 26rem;
+            inset-inline-start: -5.625rem;
+            width: 16.25rem;
+            height: 16.25rem;
             transform: rotate(19deg);
         }
     }
 
     &--right {
         top: 7%;
-        inset-inline-end: -9rem;
-        width: 21rem;
-        height: 30rem;
+        inset-inline-end: -5.625rem;
+        width: 13.125rem;
+        height: 18.75rem;
         transform: rotate(-23deg) scaleX(-1);
 
         @include media.L {
             top: 24%;
-            inset-inline-end: -9rem;
-            width: 31rem;
-            height: 38rem;
+            inset-inline-end: -5.625rem;
+            width: 19.375rem;
+            height: 23.75rem;
             transform: rotate(-18deg) scaleX(-1);
         }
     }
@@ -170,7 +170,7 @@
     &__quote {
         margin: 0;
         padding: var(--size_8);
-        border-inline-start: 0.2rem solid var(--color-gray-400);
+        border-inline-start: 0.125rem solid var(--color-gray-400);
         color: var(--color-black);
         font-size: var(--size_16);
         font-weight: 600;
@@ -195,13 +195,13 @@
 
         img {
             width: 100%;
-            height: 20rem;
+            height: 12.5rem;
             object-fit: cover;
             object-position: center;
-            box-shadow: 0.8rem 0.8rem 0 0 var(--color-black);
+            box-shadow: 0.5rem 0.5rem 0 0 var(--color-black);
 
             @include media.L {
-                height: 29rem;
+                height: 18.125rem;
             }
         }
     }
@@ -259,8 +259,8 @@
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 3.2rem;
-                    height: 3.2rem;
+                    width: 2rem;
+                    height: 2rem;
                     transition: var(--transition);
 
                     &:hover {
@@ -269,8 +269,8 @@
                 }
 
                 svg {
-                    width: 3.5rem;
-                    height: 3.5rem;
+                    width: 2.1875rem;
+                    height: 2.1875rem;
                 }
             }
 

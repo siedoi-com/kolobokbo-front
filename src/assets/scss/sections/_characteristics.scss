@@ -11,45 +11,45 @@
         pointer-events: none;
 
         &--top {
-            top: 0.8rem;
-            inset-inline-start: -8rem;
-            width: 18.4rem;
-            height: 23.9rem;
+            top: 0.5rem;
+            inset-inline-start: -5rem;
+            width: 11.5rem;
+            height: 14.9375rem;
             transform: rotate(15.3deg);
             color: var(--color-secondary-accent);
 
             @include media.L {
-                top: 14rem;
-                inset-inline-start: -12rem;
-                width: 22.4rem;
-                height: 30.9rem;
+                top: 8.75rem;
+                inset-inline-start: -7.5rem;
+                width: 14rem;
+                height: 19.3125rem;
             }
 
             @include media.XL {
-                top: 15rem;
-                inset-inline-start: -9rem;
+                top: 9.375rem;
+                inset-inline-start: -5.625rem;
             }
         }
 
         &--bottom {
-            inset-inline-end: -8rem;
-            bottom: -12rem;
-            width: 21.7rem;
-            height: 17.1rem;
+            inset-inline-end: -5rem;
+            bottom: -7.5rem;
+            width: 13.5625rem;
+            height: 10.6875rem;
             transform: rotate(55deg);
             color: var(--color-accent);
 
             @include media.L {
-                inset-inline-end: -18rem;
-                bottom: -25rem;
-                width: 34.7rem;
-                height: 35.1rem;
+                inset-inline-end: -11.25rem;
+                bottom: -15.625rem;
+                width: 21.6875rem;
+                height: 21.9375rem;
                 transform: rotate(40deg);
             }
 
             @include media.XL {
-                inset-inline-end: -18rem;
-                bottom: -20rem;
+                inset-inline-end: -11.25rem;
+                bottom: -12.5rem;
             }
         }
     }
@@ -98,7 +98,7 @@
         @include media.L {
             order: 1;
             flex: 1 0 0;
-            max-width: 32rem;
+            max-width: 20rem;
             margin-top: var(--size_60);
         }
 
@@ -128,7 +128,7 @@
         align-items: center;
         gap: var(--size_12);
         padding: var(--size_8) 0;
-        border-bottom: 0.1rem solid var(--color-card-border);
+        border-bottom: 1px solid var(--color-card-border);
 
         @include media.XL {
             padding: var(--size_12) 0;
@@ -176,7 +176,7 @@
 
         @include media.L {
             order: 2;
-            flex: 0 0 32rem;
+            flex: 0 0 20rem;
             padding-bottom: var(--size_55);
         }
     }
@@ -187,12 +187,12 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        width: 6.9rem;
+        width: 4.3125rem;
         margin-top: var(--size_32);
 
         @include media.L {
-            width: 14.4rem;
-            height: 14.2rem;
+            width: 9rem;
+            height: 8.875rem;
             margin-top: var(--size_70);
         }
     }
@@ -203,12 +203,12 @@
         inset-inline-start: 50%;
         transform: translate(-50%, -50%);
         z-index: 0;
-        width: 7.6rem;
-        height: 7.5rem;
+        width: 4.75rem;
+        height: 4.6875rem;
 
         @include media.L {
-            width: 14.4rem;
-            height: 14.2rem;
+            width: 9rem;
+            height: 8.875rem;
         }
     }
 
@@ -250,26 +250,26 @@
         font-size: var(--size_10);
         font-weight: 500;
         text-align: center;
-        margin-top: 1rem;
+        margin-top: 0.625rem;
 
         @include media.L {
-            font-size: 1.4rem;
+            font-size: 0.875rem;
         }
     }
 
     &__badge-spark {
         position: absolute;
-        top: 2rem;
-        inset-inline-end: 2.5rem;
-        width: 4rem;
-        height: 4rem;
+        top: 1.25rem;
+        inset-inline-end: 1.5625rem;
+        width: 2.5rem;
+        height: 2.5rem;
         color: var(--color-black);
 
         @include media.L {
-            top: 4rem;
-            inset-inline-end: 4.5rem;
-            width: 6rem;
-            height: 6rem;
+            top: 2.5rem;
+            inset-inline-end: 2.8125rem;
+            width: 3.75rem;
+            height: 3.75rem;
         }
     }
 
@@ -328,18 +328,18 @@
     &__dots {
         display: flex;
         align-items: center;
-        gap: 0.4rem;
+        gap: 0.25rem;
     }
 
     &__dot {
-        width: 0.8rem;
-        height: 0.8rem;
+        width: 0.5rem;
+        height: 0.5rem;
         border-radius: 50%;
         background: var(--color-dot-inactive);
 
         @include media.L {
-            width: 1.2rem;
-            height: 1.2rem;
+            width: 0.75rem;
+            height: 0.75rem;
         }
 
         &--active {

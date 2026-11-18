@@ -1,0 +1,158 @@
+---
+description: ADA and WCAG 2.2 AA accessibility checklist - use for accessibility audits, keyboard, focus, contrast, forms, modals, motion, screen readers
+alwaysApply: false
+---
+<!-- Generated from /Users/a1406/Desktop/Projects/ai-rules/general/ada.md. Edit the source and re-run bin/install.sh. -->
+
+# ADA / WCAG 2.2 AA checklist
+
+Use when auditing a site for **ADA Title III** readiness or **WCAG 2.2 Level AA**.
+This is a **verification checklist** — audit/planning produces findings only; do not change code until the user approves.
+
+Each item says who usually owns it: **Code** (theme/app), **Design** (tokens, contrast, motion), **Content** (copy, alt, captions), **Admin** (CMS, apps, hosting), **Legal** (statement, privacy).
+
+Standard: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) Level **A + AA**. Levels A and AA are both required for typical ADA website claims.
+
+## How to audit
+
+1. Pick one URL per template type (home, listing/collection, product/detail, search, cart/form, blog/article, 404, account if any).
+2. Run automated checks (axe DevTools / Playwright+axe / Lighthouse Accessibility) — treat them as signals, not proof.
+3. Manual pass: keyboard only, zoom 200%, reflow at 320px CSS width, `prefers-reduced-motion`, VoiceOver or NVDA on critical flows (nav, search, add-to-cart, checkout entry, forms, modals).
+4. Report findings as a checklist: severity (**C** Critical / **S** Serious / **M** Moderate), WCAG criterion, where (URL + selector or file), concrete fix, owner.
+5. Remediate in sprints (Critical → Serious → Moderate). Re-test the same URLs after each sprint.
+6. Do **not** install overlay “accessibility widgets” (accessiBe, UserWay, etc.) as a substitute for fixing the site.
+
+---
+
+## 1. Page structure and semantics (1.3.1, 2.4.1, 2.4.2, 2.4.6, 3.1.1)
+
+- [ ] `<html lang="…">` matches the page language (and updates per locale if multi-language). **Code**
+- [ ] Unique, descriptive `<title>` per template. **Code/Content**
+- [ ] Landmarks: one `<header>`, one `<main>`, `<nav>` labelled when multiple, `<footer>`. **Code**
+- [ ] Skip link is the first focusable control, becomes visible on focus, jumps to `#main` (or equivalent). **Code**
+- [ ] Exactly one `<h1>` per page; heading levels do not skip (H2 → H3). Visual size comes from classes, not tag. **Code/Content**
+- [ ] Lists, tables, and form groups use real semantics (`<ul>`/`<ol>`, `<th scope>`, `<fieldset>`/`<legend>` where needed). **Code**
+- [ ] No clickable non-interactive elements (`div`/`span` with only `onclick`) — use `<button>` or `<a href>`. **Code**
+
+## 2. Keyboard and focus (2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11)
+
+- [ ] All interactive controls are reachable with Tab / Shift+Tab in a logical order matching the visual layout. **Code**
+- [ ] No keyboard trap (except intentional modal traps that can be exited with Escape and a close control). **Code**
+- [ ] Visible focus indicator on every interactive control (`:focus-visible`), ≥ 3:1 against adjacent colors. **Code/Design**
+- [ ] Focused controls are not fully hidden under sticky headers, chat widgets, or cookie banners (`scroll-padding` / `scroll-margin`). **Code**
+- [ ] Custom widgets (tabs, accordions, menus, carousels) implement expected keyboard patterns (arrows / Home / End / Escape as appropriate). **Code**
+
+## 3. Links and buttons (2.4.4, 2.5.3, 4.1.2)
+
+- [ ] Link/button accessible name describes the action or destination (no bare “Read more” / “Shop now” / “Learn more” without context). **Code/Content**
+- [ ] Icon-only controls have an accessible name (`aria-label` or visually hidden text). **Code**
+- [ ] Accessible name includes the visible label text (speech-input / 2.5.3). Don’t set an `aria-label` that contradicts visible text. **Code**
+- [ ] Repeated identical CTAs (e.g. “Add to cart”) include the product/item name in the accessible name. **Code**
+- [ ] `<a>` navigates; `<button type="button">` performs an action. Disabled controls don’t steal a dead tab stop without explanation. **Code**
+- [ ] Links that open a new tab warn the user (visible text or `aria-label`) and use `rel="noopener noreferrer"`. **Code**
+
+## 4. Images and non-text content (1.1.1, 1.4.5, 1.4.11)
+
+- [ ] Meaningful images have descriptive `alt` (what + context; no “image of”). **Code/Content**
+- [ ] Decorative images / secondary hover images / duplicated carousel copies: `alt=""`. **Code**
+- [ ] Complex images (charts, infographics) have a text alternative or adjacent description. **Content/Code**
+- [ ] Text is not baked into images when it can be real text (heroes, promos). **Design/Content**
+- [ ] Icons that convey state (cart count, wishlist, sale) are not color-only and have a text alternative. **Code**
+
+## 5. Color and contrast (1.4.1, 1.4.3, 1.4.11)
+
+- [ ] Body / UI text ≥ **4.5:1** against its background; large text (≥18.5px bold or ≥24px) ≥ **3:1**. **Design/Code**
+- [ ] Placeholder and muted/secondary text also meet contrast (placeholders alone are not labels). **Design/Code**
+- [ ] Non-text UI (borders of inputs, focus rings, icons that convey meaning, graph lines) ≥ **3:1**. **Design/Code**
+- [ ] Color is never the only signal (errors, required fields, sale/stock, selected filters). Add text/icon/pattern. **Code/Design**
+- [ ] Measure with real brand tokens and real photography overlays — not only Figma swatches. **Design**
+
+## 6. Motion, time, and media (1.2.x, 1.4.2, 2.2.1, 2.2.2, 2.3.1)
+
+- [ ] Auto-playing motion (marquees, carousels, animated backgrounds) that lasts >5s has a **pause / stop / hide** control. **Code**
+- [ ] Autoplaying video/audio >3s is pausable or does not autoplay with sound. **Code**
+- [ ] `prefers-reduced-motion: reduce` disables or greatly reduces non-essential animations (`animation`, parallax, autoplay carousels) — not only `transition`. **Code**
+- [ ] Nothing flashes more than 3 times per second. **Design/Code**
+- [ ] Video with speech has captions; audio-only has a transcript where required (AA for prerecorded). **Content/Admin**
+- [ ] Decorative looping videos are muted and have a pause path. **Code**
+
+## 7. Forms (1.3.5, 3.3.1, 3.3.2, 3.3.3, 3.3.4, 4.1.3)
+
+- [ ] Every input has a persistent programmatic label (`<label for>`, `aria-labelledby`, or `aria-label`). Placeholder is not the only label. **Code**
+- [ ] Personal-data fields use correct `autocomplete` values. **Code**
+- [ ] Required fields are indicated in text (not color alone) and in the accessibility tree (`required` / `aria-required`). **Code**
+- [ ] Errors are identified in text, associated with the field (`aria-describedby` / `aria-invalid`), and announced (`role="alert"` or polite live region as appropriate). **Code**
+- [ ] Error messages describe how to fix the problem. **Code/Content**
+- [ ] Success confirmations are announced to assistive tech (live region), not only a visual state that requires seeing the page. **Code**
+- [ ] Form submission failures are never reported as success. Check HTTP/`ok`/API status before success UI. **Code**
+
+## 8. Modals, drawers, menus (2.1.2, 2.4.3, 4.1.2)
+
+- [ ] Dialog has `role="dialog"` (or equivalent), `aria-modal="true"`, and an accessible name. **Code**
+- [ ] Opening moves focus inside; Tab cycles within; Escape and a visible close control dismiss. **Code**
+- [ ] Background is inert / `aria-hidden` so assistive tech and Tab cannot reach it. **Code**
+- [ ] Closing returns focus to the control that opened it. **Code**
+- [ ] Trigger reflects state: `aria-expanded`, `aria-controls` pointing at the panel id. **Code**
+- [ ] Mobile menu has a clear close control and can be closed without refreshing. **Code**
+
+## 9. Navigation and wayfinding (2.4.5, 1.3.1, 3.2.3, 3.2.4)
+
+- [ ] More than one way to find content (nav + search and/or sitemap), except for single-page/step processes. **Code**
+- [ ] Current page/section indicated with `aria-current="page"` (or equivalent) where a nav exists. **Code**
+- [ ] **No self-referencing logo link (mandatory).** On the homepage (including its locale-prefixed variants, e.g. `/uk`) the header logo is a non-interactive `<div>`/`<span>` — no `<a>`, no `tabindex`, no pointer cursor — so screen readers don't announce a link to the current page and keyboard users don't get a redundant focus stop. On inner pages it's a link to the homepage whose accessible name contains the store name (2.5.3), e.g. `aria-label="Brand — на головну"`. Both states share the same wrapper class, so the logo keeps identical size and alignment (no layout shift). The logo image keeps its own text alternative (`alt` / `role="img"` + `aria-label`) on the homepage. Next.js: `frontend/nextjs.md` §12 → Smart logo linking; classic/WP: branch on the current URL / `is_front_page()`. **Code**
+- [ ] **Semantic breadcrumbs (mandatory).** `<nav aria-label="Хлібні крихти">` (localized "Breadcrumbs") → `<ol>` → `<li>` per level. The last item (current page) is `<span aria-current="page">` text — never a link, never a `Tab` stop. Separators are decorative: CSS `li + li::before { content: '/' / ''; }` (empty alt text, so they aren't read aloud) or an inline character/icon with `aria-hidden="true"`. Paired with `BreadcrumbList` structured data (`general/seo.md` §7). Next.js: `frontend/nextjs.md` §12 → Semantic & accessible breadcrumbs. **Code**
+- [ ] Consistent navigation order and labeling across pages. **Code/Content**
+- [ ] Components with the same function have consistent accessible names sitewide. **Code**
+
+## 10. Touch targets and pointer (2.5.1, 2.5.2, 2.5.7, 2.5.8)
+
+- [ ] Pointer targets are at least **24×24 CSS px** (WCAG 2.2); prefer ≥44×44 for primary mobile controls. Hit area may be larger than the visible icon. **Code/Design**
+- [ ] Swipe-only or drag-only carousels/sliders also have buttons or another non-drag alternative. **Code**
+- [ ] Actions complete on pointer **up**, and can be aborted by moving off the target (no irrevocable `touchstart`/`mousedown` submits). **Code**
+
+## 11. Dynamic content and status (4.1.3, 3.2.1, 3.2.2)
+
+- [ ] Status messages (cart updated, search results count, form errors/success, loading) are announced via an ARIA live region without moving focus unexpectedly. **Code**
+- [ ] Changing a setting (filter, sort, quantity) does not unexpectedly change context unless the user was warned or initiated a submit. **Code**
+- [ ] Loading / empty / error states are perceivable to AT users, not only spinners. **Code**
+
+## 12. Zoom, reflow, and text spacing (1.4.4, 1.4.10, 1.4.12)
+
+- [ ] Page usable at 200% zoom without loss of content or functionality. **Code**
+- [ ] At 320px CSS width, content reflows without required horizontal scrolling (except data tables, maps, etc.). **Code**
+- [ ] Content survives user text-spacing overrides (line height 1.5×, paragraph/word/letter spacing). Avoid fixed heights that clip text. **Code**
+
+## 13. Third parties and checkout
+
+- [ ] Third-party embeds (reviews, chat, email popups, loyalty, wishlist apps) inventoried; known a11y issues flagged to vendor / VPAT requested. **Admin**
+- [ ] Hosted checkout (Shopify, Stripe, etc.) noted as platform responsibility; cart and “proceed to checkout” on-site still must be accessible. **Admin/Legal**
+- [ ] Cookie/consent banners are keyboard accessible, don’t trap focus, and don’t permanently obscure content. **Admin/Code**
+
+## 14. Process, docs, and legal (ADA program)
+
+- [ ] Public **Accessibility Statement** page: standard claimed (WCAG 2.2 AA), known limitations, contact method for issues, last review date. **Legal/Content**
+- [ ] Feedback channel monitored; issues tracked to remediation. **Admin/Legal**
+- [ ] Remediations re-tested with keyboard + one screen reader before marking done. **Code**
+- [ ] Optional: VPAT / ACR for enterprise buyers. **Legal**
+
+---
+
+## Severity guide for findings
+
+| Severity | Meaning | When to ship |
+| --- | --- | --- |
+| **Critical** | Blocks a primary task for keyboard or AT users (trap, unnamed submit, unusable modal) | Fix before release |
+| **Serious** | Major barrier (contrast fail on body text, no pause on autoplay, missing labels) | Fix this sprint |
+| **Moderate** | Friction / best practice (heading polish, redundant AT text) | Backlog |
+
+## Suggested agent output format
+
+When asked to audit, return:
+
+1. **Verdict** — AA-ready or not, top blockers.
+2. **Must-do** — Critical + Serious checklist items with WCAG id, impact, where, fix, owner.
+3. **Moderate backlog** — short bullets.
+4. **Out of scope / escalate** — checkout, vendors, legal, design tokens needing sign-off.
+5. **Sprint plan** — 1 / 2 / 3 with rough effort (S/M/L).
+
+Do not implement fixes in the same turn as the audit unless the user explicitly asks.

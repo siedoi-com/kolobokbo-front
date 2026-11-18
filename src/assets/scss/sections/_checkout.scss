@@ -6,7 +6,7 @@
     overflow: hidden;
     background: var(--color-white);
     padding: var(--size_50) var(--size_16);
-    border-bottom: 0.1rem solid var(--color-black);
+    border-bottom: 1px solid var(--color-black);
 
     @include media.L {
         padding: var(--size_72) var(--size_48);
@@ -19,24 +19,24 @@
    &__decor {
     position: absolute;
     z-index: 0;
-    width: 12.4rem;
+    width: 7.75rem;
     height: auto;
     pointer-events: none;
 
     &--top {
         color: var(--color-accent);
-        inset-inline-start: -32rem;
-        top: -19rem;
-        width: 46.8rem;
-        height: 35.3rem;
+        inset-inline-start: -20rem;
+        top: -11.875rem;
+        width: 29.25rem;
+        height: 22.0625rem;
     }
 
     &--bottom {
         color: var( --color-secondary-accent);
-        width: 43.8rem;
-        height: 33.3rem;
-    inset-inline-end: -15rem;
-    bottom: -18rem;
+        width: 27.375rem;
+        height: 20.8125rem;
+    inset-inline-end: -9.375rem;
+    bottom: -11.25rem;
     transform: rotate(-13deg);
 
     }
@@ -67,10 +67,10 @@
 
     &__title-underline {
         display: block;
-        width: 40.3rem;
-        height: 1rem;
+        width: 25.1875rem;
+        height: 0.625rem;
         color: var(--color-accent);
-        margin-inline-start: -4rem;
+        margin-inline-start: -2.5rem;
 
     }
 
@@ -86,7 +86,7 @@
         flex-direction: row;
         align-items: flex-start;
         gap: var(--size_32);
-        max-width: 148rem; 
+        max-width: 92.5rem; 
         margin-inline: auto;
     }
 }
@@ -127,26 +127,26 @@
 
     &__title-decor {
         position: absolute;
-        inset-inline-end: 11rem;
+        inset-inline-end: 6.875rem;
         bottom: 0rem;
-        width: 2.6rem;
-        height: 2.8rem;
+        width: 1.625rem;
+        height: 1.75rem;
         transform: rotate(108deg);
         color: var(--color-black);
         pointer-events: none;
 
         @include media.L {
-            inset-inline-end: 58rem;
+            inset-inline-end: 36.25rem;
         }
     }
 
     .mini-cart__list {
         flex: none;
         min-height: auto;
-        max-height: 41rem;
+        max-height: 25.625rem;
 
         @include media.L{
-            max-height: 45rem;
+            max-height: 28.125rem;
         }
 
          @include media.XL{
@@ -165,8 +165,8 @@
             &__image {
 
                 @include media.L{
-                    width: 14rem ;
-                height: 12rem ;
+                    width: 8.75rem ;
+                height: 7.5rem ;
                 }
             }
 
@@ -203,7 +203,7 @@
         gap: var(--size_8);
         margin-top: var(--size_24);
         padding-top: var(--size_16);
-        border-top: 0.1rem solid var(--color-card-border);
+        border-top: 1px solid var(--color-card-border);
 
         @include media.XL{
               padding-top: var(--size_64);

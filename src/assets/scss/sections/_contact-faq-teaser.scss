@@ -16,17 +16,17 @@
         display: flex;
         justify-content: center;
         width: 100%;
-        height: 18rem;
+        height: 11.25rem;
         background-color: rgba(253, 245, 235, 1);
         overflow: hidden;
 
         @include media.L {
-            height: 24rem;
+            height: 15rem;
             align-items: center;
         }
 
         @include media.XL {
-            height: 32rem;
+            height: 20rem;
             align-items: center;
         }
     }

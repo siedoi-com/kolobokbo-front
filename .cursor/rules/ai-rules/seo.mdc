@@ -1,0 +1,98 @@
+---
+description: SEO checklist - use when building or reviewing pages and templates, headings, titles, meta descriptions, alt text, redirects, sitemap, Open Graph, structured data
+alwaysApply: false
+---
+<!-- Generated from /Users/a1406/Desktop/Projects/ai-rules/general/seo.md. Edit the source and re-run bin/install.sh. -->
+
+# SEO checklist
+
+Use when building a page/template, reviewing a site, or working through an SEO audit.
+Each item says who usually owns it: **Code** (theme/templates), **Admin** (WP Admin, SEO plugin, hosting, DNS, CDN), **Client** (content and business facts).
+
+For **technical / crawl / indexation** audit deliverables (parameter URLs, canonical traps, sitemap errors, `noindex`/`Disallow` blockers), format findings per `seo/technical-audit.md` — five-field developer tasks, High first.
+
+## How to audit
+
+1. Collect all public URLs from `sitemap_index.xml` (+ 404 page + known old URLs).
+2. For each URL fetch the HTML with `curl` (add a cache-buster query to bypass CDN cache) and check the items below.
+3. Report per page: what passes, what fails, who owns the fix. Keep a checklist file with one fix per item. Technical/indexation issues use the schema in `seo/technical-audit.md`.
+4. After fixes are uploaded, re-scan everything — not only the pages you touched.
+
+## 1. Indexing and URLs
+
+- [ ] One canonical host (`https://www.` or apex). All other variants 301 to it in one hop. **Admin**
+- [ ] Old/renamed URLs → single-hop 301 to the new URLs (no chains, no 302). Check subdomains too. **Admin**
+- [ ] `<link rel="canonical">` on every page points to itself on the canonical host. **Code/Admin**
+- [ ] `sitemap_index.xml` lists only indexable pages, all on https + canonical host. `robots.txt` points to the https sitemap. **Admin**
+- [ ] No leftover demo content indexable: Hello World post, Sample Page, `Uncategorized` archive, author archives, empty tag/category archives, attachment pages. Delete or `noindex` + remove from sitemap. **Admin**
+- [ ] 404 page returns HTTP 404 (not 200) and has helpful links. **Code**
+- [ ] Staging/dev sites are `noindex` and password-protected. **Admin**
+- [ ] No important content blocked in `robots.txt`; no accidental `noindex` on real pages. **Admin**
+
+## 2. Titles and meta descriptions
+
+- [ ] Unique `<title>` per page, ≈50–60 chars, primary keyword first, brand last (`Home Care in {City}, CA | Brand`). **Admin/Client**
+- [ ] Unique meta description per page, ≈150–160 chars, what the page offers + call to action. **Admin/Client**
+- [ ] Location/service naming is identical everywhere: title, H1, URL slug, schema, Google Business Profile. **Client**
+- [ ] If an SEO plugin (Yoast, Rank Math) is active, it owns title/meta/OG/schema — the theme must not print duplicates. Drafts from code go into the plugin fields. **Code/Admin**
+
+## 3. Headings
+
+- [ ] Exactly one `<h1>` per page, describing the page (not the brand, not a slogan only). **Code/Client**
+- [ ] H2 → H3 → H4 without skipped levels. Tabs/accordions: tab title = H2 (can be visually hidden), item = H3. **Code**
+- [ ] Headings are used for structure, not for styling. Eyebrow labels above titles, subtitles, form/success messages, modal texts, slider duplicates → `<p>` / `<span>` with the same classes. **Code**
+- [ ] In a slider only the first slide title is H1; the rest are H2 (or `<p>`). **Code**
+- [ ] Plugin-generated headings (form titles, widgets) are turned off or fit the hierarchy. **Admin**
+- [ ] WYSIWYG content uses H2 for main sections (page already has H1). **Client/Admin**
+- [ ] Styles are bound to classes, so a tag swap doesn't change visuals; neutralise UA defaults (`font-weight`, margins) when swapping. **Code**
+
+## 4. Images
+
+- [ ] Meaningful images: descriptive `alt` (what is shown + context, no "image of", no keyword stuffing). **Code/Admin**
+- [ ] Decorative images (waves, backgrounds, icons next to text): `alt=""`. **Code**
+- [ ] Logo: `alt` = brand name, with a fallback in the template when the media field is empty. **Code**
+- [ ] Descriptive file names for new uploads (`caregiver-helping-senior.webp`, not `IMG_1234.png`). **Admin**
+
+## 5. Links
+
+- [ ] No empty or `#` hrefs on real links; JS-built links have a real fallback URL. **Code**
+- [ ] Descriptive anchor text (not "click here"); icon-only links have `aria-label`. **Code**
+- [ ] Internal links between related pages (services ↔ locations ↔ FAQ ↔ contact). **Client/Admin**
+- [ ] External links in new tabs have `rel="noopener"`; paid/UGC links use `rel="sponsored"`/`"ugc"`. **Code**
+- [ ] No broken internal links (crawl after launch and after URL changes). **Admin**
+
+## 6. Social previews
+
+- [ ] Open Graph: `og:title`, `og:description`, `og:image` (1200×630, < 300 KB), `og:url`, `og:type`, `og:site_name`. **Admin/Code**
+- [ ] Twitter Card: `summary_large_image`. **Admin/Code**
+- [ ] Default share image set sitewide; key pages have their own. **Admin**
+
+## 7. Structured data (JSON-LD)
+
+- [ ] `Organization` (or `WebSite`) sitewide: name, URL, logo, sameAs (social profiles). **Code/Admin**
+- [ ] `LocalBusiness` (most specific subtype) on each location page: name, address, phone, geo, opening hours, URL. **Code + Client**
+- [ ] `FAQPage` only where Q&A is visible on the page. **Code**
+- [ ] `BreadcrumbList` matching the visible breadcrumbs: one per page, JSON-LD (not mixed with microdata), every `ListItem` with a 1-based `position`, `name` and absolute canonical `item` URL — including the current page, whose visible item isn't a link. **Code**
+- [ ] Never ship placeholders (`TODO`, fake phone/hours) — omit empty fields instead. **Code**
+- [ ] Validate with Google Rich Results Test and Schema.org validator. Don't duplicate what the SEO plugin already outputs. **Code**
+
+## 8. Content quality
+
+- [ ] Each location page has unique content: service area, nearby hospitals/partners, license, address, how to start. No city-name-swap duplicates. **Client**
+- [ ] No thin pages: contact/locations/listing pages have an intro and useful links. **Client/Admin**
+- [ ] NAP (name, address, phone) identical on site, schema, GBP, directories. **Client**
+- [ ] Grammar/typos checked in headings and CTAs. **Client**
+
+## 9. Technical
+
+- [ ] HTTPS everywhere, no mixed content. **Admin**
+- [ ] Mobile-friendly: viewport meta, no horizontal scroll, tap targets ≥ 48 px. **Code**
+- [ ] `lang` attribute on `<html>`. **Code**
+- [ ] Breadcrumbs visible on inner pages. **Code**
+- [ ] Core Web Vitals in the green — see `general/pagespeed.md`. **Code/Admin**
+- [ ] Google Search Console: property verified, sitemap submitted, coverage errors fixed, "Validate fix" after redirects. **Admin**
+
+## 10. Off-site (not code)
+
+- [ ] Google Business Profile, Yelp, Bing Places, Apple Maps, directories: website URL updated to the final page URLs, consistent NAP. **Client/Admin**
+- [ ] Analytics (GA4) and Search Console connected; one analytics install (theme **or** plugin, not both). **Admin**

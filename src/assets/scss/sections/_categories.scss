@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .categories {
     // Clip at section edges; list breakout scrolls through the gutters
@@ -10,56 +11,36 @@
         flex-direction: column;
         align-items: center;
         overflow: visible;
-        padding-block: var(--size_42) var(--size_32);
+        padding-block: fluid(42, 55) fluid(32, 40);
 
         @include media.L {
             width: 100%;
-            padding-block: var(--size_60) var(--size_45);
-        }
-
-        @include media.XL {
-            padding-block: var(--size_55) var(--size_40);
         }
     }
 
     &__title {
         color: var(--color-black);
         text-align: center;
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 800;
         line-height: normal;
         text-transform: uppercase;
         align-self: stretch;
-
-        @include media.L {
-            font-size: var(--size_20);
-        }
-
-        @include media.XL {
-            font-size: var(--size_24);
-        }
     }
 
     &__list {
         display: flex;
         align-items: center;
-        gap: var(--size_32);
+        gap: fluid(32, 50);
         list-style: none;
         overflow-x: auto;
         scrollbar-width: none;
         width: 100%;
         -webkit-overflow-scrolling: touch;
+        margin-block-start: fluid(0, 25);
 
         &::-webkit-scrollbar {
             display: none;
-        }
-
-        @include media.L {
-            gap: 5rem;
-        }
-
-        @include media.XL {
-            margin-top: 2.5rem;
         }
     }
 
@@ -113,10 +94,6 @@
         @include media.L {
             flex: 1;
         }
-
-        @include media.XL {
-            flex: 1;
-        }
     }
 
     &__btn {
@@ -124,7 +101,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: var(--size_15) 0;
+        padding-block: var(--size_15);
         border: none;
         background: transparent;
         cursor: pointer;
@@ -133,10 +110,6 @@
         color: inherit;
 
         @include media.L {
-            width: 100%;
-        }
-
-        @include media.XL {
             width: 100%;
         }
     }
@@ -149,27 +122,25 @@
 
     &__blob {
         position: absolute;
-        top: 10%;
+        inset-block-start: 10%;
         inset-inline-start: 70%;
         transform: translateX(-50%);
-        width: 7.3rem;
-        height: 7.2rem;
+        width: 4.5625rem;
+        height: 4.5rem;
         z-index: 0;
         opacity: 0;
         pointer-events: none;
-        transition:  var(--transition);
+        transition: var(--transition);
         color: var(--blob-color);
 
         @include media.L {
-            top: 50%;
+            inset-block-start: 50%;
             inset-inline-start: 65%;
             transform: translate(-50%, -60%);
         }
 
         @include media.XL {
-            top: 50%;
             inset-inline-start: 55%;
-            transform: translate(-50%, -60%);
         }
     }
 
@@ -181,54 +152,42 @@
     &__icon {
         position: relative;
         z-index: 1;
-        width: 6.2rem;
-        height: 6.2rem;
+        width: fluid(62, 100);
+        height: fluid(62, 100);
         color: var(--color-black);
         flex-shrink: 0;
-
-        @include media.L {
-            width: 10rem;
-            height: 10rem;
-        }
     }
 
     &__btn--all &__icon {
         fill: none;
         stroke: currentColor;
-        stroke-width: 0.3rem;
+        stroke-width: 0.1875rem;
     }
 
     &__label {
         position: relative;
         z-index: 1;
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 20);
         font-weight: 600;
         line-height: normal;
         text-transform: uppercase;
         white-space: nowrap;
         text-align: center;
-
-        @include media.L {
-            font-size: var(--size_18);
-            margin-top: 0.8rem;
-            font-weight: 600;
-        }
-
-        @include media.XL {
-            font-size: var(--size_20);
-        }
+        margin-block-start: fluid(0, 8);
     }
-//  Page Catalog — own gutters (not shared .container yet)
+
+    // Page Catalog — own gutters (not shared .container yet)
     &--catalog {
-        padding: 7rem 0 6rem 6rem;
+        padding-block: fluid(70, 22) fluid(60, 22);
+        padding-inline: fluid(60, 86) 0;
 
         @include media.L {
-            padding: 5rem var(--size_75);
+            padding-inline: var(--size_75);
         }
 
         @include media.XL {
-            padding: var(--size_22) var(--size_86);
+            padding-inline: var(--size_86);
         }
 
         .categories__container {
@@ -239,15 +198,11 @@
 
 .categories--catalog {
     .categories__list {
-        gap: 10rem;
-
-        @include media.L {
-            gap: 6rem;
-        }
+        gap: fluid(100, 60);
     }
 
     .categories__icon {
-        width: 10rem;
-        height: 10rem;
+        width: 6.25rem;
+        height: 6.25rem;
     }
 }

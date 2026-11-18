@@ -32,7 +32,7 @@
         gap: var(--size_8);
         width: 100%;
         padding: var(--size_24) var(--size_8);
-        border: 0.1rem solid var(--color-advantage-border);
+        border: 1px solid var(--color-advantage-border);
         cursor: pointer;
         transition: var(--transition);
 
@@ -98,17 +98,17 @@
     &__price-underline {
         position: absolute;
         inset-inline-start: 0;
-        bottom: -0.4rem;
-        width: 7.7rem;
-        height: 0.4rem;
+        bottom: -0.25rem;
+        width: 4.8125rem;
+        height: 0.25rem;
         color: var(--color-text-additional);
         pointer-events: none;
     }
 
     &__icon {
         flex-shrink: 0;
-        width: 8rem;
-        height: 6.8rem;
+        width: 5rem;
+        height: 4.25rem;
         object-fit: contain;
 
         @include media.L {

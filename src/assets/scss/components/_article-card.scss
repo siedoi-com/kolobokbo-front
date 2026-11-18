@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    border: 0.1rem solid var(--color-black);
+    border: 1px solid var(--color-black);
     background: var(--color-white);
     transition:  var(--transition);
 
@@ -14,7 +14,7 @@
         }
 
         .button__icon {
-            transform: translateX(1rem) rotate(180deg);
+            transform: translateX(0.625rem) rotate(180deg);
         }
     }
 
@@ -26,7 +26,7 @@
     &__image {
         display: block;
         box-sizing: border-box;
-        padding: 2.4rem 0.8rem;
+        padding: 1.5rem 0.5rem;
         width: 100%;
         height: auto;
         object-fit: cover;
@@ -35,13 +35,14 @@
     &__bottom {
         display: flex;
         flex-direction: column;
-        padding: 0 0.8rem 6rem;
+        padding-block: 0 3.75rem;
+        padding-inline: 0.5rem;
     }
 
     &__text {
         display: flex;
         flex-direction: column;
-        margin-top: 1.5rem;
+        margin-top: 0.9375rem;
     }
 
     &__title {
@@ -62,8 +63,8 @@
     &__date::after {
         content: '';
         display: inline-block;
-        width: 0.8rem;
-        height: 0.8rem;
+        width: 0.5rem;
+        height: 0.5rem;
         margin-inline-start: var(--size_12);
         background: var(--color-black);
         vertical-align: middle;

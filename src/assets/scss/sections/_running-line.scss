@@ -1,38 +1,56 @@
-@use "../global/media";
-
 .running-line {
     background: rgba(200, 239, 37, 0.80);
-    border-top: 0.1rem solid var(--color-black);
-    border-bottom: 0.1rem solid var(--color-black);
+    border-top: 1px solid var(--color-black);
+    border-bottom: 1px solid var(--color-black);
     overflow: hidden;
 
     &__inner {
         display: flex;
         align-items: center;
+        width: max-content;
         white-space: nowrap;
-        animation: marquee 10s linear infinite;
+        animation: running-line-marquee var(--marquee-duration, 10s) linear infinite;
     }
 
     span {
-    display: flex;
-    align-items: center;
-    gap: var(--size_8);
-    padding: var(--size_8) 0;
-    font-size: var(--size_12);
-    font-weight: 600;
-    text-transform: uppercase;
-    color: var(--color-black);
-}
+        display: flex;
+        align-items: center;
+        gap: var(--size_8);
+        padding-block: var(--size_8);
+        padding-inline: var(--size_8);
+        font-size: var(--size_12);
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--color-black);
+    }
 
     &__icon {
-        width: 2.3rem;
-        height: 2.3rem;
+        width: 1.4375rem;
+        height: 1.4375rem;
         flex-shrink: 0;
         color: var(--color-accent);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__inner {
+            animation: none;
+            // Show a single centered unit instead of a frozen off-screen offset
+            width: 100%;
+            justify-content: center;
+
+            > span:not(:first-child) {
+                display: none;
+            }
+        }
+    }
 }
 
-@keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(var(--marquee-width, 50%) * -1)); }
+@keyframes running-line-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(var(--marquee-width, 50%) * -1));
+    }
 }

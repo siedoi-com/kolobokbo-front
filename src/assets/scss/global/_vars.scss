@@ -1,12 +1,17 @@
-@use "media";
+@use "functions" as *;
 
 :root {
   // Fonts
-  --font-secondary: 'Onest', sans-serif;
+  --font-main: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-secondary: var(--font-main);
+  --font-heading: var(--font-main);
 
-  // Layout / shared horizontal gutter (see components/_container.scss)
-  --layout-gutter: var(--size_16);
-  --layout-max: 144rem;
+  // Layout — Project override: Figma gutters 16→80, frame max 1440 total (not rules 1380+gutter)
+  --container-max: 90rem; // 1440 — caps .container box (padding inside)
+  --container-gutter: #{fluid(16, 80)};
+  --layout-gutter: var(--container-gutter); // alias
+  --layout-max: var(--container-max); // alias
+
 
   // Colors
   --color-black: #222;
@@ -22,6 +27,11 @@
   --color-bg-green-light: rgba(200, 239, 37, 0.20);
   --color-bg-cream: #FFF7DE;
   --color-text-additional: #6B7280;
+  --color-text-main: var(--color-black);
+  --color-text-muted: var(--color-text-additional);
+  --color-surface: var(--color-white);
+  --color-border: var(--color-card-border);
+  --color-focus: var(--color-base-red);
 
   // Blob-colors
   --color-blob-all: #FF88B9;
@@ -69,67 +79,68 @@
   // Transitions
   --transition: all 0.3s ease-in-out;
 
-  --size_8: 0.8rem;
-  --size_10: 1rem;
-  --size_12: 1.2rem;
-  --size_14: 1.4rem;
-  --size_15: 1.5rem;
-  --size_16: 1.6rem;
-  --size_18: 1.8rem;
-  --size_20: 2rem;
-  --size_22: 2.2rem;
-  --size_24: 2.4rem;
-  --size_26: 2.6rem;
-  --size_28: 2.8rem;
-  --size_30: 3rem;
-  --size_32: 3.2rem;
-  --size_34: 3.4rem;
-  --size_36: 3.6rem;
-  --size_38: 3.8rem;
-  --size_40: 4rem;
-  --size_41: 4.1rem;
-  --size_42: 4.2rem;
-  --size_44: 4.4rem;
-  --size_45: 4.5rem;
-  --size_48: 4.8rem;
-  --size_50: 5rem;
-  --size_52: 5.2rem;
-  --size_55: 5.5rem;
-  --size_56: 5.6rem;
-  --size_60: 6rem;
-  --size_64: 6.4rem;
-  --size_68: 6.8rem;
-  --size_70: 7rem;
-  --size_72: 7.2rem;
-  --size_75: 7.5rem;
-  --size_80: 8rem;
-  --size_82: 8.2rem;
-  --size_86: 8.6rem;
-  --size_88: 8.8rem;
-  --size_90: 9rem;
-  --size_94: 9.4rem;
-  --size_96: 9.6rem;
-  --size_100: 10rem;
-  --size_106: 10.6rem;
-  --size_110: 11rem;
-  --size_112: 11.2rem;
-  --size_120: 12rem;
-  --size_126: 12.6rem;
-  --size_128: 12.8rem;
-  --size_130: 13rem;
-  --size_132: 13.2rem;
-  --size_144: 14.4rem;
-  --size_150: 15rem;
-  --size_200: 20rem;
-}
+  // Spacing scale (px name → rem at 1rem = 16px). Prefer fluid() in new code.
+  --size_4: 0.25rem;
+  --size_8: 0.5rem;
+  --size_10: 0.625rem;
+  --size_12: 0.75rem;
+  --size_14: 0.875rem;
+  --size_15: 0.9375rem;
+  --size_16: 1rem;
+  --size_18: 1.125rem;
+  --size_20: 1.25rem;
+  --size_22: 1.375rem;
+  --size_24: 1.5rem;
+  --size_26: 1.625rem;
+  --size_28: 1.75rem;
+  --size_30: 1.875rem;
+  --size_32: 2rem;
+  --size_34: 2.125rem;
+  --size_36: 2.25rem;
+  --size_38: 2.375rem;
+  --size_40: 2.5rem;
+  --size_41: 2.5625rem;
+  --size_42: 2.625rem;
+  --size_44: 2.75rem;
+  --size_45: 2.8125rem;
+  --size_48: 3rem;
+  --size_50: 3.125rem;
+  --size_52: 3.25rem;
+  --size_55: 3.4375rem;
+  --size_56: 3.5rem;
+  --size_60: 3.75rem;
+  --size_64: 4rem;
+  --size_68: 4.25rem;
+  --size_70: 4.375rem;
+  --size_72: 4.5rem;
+  --size_75: 4.6875rem;
+  --size_80: 5rem;
+  --size_82: 5.125rem;
+  --size_86: 5.375rem;
+  --size_88: 5.5rem;
+  --size_90: 5.625rem;
+  --size_94: 5.875rem;
+  --size_96: 6rem;
+  --size_100: 6.25rem;
+  --size_106: 6.625rem;
+  --size_110: 6.875rem;
+  --size_112: 7rem;
+  --size_120: 7.5rem;
+  --size_126: 7.875rem;
+  --size_128: 8rem;
+  --size_130: 8.125rem;
+  --size_132: 8.25rem;
+  --size_144: 9rem;
+  --size_150: 9.375rem;
+  --size_200: 12.5rem;
 
-// Shared horizontal gutter: base → L (tablet) → XL (desktop)
-:root {
-  @include media.L {
-    --layout-gutter: var(--size_48);
-  }
-
-  @include media.XL {
-    --layout-gutter: var(--size_80);
-  }
+  // Z-index
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 100;
 }

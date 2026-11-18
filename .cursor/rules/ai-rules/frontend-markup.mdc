@@ -1,0 +1,694 @@
+---
+description: Markup rules for HTML, CSS, SCSS and JS
+globs: **/*.html,**/*.php,**/*.scss,**/*.css,**/*.js,**/*.jsx,**/*.tsx
+alwaysApply: false
+---
+<!-- Generated from /Users/a1406/Desktop/Projects/ai-rules/frontend/markup.md. Edit the source and re-run bin/install.sh. -->
+
+# Frontend markup rules (HTML / CSS / SCSS / JS)
+
+Two modes:
+
+- **Classic Markup** (static HTML, WordPress/PHP templates, global SCSS): every section of this file applies.
+- **Next.js** (App Router): `frontend/nextjs.md` replaces **CSS / SCSS** file layout, **SCSS & BEM Architecture** and **JavaScript**. HTML semantics & a11y, Sizing & Fluid Typography, Layout Architecture, SVG Sprites, JavaScript/TypeScript & Interactive UI Accessibility and Verification apply as written; Media Optimization applies through `next/image` / `next/font`.
+
+## HTML Semantics and Accessibility (a11y) Rules
+
+Strict. Applies to every template, component and markup snippet you write or change. Full WCAG checklist: `general/ada.md`.
+
+### HTML semantics & structure
+
+**1. Document outline**
+
+- Landmarks: exactly one `<header>` (site banner), one `<main>`, one `<footer>` (site footer) at page level; navigation blocks in `<nav>` (give several navs distinct `aria-label`s, e.g. "Main", "Footer"). `<section>` gets a heading.
+- Every page has **exactly one `<h1>`**.
+- Heading levels never skip (`<h2>` → `<h4>` is forbidden). The level follows the document outline, not the visual size — visual size comes from classes (see `general/seo.md` §3).
+
+**2. Native interactive elements**
+
+- Modals, popups, drawers: `<dialog>`, not a custom `<div>` wrapper.
+  - Open modals with `dialog.showModal()` (native focus containment, inert background, `Esc` closes); `dialog.show()` only for non-modal popups.
+  - Label it: `aria-labelledby` pointing to its heading. Include a visible close `<button type="button">`.
+  - On close, focus returns to the trigger — verify, and restore it in JS if it doesn't (see JavaScript/TypeScript & Interactive UI Accessibility).
+- Accordions and toggles: `<details>` + `<summary>`. No extra ARIA on them — the native state is announced. Don't put links/buttons inside `<summary>`. Exclusive accordions: same `name` on the `<details>` group.
+
+**3. Micro-semantics**
+
+- Dates and times: `<time datetime="2026-10-17">17 October 2026</time>` with a valid machine-readable `datetime`.
+- Captioned media: `<figure>` + `<figcaption>`.
+- Key-value pairs (product specs, contact details, stats): `<dl>` / `<dt>` / `<dd>`.
+
+**4. Links vs. buttons**
+
+- `<button type="button">`: actions on the current page (open modal, toggle menu, switch slide, submit via JS).
+- `<a href>`: only for navigation to another URL or an anchor. No `href="#"` / `javascript:` links acting as buttons.
+- `target="_blank"` links MUST have `rel="noopener noreferrer"`.
+- No clickable `<div>` / `<span>`.
+
+**Also**
+
+- Images, video, iframes and fonts: follow **Media Optimization & Core Web Vitals** below.
+- No inline styles except dynamic values (CSS custom properties set from data are fine).
+
+### Accessibility (a11y) standards
+
+**1. Forms**
+
+- Every `<input>`, `<select>`, `<textarea>` has a `<label>` explicitly linked with `for` + `id` (ids unique on the page). Placeholder is not a label.
+- Radio/checkbox groups: `<fieldset>` + `<legend>`.
+- Always the correct `type` (`email`, `tel`, `url`, `number`, …) and `autocomplete` (`name`, `email`, `tel`, `street-address`, …); `required` where needed.
+
+```html
+<label for="contact-email">Email</label>
+<input id="contact-email" name="email" type="email" autocomplete="email" required>
+
+<fieldset>
+  <legend>Preferred contact</legend>
+  <input id="pref-phone" name="pref" type="radio" value="phone"><label for="pref-phone">Phone</label>
+  <input id="pref-email" name="pref" type="radio" value="email"><label for="pref-email">Email</label>
+</fieldset>
+```
+
+**2. Visual hiding**
+
+- Text that must be read by screen readers but hidden visually uses one shared utility (`.visually-hidden` / `.sr-only` / WP `.screen-reader-text`) that is actually loaded on the front end. Reuse the project's existing one.
+- NEVER `display: none`, `visibility: hidden` or `hidden` for a11y text — screen readers skip it too.
+
+```css
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+```
+
+**3. ARIA states**
+
+- The link to the current page in any nav: `aria-current="page"`.
+- A custom control that shows/hides content (menu toggle, custom tabs, "show more"): the trigger `<button>` has `aria-controls="<target id>"` and keeps `aria-expanded="true|false"` in sync in JS. (`<details>` and `<dialog>` need none of this.)
+- Icon-only buttons/links: `aria-label` describing the action ("Open menu", "Close dialog").
+- Prefer native elements over ARIA roles; never add a role that contradicts the element.
+
+**4. Media & icons**
+
+- Every `<img>` has `alt`: meaningful text for content images, `alt=""` for purely decorative ones (rules in `general/seo.md` §4). Never omit the attribute.
+- Inline decorative `<svg>`: `aria-hidden="true" focusable="false"`.
+
+**5. Focus management**
+
+- Every interactive element is keyboard-reachable in a logical order and has a visible focus style; style it with `:focus-visible`.
+- Never `outline: none` / `outline: 0` without an equally visible replacement (outline, ring via `box-shadow`, border) in the same change.
+- No positive `tabindex`.
+
+**6. Other baseline**
+
+- Colour contrast ≥ 4.5:1 for body text, ≥ 3:1 for large text and UI component boundaries.
+- Sliders/carousels: pause on hover/focus, prev/next/pagination controls with labels.
+- Animations respect `prefers-reduced-motion` (see CSS / SCSS).
+
+## CSS / SCSS
+
+- Naming and nesting follow **SCSS & BEM Architecture** below. Reuse the project's existing utility classes (e.g. `text--size_*`) before adding new ones.
+- Style by class, not by tag or ID, so semantic tag changes don't alter visuals.
+- One block = one partial (`scss/sections/<block>.scss`, `scss/modules/<component>.scss`) imported from the main entry. Keep import order.
+- Units and sizing follow **Sizing & Fluid Typography Rules** below — fluid `clamp()` + `rem`, no `vw`-only scales, no breakpoint size jumps.
+- Layout, breakpoints and mobile-first rules follow **Layout Architecture, Modern CSS Grid & Container Queries** below (`min-width` only, layout changes only). Check at 320 and 375 px, then 576, 768, 1024, 1280, 1440, 1920.
+- Specificity: add the minimum needed; when you must outweigh an existing rule, leave a short comment why.
+- No `!important` unless overriding third-party inline styles.
+- Animations: `transform`/`opacity` only; respect `prefers-reduced-motion`.
+- If styles are compiled on the server (e.g. WP-SCSS), the SCSS must compile locally without errors before upload — a compile error may be shown to visitors.
+
+## SCSS & BEM Architecture (Classic Markup Mode)
+
+Applies to classic markup projects (static HTML, WordPress/PHP templates, global SCSS). Next.js projects use SCSS Modules instead — see `frontend/nextjs.md`.
+
+### Naming
+
+- Strict BEM: `.block`, `.block__element`, `.block--modifier`, `.block__element--modifier`. Lowercase, words joined with `-` (`.product-card__price--old`).
+- Elements are flat: never `.block__element__subelement`. Name it from the block (`.card__meta-date`) or extract a new block.
+- A modifier never stands alone: `class="button button--primary"`.
+- One block = one partial, styling only that block's classes. To position a nested block, mix the parent's element class onto the same node (`class="card__button button"`), not `.card .button`.
+
+### Selectors
+
+- Only class selectors inside component blocks. No tag selectors (never `.card h2`, `.menu li a`), no IDs, no descendant selectors reaching into another block.
+- The only exception: CMS/WYSIWYG output you can't add classes to — scope it under one wrapper block (`.rich-text p`, `.rich-text ul`) in that block's partial.
+- States: modifiers (`.accordion__item--open`) or ARIA/attribute state on the element itself (`.header__toggle[aria-expanded="true"]`).
+
+### Nesting
+
+- The block selector is the root. At block level, only **single-level** `&__element` and `&--modifier` are allowed. Never nest `&__element` inside `&__element` — concatenated names (`.card__body__title`) can't be found by searching the codebase.
+- **Maximum nesting depth: 2 levels** below the block. Pseudo-classes and pseudo-elements (`&:hover`, `&:focus-visible`, `&::before`) don't count toward the depth.
+- When a block modifier changes an element, write the element's **full** class name inside the modifier (`.card__title`), so it stays searchable.
+
+```scss
+.card {
+  padding: fluid(16, 24);
+
+  &--featured {                 // level 1
+    border-color: var(--color-primary);
+
+    .card__title {              // level 2 — full name, searchable
+      color: var(--color-primary);
+    }
+  }
+
+  &__title {                    // level 1
+    font-size: fluid(20, 28);
+
+    &:hover,
+    &:focus-visible { … }       // pseudo — not counted
+
+    &--small {                  // level 2
+      font-size: fluid(16, 20);
+    }
+  }
+
+  &__grid {                     // level 1
+    display: grid;
+
+    @include media("md") {      // level 2 (breakpoint mixin, layout only)
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// ✗ Forbidden
+.card {
+  h2 { … }                      // tag selector
+  &__body {
+    &__title { … }              // .card__body__title — nested element
+    .card__link {
+      &--active { … }           // level 3
+    }
+  }
+}
+```
+
+## Sizing & Fluid Typography Rules
+
+Strict, non-negotiable. Applies to all new CSS/SCSS and to every rule you touch. Don't mass-convert untouched legacy styles without a task for it (minimal diff, `GENERAL.md` §2); when you edit a legacy rule, convert its sizes to this system.
+
+### 1. Fluid sizing is mandatory
+
+- Sizes are defined once as design tokens (`GENERAL.md` §14, Step 0) and consumed via `var(--…)` or `fluid()` — no hard-coded sizes in components.
+- Base ratio: `1rem = 16px`. Viewport range: **375px** (Figma mobile frame) → **1440px** (Figma desktop frame).
+- Every size that differs between the mobile and desktop designs — `font-size`, section paddings, layout margins, `gap` — MUST be a single `clamp(MIN_REM, PREFERRED, MAX_REM)`:
+  - `MIN_REM` = mobile value from Figma (px ÷ 16), `MAX_REM` = desktop value (px ÷ 16).
+  - `PREFERRED` = `<intercept>rem + <slope>vw` — the straight line from MIN at 375px to MAX at 1440px. Always keep the `rem` part: it makes the value follow user font-size/zoom. Bare `vw` as the preferred value is not allowed.
+  - Generate values with the helper below; don't hand-guess the middle term.
+- Forbidden: discrete `@media` jumps for font sizes, paddings, margins or gaps (e.g. `font-size: 2rem` → `@media (min-width: 1024px) { font-size: 3rem }`). Scaling is continuous between 375px and 1440px.
+- `@media` stays allowed for **layout changes** (grid/flex direction, column count, show/hide, order, position) — `min-width` only, see Layout Architecture.
+- Sizes that are equal on mobile and desktop are plain `rem` — no `clamp()` needed.
+- Font sizes: keep `MAX ≤ 2.5 × MIN` so text still reaches 200% on browser zoom (WCAG 1.4.4, `general/ada.md` §12).
+
+```css
+/* Body 16 → 20, H1 32 → 64, section padding 48 → 120 (Figma px, 375 → 1440) */
+.text--size_body { font-size: clamp(1rem, 0.912rem + 0.376vw, 1.25rem); }
+.title--h1       { font-size: clamp(2rem, 1.296rem + 3.005vw, 4rem); }
+.section         { padding-block: clamp(3rem, 1.415rem + 6.761vw, 7.5rem); }
+```
+
+### 2. Unit assignment
+
+| Unit | Use for | Never for |
+| --- | --- | --- |
+| `rem` | Static sizes, component sizes (buttons, icons, inputs), base font sizes, line-heights, `clamp()` bounds and intercept | — |
+| `px` | Border widths (`1px solid`), subtle `box-shadow` offsets/blur, micro radii `≤ 4px` | Font sizes, spacing, component sizes, radii `> 4px` |
+| `vw` | Only as the slope term **inside** `clamp()` | Standalone values, especially text (`font-size: 4vw` ignores user zoom — accessibility violation) |
+
+- `line-height`: `rem`, or a unitless multiplier (`1.5`) when it must follow a fluid font size. Never `px`.
+- `%`, `fr`, `auto`, `ch` and unitless `0` remain fine for layout proportions (`width: 100%`, `grid-template-columns: 1fr 2fr`). Media-query breakpoints use the project's mixins/variables.
+- **Accessibility:** NEVER set a fixed `px` `font-size` on `html` or `body` (`html { font-size: 16px; }`, `body { font-size: 14px; }`) — it overrides the user's browser font-size preference. Leave `html` at the browser default (or `100%`); set body text in `rem`. Also no `62.5%` root trick — it breaks the `1rem = 16px` ratio.
+
+### 3. Helpers (Figma px → `clamp()`)
+
+Formula (px values from Figma, `375` / `1440` viewports):
+
+```
+slope     = (max - min) / (1440 - 375)
+intercept = min - slope × 375
+clamp( min/16 rem , intercept/16 rem + slope×100 vw , max/16 rem )
+```
+
+**SCSS** (put in the project's functions/variables partial, imported before use):
+
+```scss
+@use "sass:math";
+
+$fluid-min-vw: 375;   // px, Figma mobile frame
+$fluid-max-vw: 1440;  // px, Figma desktop frame
+$root-font-size: 16;  // px, 1rem
+
+// 24 → 1.5rem
+@function to-rem($px) {
+  @return math.div($px, $root-font-size) * 1rem;
+}
+
+// fluid(16, 20) → clamp(1rem, 0.912rem + 0.376vw, 1.25rem)
+@function fluid($min-px, $max-px, $min-vw: $fluid-min-vw, $max-vw: $fluid-max-vw) {
+  $slope: math.div($max-px - $min-px, $max-vw - $min-vw);
+  $intercept: $min-px - $slope * $min-vw;
+  $base: math.div(math.round(math.div($intercept, $root-font-size) * 1000), 1000) * 1rem;
+  $vw: math.div(math.round($slope * 100 * 1000), 1000) * 1vw;
+  $lower: to-rem(math.min($min-px, $max-px));
+  $upper: to-rem(math.max($min-px, $max-px));
+  @return clamp(#{$lower}, #{$base} + #{$vw}, #{$upper});
+}
+
+// Usage
+.title--h1 { font-size: fluid(32, 64); }
+.section   { padding-block: fluid(48, 120); }
+.cards     { gap: fluid(16, 32); }
+```
+
+- `fluid()` also works when the desktop value is smaller than the mobile one (bounds are swapped automatically).
+- If the project's compiler doesn't support `@use "sass:math"` (old scssphp / WP-SCSS), replace `math.div(a, b)` with `(a / b)` and `math.round/min/max` with `round/min/max`. Confirm it compiles (see above) before upload.
+
+**Plain CSS** (no preprocessor): define the scale once as custom properties, computed with the formula above, and reuse them:
+
+```css
+:root {
+  /* Type: Figma mobile → desktop px */
+  --fs-body:  clamp(1rem, 0.912rem + 0.376vw, 1.25rem);     /* 16 → 20 */
+  --fs-h2:    clamp(1.5rem, 1.104rem + 1.690vw, 2.625rem);  /* 24 → 42 */
+  --fs-h1:    clamp(2rem, 1.296rem + 3.005vw, 4rem);        /* 32 → 64 */
+
+  /* Spacing */
+  --space-gap:     clamp(1rem, 0.648rem + 1.502vw, 2rem);    /* 16 → 32 */
+  --space-section: clamp(3rem, 1.415rem + 6.761vw, 7.5rem);  /* 48 → 120 */
+}
+
+.title--h1 { font-size: var(--fs-h1); }
+.section   { padding-block: var(--space-section); }
+```
+
+### 4. Check before finishing
+
+- No `font-size`/padding/margin/gap overrides inside `@media` blocks in changed files.
+- No standalone `vw` values; no `px` outside borders, shadows and radii `≤ 4px`.
+- Resize the viewport from 375 to 1440: sizes scale smoothly and hit the Figma values at both ends.
+- Browser zoom 200% and a larger default font size in browser settings: text grows, layout doesn't break.
+
+## Layout Architecture, Modern CSS Grid & Container Queries
+
+Strict. Applies to classic markup and Next.js (helpers location for Next.js: `frontend/nextjs.md` → Fluid sizing in SCSS, Layout).
+
+### 1. Global layout wrapper (`.container`)
+
+- Content max width: **`86.25rem` (1380px)** — the Figma 1440px desktop frame minus **30px** on each side: `(1440 − 1380) / 2 = 30`.
+- Side gutter: fluid **16px → 30px** (375 → 1440). The gutter is added on top of the content width, so at 1440px the content is exactly 1380px with 30px each side.
+
+```scss
+:root {
+  --container-max: 86.25rem;                                     // 1380px (design tokens, GENERAL.md §14)
+  --container-gutter: clamp(1rem, 0.692rem + 1.315vw, 1.875rem); // fluid(16, 30)
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--container-gutter)); // 1380px content + gutters
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+```
+
+- One shared `.container` (reuse the project's existing one if it already matches); sections put their content in it, backgrounds stay full-width on the section.
+- **Logical properties only:** `margin-inline`, `margin-block-start`, `padding-inline`, `padding-block`, `inset-inline-start`, `inset-block`, `border-inline-start`, `text-align: start` — never `margin-left`, `padding-right`, `left`/`right`/`top`/`bottom`, `text-align: left`. (Properties without logical equivalents, e.g. `transform`, `background-position`, are fine.)
+
+### 2. Flexbox vs. Grid
+
+- **Flexbox** — strictly 1-dimensional: navbars, button groups, icon + text, tags/chips, toolbars, a single row or column.
+- **Grid** — mandatory for 2-dimensional structures: card grids, catalogs, product listings, galleries, page/dashboard skeletons.
+- NEVER build multi-column card grids with `flex-wrap` + `width: calc(…)` + negative margins.
+- **Spacing between items: `gap` / `row-gap` / `column-gap` only.** Forbidden: child margin workarounds — `:not(:last-child) { margin-… }`, `> * + *`, `:last-child { margin: 0 }`, negative-margin rows.
+- The only place for margins between siblings: CMS/rich-text flow content (`.rich-text p + p`) that isn't a flex/grid container.
+
+### 3. Fluid grids without media queries
+
+Collections of repeatable cards use auto-placement; the minimum column width is always wrapped in `min(100%, …)` so a single column never overflows narrow screens (< 320px):
+
+```scss
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); // 280px min column
+  gap: clamp(1rem, 0.648rem + 1.502vw, 2rem); // fluid(16, 32)
+}
+```
+
+- `auto-fit` stretches items to fill the row; use `auto-fill` when a short last row must keep the column width.
+- Use a fixed column count with breakpoints only when the design demands an exact count (e.g. strictly 3 per row on desktop) — `min-width` queries, see §5.
+
+### 4. Container queries (`@container`)
+
+- Every self-contained, reusable component that can sit in different contexts (narrow sidebar vs. wide feed, 1/3 vs. full-width column) MUST declare its own container and adapt with `@container`, not viewport `@media`.
+- An element can't query itself: the block root is the container, its elements change layout.
+- Name containers after the block (`container-name: card`) to avoid collisions; sizes in `rem`.
+
+```scss
+.card {
+  container-type: inline-size;
+  container-name: card;
+
+  &__body {
+    display: grid;
+    gap: fluid(12, 16);
+
+    @container card (min-width: 28rem) {   // 448px of available width
+      display: flex;
+      flex-direction: row;
+    }
+  }
+}
+```
+
+- `container-type: inline-size` makes the element ignore its content's width — it needs a width from its context (block flow, grid cell, `flex: 1`). Don't put it on shrink-to-fit elements (inline-block, absolutely positioned, `width: auto` flex items) or they collapse.
+- Viewport `@media` remains for page-level layout (header/nav switch, page skeleton), not for components.
+
+### 5. Mobile-first, `min-width` only
+
+- Default (unqueried) styles target the smallest screens first (**320–375px**). Larger screens are added with **`min-width` queries only**.
+- Breakpoint scale:
+
+| Name | Value |
+| --- | --- |
+| `sm` | `36rem` (576px) |
+| `md` | `48rem` (768px) |
+| `lg` | `64rem` (1024px) |
+| `xl` | `80rem` (1280px) |
+| `2xl` | `90rem` (1440px) |
+
+- Desktop-first `max-width` overrides are prohibited. Allowed exceptions: print styles, and rare edge-case isolation with a comment explaining why.
+- Breakpoints change layout only — sizes stay fluid (see Sizing & Fluid Typography).
+- Use one mixin, never raw numbers in `@media`. If the project already has a breakpoint mixin, align its values to this scale instead of adding a second one.
+
+```scss
+@use "sass:map";
+
+$breakpoints: (
+  "sm": 36rem,
+  "md": 48rem,
+  "lg": 64rem,
+  "xl": 80rem,
+  "2xl": 90rem,
+);
+
+@mixin media($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use: #{map.keys($breakpoints)}";
+  }
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Usage — always quote the name ("2xl" unquoted is parsed as a number)
+.header__nav {
+  display: none;
+
+  @include media("lg") {
+    display: flex;
+  }
+}
+```
+
+## SVG Sprites Standard
+
+Applies to classic markup and Next.js (Next.js wraps it in `<Icon>`, see `frontend/nextjs.md`).
+
+### Markup
+
+- UI icons come from one shared SVG sprite (`<symbol id="icon-<name>" viewBox="…">` per icon) referenced with `<use>`. No one-off inline copies of sprite icons.
+
+```html
+<svg class="icon icon--arrow-right" aria-hidden="true" focusable="false">
+  <use href="/assets/img/sprite.svg#icon-arrow-right"></use>
+</svg>
+```
+
+- Naming: class `icon icon--<name>`, symbol id `icon-<name>`, the same kebab-case `<name>` in both.
+- Use `href`, not the deprecated `xlink:href`.
+- The sprite must be served from the **same origin** as the page — `<use>` doesn't load cross-origin files (e.g. a CDN domain). If it's cached long, add a version query (`sprite.svg?v=<filemtime>`); in WordPress build the URL with `get_theme_file_uri()` + `filemtime()`.
+- Sprite icons are always `aria-hidden="true" focusable="false"`; the meaning comes from visible text or the parent's label.
+- Buttons/links containing **only** an icon MUST have an explicit `aria-label` describing the action:
+
+```html
+<button type="button" class="header__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
+  <svg class="icon icon--menu" aria-hidden="true" focusable="false"><use href="/assets/img/sprite.svg#icon-menu"></use></svg>
+</button>
+```
+
+- Not for the sprite: logos, multi-colour illustrations and content images — use `<img src="….svg" alt="…">`.
+
+### Styles
+
+Default for every icon: `fill: currentColor` and `display: inline-block`. Colour comes from the parent's `color`; size in `rem` (see Sizing rules).
+
+```scss
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--icon-size, 1.5rem);
+  height: var(--icon-size, 1.5rem);
+  fill: currentColor;
+  vertical-align: middle;
+
+  &--stroke {                   // outline icons drawn with strokes
+    fill: none;
+    stroke: currentColor;
+  }
+}
+```
+
+### Asset preparation
+
+- Monochrome icons: strip every hardcoded `fill` and `stroke` colour (keep `fill="none"` where it defines the shape), plus `style`, `class`, `width`/`height`. Keep `viewBox`, `stroke-width`, `stroke-linecap`/`stroke-linejoin`. Use SVGO (`removeAttrs`, `removeDimensions`) or the project's sprite build, then check the icon still renders and recolours.
+- Stroke-based icons get the `icon--stroke` modifier.
+- Multi-colour icons keep their fills — mark them with a comment in the sprite source.
+- New icon: add the source SVG where the project's sprite build reads it (or the `<symbol>` to the sprite file) and rebuild.
+
+## Media Optimization & Core Web Vitals (PageSpeed Standards)
+
+Strict. Applies to classic markup; Next.js uses `next/image` / `next/font` (see `frontend/nextjs.md` → Media Optimization). Measuring workflow and targets: `general/pagespeed.md`.
+
+### 1. Zero layout shifts (CLS)
+
+- Every `<img>`, `<video>` and `<iframe>` has explicit `width` and `height` attributes matching its intrinsic aspect ratio, or a CSS `aspect-ratio`. No media renders without a reserved box before it loads.
+- Base rule, once in the global styles:
+
+```css
+img,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+iframe {
+  max-width: 100%;
+  aspect-ratio: 16 / 9; /* height: auto doesn't work on iframes — set the real ratio per embed */
+  height: auto;
+}
+```
+
+- Cropped/cover media (`object-fit: cover`) keep `width`/`height` attributes and get the box from CSS (`aspect-ratio` or a sized parent).
+- Sliders, embeds, maps, ad slots and late-injected widgets reserve their space before JS initialises (see `general/pagespeed.md` → CLS).
+
+### 2. LCP image (first viewport)
+
+- The hero / above-the-fold banner image NEVER has `loading="lazy"` — not from markup, not from a lazy-load helper, not from a CMS default.
+- LCP image attributes: `loading="eager" fetchpriority="high" decoding="async"`.
+- Exactly one `fetchpriority="high"` image per page (per template's first viewport, mobile and desktop checked separately).
+- Preload in `<head>` when the image is discovered late (CSS background, slider built by JS, deep in the DOM). The preload must request **the same file the browser will use** — same format as the first `<source>` it supports and the same `srcset`/`sizes`, otherwise it downloads twice:
+
+```html
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      imagesrcset="/img/hero-800.avif 800w, /img/hero-1600.avif 1600w"
+      imagesizes="100vw">
+```
+
+  `type` makes browsers without AVIF skip the preload. Don't preload a WebP when the `<picture>` offers AVIF first. Preload only on the templates where that image is the LCP.
+
+### 3. Below the fold
+
+- All off-screen images and iframes: `loading="lazy" decoding="async"` (hidden slides, tab/modal content included).
+- Background video banners: `autoplay muted loop playsinline preload="metadata"` plus a `poster` (with `width`/`height`), no audio track, compressed H.264/MP4 (optionally WebM/AV1 first). Respect `prefers-reduced-motion` and give a pause control when it plays > 5 s (`general/ada.md`). If the video is in the first viewport, the poster is the LCP candidate — treat it like an LCP image.
+- Third-party players and maps: facade first, load on click/visibility (`general/pagespeed.md` → JavaScript).
+
+### 4. Modern formats & responsive delivery
+
+- Format order: **AVIF** first, **WebP** second, **JPG/PNG** as fallback (PNG only for images that need lossless/transparency, never photos). Icons and logos: SVG.
+- Content images use `<picture>`; every `<source>` with a `srcset` of widths also carries the same `sizes`:
+
+```html
+<picture>
+  <source type="image/avif"
+          srcset="/img/example-400.avif 400w, /img/example-800.avif 800w, /img/example-1600.avif 1600w"
+          sizes="(min-width: 64rem) 33vw, 100vw">
+  <source type="image/webp"
+          srcset="/img/example-400.webp 400w, /img/example-800.webp 800w, /img/example-1600.webp 1600w"
+          sizes="(min-width: 64rem) 33vw, 100vw">
+  <img src="/img/example-800.jpg"
+       srcset="/img/example-400.jpg 400w, /img/example-800.jpg 800w, /img/example-1600.jpg 1600w"
+       sizes="(min-width: 64rem) 33vw, 100vw"
+       alt="Descriptive text" width="800" height="600" loading="lazy" decoding="async">
+</picture>
+```
+
+- `sizes` is mandatory with `w`-descriptor `srcset` and must describe the **rendered** width per layout (cards in a 3-column grid ≈ `33vw` on desktop, not `100vw`); cap it at the container width (`86.25rem`) for full-width-in-container images. (`sizes` is an HTML attribute, not CSS — `min-width` or `max-width` conditions are both fine there.)
+- Largest file ≈ 2× the largest rendered width. Quality ~60–70 (AVIF) / 75–80 (WebP/JPG).
+- WordPress: output through `wp_get_attachment_image()` by attachment ID (generates `srcset`/`sizes`/`width`/`height`); formats come from the server/plugin conversion — note it as an admin task if AVIF/WebP aren't generated.
+
+### 5. Web fonts
+
+- **`.woff2` only**, every `@font-face` with `font-display: swap`.
+- **Self-host all fonts.** Runtime requests to external font services (`fonts.googleapis.com`, `fonts.gstatic.com`, Adobe Fonts, CDNs) are prohibited in production — download the files into the project.
+- Only the weights/styles in use; subset (e.g. `latin`, `latin-ext`, `cyrillic` as needed) and declare `unicode-range`.
+- Preload only the 1–2 font files used on initial paint (`crossorigin` is required even for same-origin fonts):
+
+```html
+<link rel="preload" href="/fonts/main.woff2" as="font" type="font/woff2" crossorigin>
+```
+
+```css
+@font-face {
+  font-family: "Main";
+  src: url("/fonts/main.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+```
+
+- No `@import` for fonts in CSS. Add a size-adjusted fallback (`size-adjust`, `ascent-override`) if the swap causes measurable CLS.
+
+## JavaScript
+
+- Vanilla JS unless the project already depends on a library for that job. Don't add jQuery/axios for new code.
+- Scripts are loaded deferred / in the footer; code must not assume it runs before DOM parse — but also must not rely on `DOMContentLoaded` having not fired yet.
+- Guard every init by element existence (`if (!el) return;`) so shared bundles don't break pages without that block.
+- Content must be visible and usable without JS; JS enhances (animations, sliders). Never leave above-the-fold content at `opacity:0` until a script runs.
+- Heavy widgets (sliders, maps, video players) initialise when visible or on interaction.
+- No console errors on any page. Check the console after every change.
+
+## JavaScript/TypeScript & Interactive UI Accessibility (ARIA Standards)
+
+Strict. Applies to classic markup (vanilla JS/TS) and Next.js (hooks, see `frontend/nextjs.md` → JavaScript/TypeScript & Interactive UI Accessibility). Examples are TypeScript; in plain JS projects drop the types and keep the same checks.
+
+### 1. Keyboard & focus management
+
+**Focus trapping.** Every open modal, drawer or full-screen mobile menu keeps focus inside it, and everything outside is `inert`.
+
+- Prefer `<dialog>` + `showModal()` (also for drawers and full-screen menus): the browser makes the rest of the page inert and handles `Escape` — no manual trap needed.
+- Overlays that can't be a modal `<dialog>`: set `inert` on everything outside the overlay — the siblings of the overlay and of each of its ancestors up to `<body>`. **Never** on an ancestor of the overlay (that disables the overlay too). Remove it on close, restoring only what you changed.
+- The close button lives inside the overlay — a trigger outside it becomes inert.
+
+```ts
+// Make everything outside `overlay` inert; returns a function that undoes exactly that.
+export function setInertOutside(overlay: HTMLElement): () => void {
+  const changed: HTMLElement[] = [];
+  let node: HTMLElement = overlay;
+  while (node.parentElement && node !== document.body) {
+    for (const sibling of node.parentElement.children) {
+      if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert) {
+        sibling.inert = true;
+        changed.push(sibling);
+      }
+    }
+    node = node.parentElement;
+  }
+  return () => changed.forEach((el) => { el.inert = false; });
+}
+```
+
+**Focus return.** When a modal, dropdown or off-canvas drawer closes, focus programmatically returns to the trigger that opened it (verify it — don't assume the browser does it). If the trigger no longer exists, focus a sensible fallback (the section heading with `tabindex="-1"`).
+
+**Escape contract.** `Escape` immediately closes the currently open overlay, popover, dropdown or modal (the topmost one if several are nested), then focus returns to its trigger. Native `<dialog>` and the `popover` attribute do this out of the box; custom overlays need one `keydown` listener while open.
+
+**Visible focus.** `:focus-visible` styles stay distinct on every control, including inside overlays. Never suppress outlines without an immediate high-contrast replacement (see HTML Semantics & a11y → Focus management). When opening an overlay, move focus into it (first control, or the dialog itself with `tabindex="-1"`).
+
+```ts
+// Modal open/close via delegation: <button type="button" data-dialog-open aria-controls="signup" aria-expanded="false">
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const trigger = event.target.closest('[data-dialog-open]');
+  if (!(trigger instanceof HTMLButtonElement)) return;
+
+  const dialog = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+  if (!(dialog instanceof HTMLDialogElement)) return;
+
+  dialog.showModal();                                  // inert background + Escape handled natively
+  trigger.setAttribute('aria-expanded', 'true');
+  dialog.addEventListener('close', () => {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus();                                   // focus return
+  }, { once: true });
+});
+```
+
+### 2. State lives in ARIA, not only in classes
+
+- Visual classes (`.is-active`, `.open`) alone are not state. Every toggle updates ARIA in the same function that changes the UI:
+  - `aria-expanded="true|false"` on toggle triggers (accordions, burger buttons, dropdowns, disclosure "show more");
+  - `aria-selected="true|false"` on tabs (`role="tab"` inside `role="tablist"`; only the selected tab has `tabindex="0"`, others `-1`; arrow keys move between tabs; panels `role="tabpanel"` + `aria-labelledby`, inactive panels `hidden`);
+  - `aria-controls="<panel id>"` on the trigger, pointing to an existing id.
+- Style from the ARIA attribute where possible (`.header__toggle[aria-expanded="true"]`, `[role="tab"][aria-selected="true"]`), so visuals can't drift from state. If a class is still needed, derive it from the same toggle function.
+- Site navigation dropdowns are disclosures (`button` + `aria-expanded`), not `role="menu"`.
+
+```ts
+function setExpanded(trigger: HTMLButtonElement, panel: HTMLElement, expanded: boolean): void {
+  trigger.setAttribute('aria-expanded', String(expanded));
+  panel.hidden = !expanded;
+}
+```
+
+### 3. Events & performance
+
+- **Event delegation:** one listener on a stable parent (or `document`) using `event.target.closest(…)` instead of a listener per child — required for lists, grids and anything rendered dynamically.
+- **Passive listeners:** `touchstart`, `touchmove`, `wheel` and `scroll` listeners use `{ passive: true }`. Only a handler that must call `preventDefault()` (e.g. a custom swipe that blocks scrolling) may omit it — with a comment why.
+- **Throttle / debounce** continuous streams: `scroll` and `resize` → throttle with `requestAnimationFrame`; real-time `input` filters/search → debounce (~200–300 ms). Prefer `IntersectionObserver` / `ResizeObserver` over scroll/resize listeners when you only need visibility or size.
+- Remove listeners and observers when a component is destroyed (`AbortController` + `{ signal }` is the simplest way).
+
+```ts
+export function debounce<A extends unknown[]>(fn: (...args: A) => void, wait = 250): (...args: A) => void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), wait);
+  };
+}
+
+export function rafThrottle<A extends unknown[]>(fn: (...args: A) => void): (...args: A) => void {
+  let frame = 0;
+  return (...args) => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      fn(...args);
+    });
+  };
+}
+
+window.addEventListener('scroll', rafThrottle(updateHeader), { passive: true });
+searchInput.addEventListener('input', debounce(filterCards, 250));
+```
+
+### 4. Code quality & TypeScript
+
+- `any` is prohibited (no explicit `any`, no implicit — `strict: true` in `tsconfig`). Unknown data is `unknown` and gets narrowed.
+- Narrow DOM elements with `instanceof` before using element-specific APIs: `HTMLButtonElement`, `HTMLInputElement`, `HTMLDialogElement`, `HTMLElement`. Don't bypass the check with `as HTMLButtonElement` casts or `!` non-null assertions; `querySelector<T>()` generics are casts too — follow them with an `instanceof` check.
+- No inline HTML event attributes (`onclick`, `onchange`, `onsubmit` in markup). Listeners are attached in JS; markup carries only hooks — `data-*` attributes (`data-dialog-open`) or ARIA, not styling classes, so CSS refactors don't break JS. (React props like `onClick` are not inline attributes and are fine.)
+- One module per widget, guarded init (`if (!(root instanceof HTMLElement)) return;`), no globals on `window`.
+
+## Verification
+
+- Compare before/after screenshots at mobile and desktop widths for any markup change that should be visually neutral.
+- Validate HTML for duplicated IDs and unclosed tags on changed templates.
