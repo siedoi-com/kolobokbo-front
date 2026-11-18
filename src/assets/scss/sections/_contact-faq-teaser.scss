@@ -1,32 +1,20 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .faq-teaser {
-    padding: var(--size_80) var(--size_16) var(--size_50);
-
-    @include media.L {
-        padding: var(--size_64) var(--size_48) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_64) var(--size_80);
-    }
+    padding-block: fluid(80, 64) fluid(50, 64);
+    padding-inline: fluid(16, 80);
 
     &__character-wrap {
         position: relative;
         display: flex;
         justify-content: center;
         width: 100%;
-        height: 11.25rem;
+        height: fluid(180, 320);
         background-color: rgba(253, 245, 235, 1);
         overflow: hidden;
 
         @include media.L {
-            height: 15rem;
-            align-items: center;
-        }
-
-        @include media.XL {
-            height: 20rem;
             align-items: center;
         }
     }
@@ -51,24 +39,15 @@
 
         .button {
             align-self: center;
-            margin-top: var(--size_10);
+            margin-block-start: var(--size_10);
         }
     }
 
     &__text {
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 700;
         line-height: 1.4;
-        margin-top: var(--size_20);
-
-        @include media.L {
-            font-size: var(--size_20);
-            margin-top: 0;
-        }
-
-        @include media.XL{
-            font-size: var(--size_24);
-        }
+        margin-block-start: fluid(20, 0);
     }
 }

@@ -7,7 +7,7 @@
     gap: var(--size_24);
     min-width: 18.875rem;
     padding: var(--size_24) var(--size_24) var(--size_10) 0;
-    border-bottom: 1px solid var(--color-gray-400);
+    border-block-end: 1px solid var(--color-gray-400);
     position: relative;
 
     &__image {
@@ -101,7 +101,7 @@
         background: transparent;
         border: none;
         cursor: pointer;
-        margin-top: 0.625rem;
+        margin-block-start: 0.625rem;
         flex-shrink: 0;
         transition:  var(--transition);
 

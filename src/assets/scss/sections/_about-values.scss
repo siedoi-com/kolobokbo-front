@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .about-values {
     display: flex;
@@ -6,48 +7,28 @@
     justify-content: center;
     align-items: flex-start;
     align-self: stretch;
-    padding: var(--size_55) var(--size_16);
-
-    @include media.L {
-        padding: var(--size_55) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_86) var(--size_80);
-    }
+    padding-block: fluid(55, 86);
+    padding-inline: fluid(16, 80);
 
     &__title {
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 600;
         text-transform: uppercase;
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-        }
     }
 
     &__list {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: var(--size_36);
+        gap: fluid(36, 24);
         list-style: none;
-        margin-top: var(--size_18);
+        margin-block-start: fluid(18, 38);
         width: 100%;
 
         @include media.L {
             flex-direction: row;
             align-items: flex-start;
-            gap: var(--size_24);
-        }
-
-        @include media.XL {
-            margin-top: var(--size_38);
         }
     }
 
@@ -73,7 +54,7 @@
 
     &__blob {
         position: absolute;
-        top: 50%;
+        inset-block-start: 50%;
         inset-inline-start: 50%;
         transform: translate(-50%, -50%);
 
@@ -118,14 +99,14 @@
         &--green {
             width: 2.3125rem;
             height: 2.5rem;
-            top: 5.625rem;
+            inset-block-start: 5.625rem;
             inset-inline-end: -1.875rem;
             transform: rotate(170deg);
 
             @include media.L {
                 width: 1.9375rem;
                 height: 2.125rem;
-                top: 5.625rem;
+                inset-block-start: 5.625rem;
                 inset-inline-end: -1.25rem;
                 transform: rotate(170deg);
             }
@@ -134,14 +115,14 @@
         &--pink {
             width: 1.8125rem;
             height: 2rem;
-            top: 5.625rem;
+            inset-block-start: 5.625rem;
             inset-inline-start: -1.875rem;
             transform: rotate(295deg);
 
             @include media.L {
                 width: 2.125rem;
                 height: 2.3125rem;
-                top: 0.625rem;
+                inset-block-start: 0.625rem;
                 inset-inline-start: 6.25rem;
                 transform: rotate(460deg);
             }
@@ -150,14 +131,14 @@
         &--yellow {
             width: 2.0625rem;
             height: 2.25rem;
-            top: 0.625rem;
+            inset-block-start: 0.625rem;
             inset-inline-end: -2.5rem;
             transform: rotate(100deg);
 
             @include media.L {
                 width: 1.9375rem;
                 height: 2.125rem;
-                top: -0.625rem;
+                inset-block-start: -0.625rem;
                 inset-inline-end: 6.25rem;
                 transform: rotate(-10deg);
             }
@@ -166,14 +147,14 @@
         &--red {
             width: 1.625rem;
             height: 1.8125rem;
-            top: 5.625rem;
+            inset-block-start: 5.625rem;
             inset-inline-start: 0rem;
             transform: rotate(261deg);
 
             @include media.L {
                 width: 2.0625rem;
                 height: 2.25rem;
-                top: 5.625rem;
+                inset-block-start: 5.625rem;
                 inset-inline-start: 7.5rem;
                 transform: rotate(166deg);
             }
@@ -182,27 +163,19 @@
 
     &__item-title {
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 600;
         text-transform: uppercase;
-        margin-top: var(--size_20);
-
-        @include media.L {
-            font-size: var(--size_20);
-        }
-
-        @include media.XL {
-            font-size: var(--size_24);
-        }
+        margin-block-start: var(--size_20);
     }
 
     &__item-text {
         color: var(--color-black);
         text-align: center;
-        margin-top: var(--size_12);
+        font-size: fluid(14, 16);
+        margin-block-start: var(--size_12);
 
         @include media.L {
-            font-size: var(--size_16);
             text-align: start;
         }
     }

@@ -1,61 +1,38 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .offer-hero {
     overflow: hidden;
     position: relative;
     background: var(--color-bg-cream);
-    border-bottom: 1px solid var(--color-black);
-    padding: var(--size_64) var(--size_16);
-
-    @include media.L {
-        padding: var(--size_64) var(--size_48) var(--size_96);
-    }
-
-    @include media.XL {
-        padding: var(--size_96) var(--size_80) var(--size_120);
-    }
+    border-block-end: 1px solid var(--color-black);
+    padding-block: fluid(64, 96) fluid(64, 120);
+    padding-inline: fluid(16, 80);
 
     .breadcrumbs {
         position: relative;
         z-index: 1;
-        margin-bottom: var(--size_24);
-
-        @include media.XL {
-            margin-bottom: var(--size_48);
-        }
+        margin-block-end: fluid(24, 48);
     }
 
     &__title {
         position: relative;
         z-index: 1;
         color: var(--color-black);
-        font-size: var(--size_32);
+        font-size: fluid(32, 72);
         font-weight: 900;
         text-transform: uppercase;
         line-height: 1.1;
         text-align: center;
-
-        @include media.L {
-            font-size: var(--size_56);
-        }
-
-        @include media.XL {
-            font-size: var(--size_72);
-        }
     }
 
     &__decor {
         position: absolute;
-        top: -2.5rem;
+        inset-block-start: -2.5rem;
         inset-inline-end: -2.5rem;
-        width: 12.5rem;
-        height: 12.5rem;
+        width: fluid(200, 320);
+        height: fluid(200, 320);
         color: var(--color-yellow);
         pointer-events: none;
-
-        @include media.XL {
-            width: 20rem;
-            height: 20rem;
-        }
     }
 }

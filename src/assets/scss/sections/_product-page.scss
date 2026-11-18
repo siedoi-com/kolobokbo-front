@@ -1,32 +1,25 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .product-page {
     display: flex;
     flex-direction: column;
     overflow: hidden;
     gap: var(--size_16);
-    padding: var(--size_20) var(--size_20) var(--size_50) var(--size_20);
+    padding-block: fluid(20, 45) fluid(50, 64);
+    padding-inline: fluid(20, 82);
 
     @include media.L {
         flex-direction: row;
         flex-wrap: wrap;
-        padding: var(--size_20) var(--size_48) var(--size_64) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_45) var(--size_82) var(--size_64) var(--size_82);
     }
 
     .breadcrumbs {
         width: 100%;
-        gap: var(--size_18);
-        
-        @include media.L{
-            gap: var(--size_16);
-        }
-        @include media.XL {
-            font-size: var(--size_14);
-            margin-bottom: var(--size_28);
+        gap: fluid(18, 16);
+
+        @include media.L {
+            margin-block-end: fluid(0, 28, 1024, 1440);
         }
     }
 
@@ -120,45 +113,21 @@
 
     .product-summary {
         &__title-wrap {
-            margin-top: var(--size_14);
-
-            @include media.L {
-                margin-top: 0;
-            }
+            margin-block-start: fluid(14, 0);
         }
 
         &__title {
-            @include media.L {
-                margin-top: 0;
-            }
-
-            @include media.XL {
-                font-size: var(--size_40);
-            }
+            margin-block-start: fluid(14, 0);
+            font-size: fluid(24, 40);
         }
 
         &__rating {
-            margin-top: var(--size_12);
+            margin-block-start: fluid(12, 16);
             gap: var(--size_10);
-
-            @include media.L {
-                margin-top: var(--size_18);
-            }
-
-            @include media.XL {
-                margin-top: var(--size_16);
-            }
 
             span {
                 color: var(--color-text-additional);
-
-                @include media.L {
-                    font-size: var(--size_16);
-                }
-
-                @include media.XL {
-                    font-size: var(--size_14);
-                }
+                font-size: fluid(12, 14);
             }
         }
 
@@ -168,64 +137,41 @@
         }
 
         &__nutrition {
-            margin-top: var(--size_16);
-
-            @include media.L {
-                margin-top: var(--size_12);
-            }
-
-            @include media.XL {
-                margin-top: var(--size_16);
-            }
+            margin-block-start: var(--size_16);
         }
 
         &__nutrition-item {
             flex: 0 0 80%;
-            margin-top: var(--size_16);
+            margin-block-start: fluid(16, 10);
 
             @include media.XL {
-                margin-top: var(--size_10);
                 flex-basis: 60%;
             }
 
             strong {
-                @include media.XL {
-                    font-size: var(--size_18);
-                }
+                font-size: fluid(16, 18);
             }
 
             p {
-                @include media.XL {
-                    font-size: var(--size_16);
-                }
+                font-size: fluid(14, 16);
             }
         }
 
         &__nutrition-row {
-            margin-top: 0;
+            margin-block-start: 0;
 
-            @include media.XL {
-                margin-top: var(--size_8);
+            @include media.L {
+                margin-block-start: fluid(0, 8, 1024, 1440);
             }
 
             span {
-                @include media.XL {
-                    font-size: var(--size_16);
-                }
+                font-size: fluid(14, 16);
             }
         }
 
         &__advantages {
-            margin-top: var(--size_16);
-
-            @include media.L {
-                margin-top: var(--size_22);
-                gap: var(--size_10);
-            }
-
-            @include media.XL {
-                margin-top: var(--size_16);
-            }
+            margin-block-start: var(--size_16);
+            gap: fluid(8, 10);
         }
 
         &__advantage {
@@ -244,25 +190,17 @@
 
         &__cta {
             @include media.XL {
-                margin-top: var(--size_10);
+                margin-block-start: var(--size_10);
             }
         }
 
         &__quantity {
             @include media.L {
-                margin-top: var(--size_15);
                 padding-inline-end: var(--size_40);
             }
 
             @include media.XL {
-                margin-top: 0;
                 padding: 0;
-            }
-        }
-
-        &__quantity-input {
-            @include media.XL {
-                font-size: var(--size_16);
             }
         }
 

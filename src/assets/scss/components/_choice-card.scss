@@ -1,19 +1,15 @@
 @use "../global/media";
 @use "../global/mixins";
+@use "../global/functions" as *;
 
 .choice-card {
     display: flex;
     flex-direction: column;
-    gap: var(--size_8);
-    margin-top: var(--size_18);
+    gap: fluid(8, 16);
+    margin-block-start: var(--size_18);
 
     @include media.L {
         flex-direction: row;
-        gap: var(--size_12);
-    }
-
-    @include media.XL{
-         gap: var(--size_16);
     }
 
     &__input {
@@ -31,7 +27,8 @@
         display: flex;
         gap: var(--size_8);
         width: 100%;
-        padding: var(--size_24) var(--size_8);
+        padding-block: var(--size_24);
+        padding-inline: fluid(8, 16);
         border: 1px solid var(--color-advantage-border);
         cursor: pointer;
         transition: var(--transition);
@@ -42,12 +39,6 @@
 
         @include media.L {
             flex: 1 1 0;
-            padding: var(--size_24) var(--size_12);
-        }
-
-        @include media.L {
-            flex: 1 1 0;
-            padding: var(--size_24) var(--size_16);
         }
     }
 
@@ -56,49 +47,35 @@
         flex-direction: column;
         flex: 1 1 0;
         gap: var(--size_10);
-        
     }
 
     &__label {
         color: var(--color-black);
-        font-size: var(--size_12);
+        font-size: fluid(12, 14);
         font-weight: 700;
-
-         @include media.L {
-            font-size: var(--size_14);
-        }
     }
 
     &__desc {
         color: var(--color-text-additional);
-        font-size: var(--size_10);
-
-        @include media.L {
-            font-size: var(--size_12);
-        }
+        font-size: fluid(10, 12);
     }
 
     &__price {
         position: relative;
         display: inline-block;
         color: var(--color-black);
-        font-size: var(--size_12);
+        font-size: fluid(12, 14);
         font-weight: 600;
 
         @include media.L {
-            font-size: var(--size_14);
+            margin-block-start: fluid(0, 24, 1024, 1440);
         }
-
-                @include media.XL {
-            margin-top: var(--size_24);
-        }
-
     }
 
     &__price-underline {
         position: absolute;
         inset-inline-start: 0;
-        bottom: -0.25rem;
+        inset-block-end: -0.25rem;
         width: 4.8125rem;
         height: 0.25rem;
         color: var(--color-text-additional);

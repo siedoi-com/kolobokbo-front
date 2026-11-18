@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .article-content {
     position: relative;
@@ -7,17 +8,10 @@
     align-items: center;
     overflow: hidden;
     background: var(--color-white);
-    padding: var(--size_64) var(--size_16);
-    border-bottom: 1px solid var(--color-black);
+    padding-block: fluid(64, 90);
+    padding-inline: fluid(16, 80);
+    border-block-end: 1px solid var(--color-black);
     z-index: 2;
-
-    @include media.L {
-        padding: var(--size_64) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_90) var(--size_80);
-    }
 
   &__decor {
     position: absolute;
@@ -28,7 +22,7 @@
     pointer-events: none;
 
     &--left {
-        top: 34%;
+        inset-block-start: 34%;
         inset-inline-start: -5.625rem;
         width: 13.125rem;
         height: 16.25rem;
@@ -36,7 +30,7 @@
         transform: rotate(22deg);
 
         @include media.L {
-            top: 47%;
+            inset-block-start: 47%;
             inset-inline-start: -5.625rem;
             width: 16.25rem;
             height: 16.25rem;
@@ -45,14 +39,14 @@
     }
 
     &--right {
-        top: 7%;
+        inset-block-start: 7%;
         inset-inline-end: -5.625rem;
         width: 13.125rem;
         height: 18.75rem;
         transform: rotate(-23deg) scaleX(-1);
 
         @include media.L {
-            top: 24%;
+            inset-block-start: 24%;
             inset-inline-end: -5.625rem;
             width: 19.375rem;
             height: 23.75rem;
@@ -75,35 +69,21 @@
         flex-direction: column;
         gap: var(--size_24);
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 20);
         line-height: 1.6;
 
         @include media.L {
             align-self: flex-start;
             max-width: 78%;
-            font-size: var(--size_18);
-        }
-
-        @include media.XL{
-            font-size: var(--size_20);
         }
     }
 
     &__list-title {
         align-self: flex-start;
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 600;
-        margin-top: var(--size_24);
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-            margin-top: var(--size_40);
-        }
+        margin-block-start: fluid(24, 40);
     }
 
     &__list {
@@ -111,20 +91,17 @@
         flex-direction: column;
         gap: var(--size_32);
         list-style: none;
-        margin-top: var(--size_24);
-
-        @include media.XL{}
+        margin-block-start: var(--size_24);
     }
 
     &__item {
         display: flex;
         flex-direction: column;
-        gap: var(--size_24);
+        gap: fluid(24, 32);
 
         @include media.L {
             flex-direction: row;
-             align-items: flex-start;
-            gap: var(--size_32);
+            align-items: flex-start;
         }
     }
 
@@ -141,49 +118,24 @@
 
     &__item-title {
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 600;
-
-        @include media.L {
-            font-size: var(--size_20);
-        }
-
-        @include media.XL {
-            font-size: var(--size_24);
-        }
     }
 
     &__item-text {
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 20);
         line-height: 1.6;
-
-        @include media.L {
-            font-size: var(--size_18);
-        }
-
-        @include media.XL {
-            font-size: var(--size_20);
-        }
     }
 
     &__quote {
         margin: 0;
-        padding: var(--size_8);
+        padding: fluid(8, 12);
         border-inline-start: 0.125rem solid var(--color-gray-400);
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 20);
         font-weight: 600;
         line-height: 1.4;
-
-        @include media.L {
-            font-size: var(--size_18);
-            padding: var(--size_12);
-        }
-
-        @include media.XL {
-            font-size: var(--size_20);
-        }
     }
 
     &__item-image {
@@ -210,36 +162,23 @@
         display: flex;
         flex-direction: column;
         gap: var(--size_24);
-        margin-top: var(--size_24);
+        margin-block-start: var(--size_24);
 
         p {
             color: var(--color-black);
-            font-size: var(--size_16);
+            font-size: fluid(16, 20);
             line-height: 1.6;
 
             @include media.L {
                 max-width: 80%;
-                font-size: var(--size_18);
-            }
-
-            @include media.XL {
-                font-size: var(--size_20);
             }
         }
     }
 
     &__conclusion-title {
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 600;
-
-        @include media.L {
-            font-size: var(--size_20);
-        }
-
-        @include media.XL {
-            font-size: var(--size_24);
-        }
     }
 
     &__share {
@@ -247,12 +186,12 @@
         flex-direction: column;
         align-self: flex-start;
         gap: var(--size_24);
-        margin-top: var(--size_32);
+        margin-block-start: var(--size_32);
 
         .social-list {
             display: flex;
             align-items: center;
-            gap: var(--size_8);
+            gap: fluid(8, 12);
 
             &__item {
                 a {
@@ -273,24 +212,12 @@
                     height: 2.1875rem;
                 }
             }
-
-            @include media.L {
-                gap: var(--size_12);
-            }
         }
     }
 
     &__share-label {
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 600;
-
-        @include media.L {
-            font-size: var(--size_20);
-        }
-
-        @include media.XL {
-            font-size: var(--size_24);
-        }
     }
 }

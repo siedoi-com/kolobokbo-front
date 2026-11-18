@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .characteristics {
     position: relative;
@@ -11,7 +12,7 @@
         pointer-events: none;
 
         &--top {
-            top: 0.5rem;
+            inset-block-start: 0.5rem;
             inset-inline-start: -5rem;
             width: 11.5rem;
             height: 14.9375rem;
@@ -19,21 +20,21 @@
             color: var(--color-secondary-accent);
 
             @include media.L {
-                top: 8.75rem;
+                inset-block-start: 8.75rem;
                 inset-inline-start: -7.5rem;
                 width: 14rem;
                 height: 19.3125rem;
             }
 
             @include media.XL {
-                top: 9.375rem;
+                inset-block-start: 9.375rem;
                 inset-inline-start: -5.625rem;
             }
         }
 
         &--bottom {
             inset-inline-end: -5rem;
-            bottom: -7.5rem;
+            inset-block-end: -7.5rem;
             width: 13.5625rem;
             height: 10.6875rem;
             transform: rotate(55deg);
@@ -41,7 +42,7 @@
 
             @include media.L {
                 inset-inline-end: -11.25rem;
-                bottom: -15.625rem;
+                inset-block-end: -15.625rem;
                 width: 21.6875rem;
                 height: 21.9375rem;
                 transform: rotate(40deg);
@@ -49,7 +50,7 @@
 
             @include media.XL {
                 inset-inline-end: -11.25rem;
-                bottom: -12.5rem;
+                inset-block-end: -12.5rem;
             }
         }
     }
@@ -59,35 +60,22 @@
         z-index: 1;
         display: flex;
         flex-direction: column;
-        gap: var(--size_40);
-        padding: var(--size_64) var(--size_16);
+        gap: fluid(40, 48);
+        padding-block: fluid(64, 90);
+        padding-inline: fluid(16, 80);
 
         @include media.L {
             flex-direction: row;
             align-items: stretch;
-            gap: var(--size_48);
-            padding: var(--size_64) var(--size_48);
-        }
-
-        @include media.XL {
-            padding: var(--size_90) var(--size_80);
         }
     }
 
     &__heading {
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 900;
         text-transform: uppercase;
         line-height: 1.2;
-
-        @include media.L {
-            font-size: var(--size_20);
-        }
-
-        @include media.XL {
-            font-size: var(--size_24);
-        }
     }
 
     &__specs {
@@ -99,12 +87,11 @@
             order: 1;
             flex: 1 0 0;
             max-width: 20rem;
-            margin-top: var(--size_60);
+            margin-block-start: fluid(60, 30, 1024, 1440);
         }
 
         @include media.XL {
             max-width: none;
-            margin-top: var(--size_30);
         }
     }
 
@@ -115,10 +102,7 @@
 
         @include media.L {
             gap: var(--size_8);
-        }
-
-        @include media.XL {
-            margin-top: var(--size_12);
+            margin-block-start: fluid(0, 12, 1024, 1440);
         }
     }
 
@@ -127,31 +111,19 @@
         justify-content: space-between;
         align-items: center;
         gap: var(--size_12);
-        padding: var(--size_8) 0;
-        border-bottom: 1px solid var(--color-card-border);
-
-        @include media.XL {
-            padding: var(--size_12) 0;
-        }
+        padding-block: fluid(8, 12);
+        border-block-end: 1px solid var(--color-card-border);
     }
 
     &__label {
         color: var(--color-black);
-        font-size: var(--size_12);
-
-        @include media.L {
-            font-size: var(--size_14);
-        }
+        font-size: fluid(12, 14);
     }
 
     &__value {
         color: var(--color-black);
-        font-size: var(--size_12);
+        font-size: fluid(12, 14);
         text-align: end;
-
-        @include media.L {
-            font-size: var(--size_14);
-        }
     }
 
     &__bottom-row {
@@ -177,7 +149,7 @@
         @include media.L {
             order: 2;
             flex: 0 0 20rem;
-            padding-bottom: var(--size_55);
+            padding-block-end: var(--size_55);
         }
     }
 
@@ -188,18 +160,17 @@
         align-items: center;
         justify-content: center;
         width: 4.3125rem;
-        margin-top: var(--size_32);
+        margin-block-start: fluid(32, 70);
 
         @include media.L {
             width: 9rem;
             height: 8.875rem;
-            margin-top: var(--size_70);
         }
     }
 
     &__badge-shape {
         position: absolute;
-        top: 50%;
+        inset-block-start: 50%;
         inset-inline-start: 50%;
         transform: translate(-50%, -50%);
         z-index: 0;
@@ -216,57 +187,37 @@
         position: relative;
         z-index: 1;
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 40);
         font-weight: 800;
         line-height: 1;
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-        }
     }
 
     &__badge-unit {
         position: relative;
         z-index: 1;
         color: var(--color-black);
-        font-size: var(--size_12);
+        font-size: fluid(12, 24);
         text-transform: lowercase;
-
-        @include media.L {
-            font-size: var(--size_20);
-        }
-
-        @include media.XL {
-            font-size: var(--size_24);
-        }
     }
 
     &__badge-desc {
         color: var(--color-black);
-        font-size: var(--size_10);
+        font-size: fluid(10, 14);
         font-weight: 500;
         text-align: center;
-        margin-top: 0.625rem;
-
-        @include media.L {
-            font-size: 0.875rem;
-        }
+        margin-block-start: 0.625rem;
     }
 
     &__badge-spark {
         position: absolute;
-        top: 1.25rem;
+        inset-block-start: 1.25rem;
         inset-inline-end: 1.5625rem;
         width: 2.5rem;
         height: 2.5rem;
         color: var(--color-black);
 
         @include media.L {
-            top: 2.5rem;
+            inset-block-start: 2.5rem;
             inset-inline-end: 2.8125rem;
             width: 3.75rem;
             height: 3.75rem;
@@ -281,11 +232,7 @@
 
         @include media.L {
             order: 3;
-            margin-top: var(--size_55);
-        }
-
-        @include media.XL {
-            margin-top: var(--size_24);
+            margin-block-start: fluid(55, 24, 1024, 1440);
         }
     }
 
@@ -296,10 +243,7 @@
 
         @include media.L {
             gap: var(--size_8);
-        }
-
-        @include media.XL {
-            margin-top: var(--size_12);
+            margin-block-start: fluid(0, 12, 1024, 1440);
         }
     }
 
@@ -308,21 +252,13 @@
         align-items: center;
         justify-content: space-between;
         gap: var(--size_12);
-        padding: var(--size_8) 0;
-
-        @include media.XL {
-            padding: var(--size_12) 0;
-        }
+        padding-block: fluid(8, 12);
     }
 
     &__profile-label {
         color: var(--color-black);
-        font-size: var(--size_12);
+        font-size: fluid(12, 14);
         font-weight: 500;
-
-        @include media.L {
-            font-size: var(--size_14);
-        }
     }
 
     &__dots {

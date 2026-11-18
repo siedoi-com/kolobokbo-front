@@ -1,11 +1,12 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .article-hero {
     position: relative;
     display: flex;
     flex-direction: column;
     background: var(--color-bg-cream);
-    border-bottom: 1px solid var(--color-black);
+    border-block-end: 1px solid var(--color-black);
     overflow: hidden;
 
     @include media.L {
@@ -18,26 +19,19 @@
     &__left {
         display: flex;
         flex-direction: column;
-        padding: var(--size_60) var(--size_16) var(--size_48) var(--size_16);
+        padding-block: fluid(60, 110) fluid(48, 64);
+        padding-inline: fluid(16, 80) fluid(16, 0);
 
         @include media.L {
             flex: 0 0 50%;
             justify-content: center;
-            padding: var(--size_64) 0 var(--size_60) var(--size_48);
-        }
-
-        @include media.XL {
-            padding: var(--size_110) 0 var(--size_64) var(--size_80);
+            padding-inline-end: 0;
         }
     }
 
     .breadcrumbs {
-        margin-bottom: var(--size_34);
+        margin-block-end: fluid(34, 30);
         z-index: 1;
-
-        @include media.L {
-            margin-bottom: var(--size_30);
-        }
     }
 
     &__content {
@@ -45,29 +39,17 @@
         flex-direction: column;
         align-items: flex-start;
         gap: var(--size_16);
-
-        @include media.L {
-            margin-top: var(--size_10);
-        }
+        margin-block-start: fluid(0, 10);
     }
 
     &__title {
         color: var(--color-black);
-        font-size: var(--size_40);
+        font-size: fluid(40, 72);
         font-weight: 900;
         text-transform: uppercase;
         line-height: 1.1;
         z-index: 1;
-
-        @include media.L {
-            font-size: var(--size_56);
-            margin-top: var(--size_10);
-        }
-
-        @include media.XL {
-            font-size: var(--size_72);
-            margin-top: var(--size_20);
-        }
+        margin-block-start: fluid(0, 20);
     }
 
     &__meta {
@@ -75,15 +57,11 @@
         align-items: center;
         gap: var(--size_12);
         color: var(--color-black);
-        font-size: var(--size_14);
-
-        @include media.L {
-            font-size: var(--size_16);
-        }
+        font-size: fluid(14, 16);
     }
 
     &__date::after {
-        content: '';
+        content: "";
         display: inline-block;
         width: 0.5rem;
         height: 0.5rem;
@@ -111,12 +89,8 @@
 
         @include media.L {
             flex: 1 0 0;
-            margin-top: 0;
-            height: 37.375rem;
-        }
-
-        @include media.XL {
-            height: 45rem;
+            margin-block-start: 0;
+            height: fluid(598, 720, 1024, 1440);
         }
     }
 
@@ -129,7 +103,7 @@
 
     &__pic {
         position: absolute;
-        top: 57%;
+        inset-block-start: 57%;
         inset-inline-start: 50%;
         width: 100%;
         height: 100%;
@@ -137,12 +111,11 @@
         transform: translate(-50%, -50%);
 
         @include media.L {
-            top: 57%;
             inset-inline-start: 62%;
         }
 
-        @include media.XL{
-            top: 50%;
+        @include media.XL {
+            inset-block-start: 50%;
             inset-inline-start: 50%;
         }
     }
@@ -157,7 +130,7 @@
         @include media.XL {
             display: block;
             inset-inline-start: -5.625rem;
-            bottom: 1.875rem;
+            inset-block-end: 1.875rem;
             width: 5rem;
             height: 5.625rem;
             transform: rotate(280deg);
@@ -166,25 +139,13 @@
 
     &__highlight {
         position: absolute;
-        top: 4.6875rem;
-        inset-inline-start: 3.125rem;
+        inset-block-start: fluid(75, 45);
+        inset-inline-start: fluid(50, 10);
         z-index: 1;
-        width: 4.875rem;
-        height: 8.0625rem;
+        width: fluid(78, 254);
+        height: fluid(129, 269);
         transform: rotate(168deg);
         color: var(--color-black);
         pointer-events: none;
-
-        @include media.L {
-            top: 3.4375rem;
-            inset-inline-start: -0.625rem;
-            width: 15.875rem;
-            height: 16.8125rem;
-        }
-
-        @include media.XL {
-            top: 2.8125rem;
-            inset-inline-start: 0.625rem;
-        }
     }
 }

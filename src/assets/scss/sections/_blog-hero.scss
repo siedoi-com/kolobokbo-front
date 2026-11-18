@@ -1,25 +1,22 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .blog-hero {
     position: relative;
     overflow: hidden;
-    height: 44.5625rem;
-    min-height: 18.75rem;
-    padding: var(--size_96) 0;
-    border-bottom: 1px solid var(--color-black);
+    height: fluid(713, 720);
+    min-height: fluid(300, 400);
+    padding-block: var(--size_96);
+    border-block-end: 1px solid var(--color-black);
 
     @include media.L {
-        height: 35rem;
+        height: fluid(560, 720, 1024, 1440);
         min-height: 25rem;
-    }
-
-    @include media.XL {
-        height: 45rem;
     }
 
     &__decor {
         position: absolute;
-        top: 0;
+        inset-block-start: 0;
         inset-inline-start: 0;
         z-index: 2;
         width: 7.5rem;
@@ -47,26 +44,15 @@
         z-index: 1;
         display: flex;
         flex-direction: column;
-        padding: var(--size_20) var(--size_16) var(--size_32);
-        margin-top: 6.875rem;
-
-        @include media.L {
-            padding: var(--size_45);
-            margin-top: 0;
-        }
-
-        @include media.XL {
-            padding: var(--size_96) var(--size_80);
-        }
+        padding-block: fluid(20, 96) fluid(32, 96);
+        padding-inline: fluid(16, 80);
+        margin-block-start: fluid(110, 0);
     }
 
     .breadcrumbs {
-        margin-bottom: var(--size_24);
+        margin-block-end: var(--size_24);
         color: var(--color-black);
-
-        @include media.XL {
-            margin-top: var(--size_24);
-        }
+        margin-block-start: fluid(0, 24);
     }
 
     &__content {
@@ -74,33 +60,18 @@
         flex-direction: column;
         align-items: flex-start;
         gap: var(--size_16);
-        max-width: 31.25rem;
-
-        @include media.L {
-            max-width: 28.125rem;
-        }
-
-        @include media.XL {
-            margin-top: var(--size_20);
-        }
+        max-width: fluid(500, 450);
+        margin-block-start: fluid(0, 20);
     }
 
     &__title {
         position: relative;
         color: var(--color-black);
-        font-size: var(--size_40);
+        font-size: fluid(40, 72);
         font-weight: 900;
         text-transform: uppercase;
         line-height: 1;
-        margin-top: var(--size_16);
-
-        @include media.L {
-            font-size: var(--size_56);
-        }
-
-        @include media.XL {
-            font-size: var(--size_72);
-        }
+        margin-block-start: var(--size_16);
     }
 
     &__title-decor {
@@ -111,38 +82,26 @@
 
         @include media.L {
             display: block;
-            top: -2.5rem;
-            inset-inline-end: -5.3125rem;
+            inset-block-start: -2.5rem;
+            inset-inline-end: fluid(-85, -115, 1024, 1440);
             z-index: 1;
-            width: 4.0625rem;
-            height: 4.1875rem;
+            width: fluid(65, 75, 1024, 1440);
+            height: fluid(67, 77, 1024, 1440);
             transform: rotate(95deg);
-        }
-
-        @include media.XL {
-            top: -2.5rem;
-            inset-inline-end: -7.1875rem;
-            width: 4.6875rem;
-            height: 4.8125rem;
         }
     }
 
     &__text {
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 18);
         font-weight: 500;
         line-height: 1.4;
-        margin-top: var(--size_8);
-
-        @include media.L {
-            margin-top: 0;
-            font-size: var(--size_18);
-        }
+        margin-block-start: fluid(8, 0);
     }
 
     &__btn {
         width: 100%;
-        margin-top: var(--size_24);
+        margin-block-start: var(--size_24);
 
         @include media.L {
             width: 16.25rem;

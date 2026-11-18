@@ -1,31 +1,24 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .product-composition {
     display: flex;
     justify-content: center;
     background: var(--color-bg-cream);
-    padding: var(--size_60) var(--size_16);
-
-    @include media.L {
-        padding: var(--size_60) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_96) var(--size_80);
-    }
+    padding-block: fluid(60, 96);
+    padding-inline: fluid(16, 80);
 
     &__container {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--size_8);
+        gap: fluid(8, 48);
         width: 100%;
         max-width: 90rem;
 
         @include media.L {
             flex-direction: row;
             align-items: center;
-            gap: var(--size_48);
         }
     }
 
@@ -48,53 +41,36 @@
 
     &__heading {
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 950;
         line-height: 1;
         text-transform: uppercase;
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-        }
     }
 
     &__text {
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 18);
         font-weight: 600;
         line-height: 1.4;
-        margin-top: 0.9375rem;
+        margin-block-start: 0.9375rem;
         width: 80%;
 
         @include media.L {
             width: 100%;
         }
-
-        @include media.XL {
-            font-size: var(--size_18);
-        }
     }
 
     &__cards {
         display: flex;
-        gap: var(--size_8);
+        gap: fluid(8, 24);
         list-style: none;
         align-self: stretch;
         min-width: 0;
-        margin-top: var(--size_32);
+        margin-block-start: var(--size_32);
 
         @include media.L {
             flex: 1 0 0;
-            gap: var(--size_16);
-            margin-top: 0;
-        }
-
-        @include media.XL {
-            gap: var(--size_24);
+            margin-block-start: 0;
         }
     }
 
@@ -102,15 +78,8 @@
         flex: 1 1 0;
         min-width: 0;
         gap: var(--size_8);
-        padding: var(--size_22) var(--size_8);
-
-        @include media.L {
-            padding: var(--size_48) var(--size_12);
-        }
-
-        @include media.XL {
-            padding: var(--size_48) var(--size_16);
-        }
+        padding-block: fluid(22, 48);
+        padding-inline: fluid(8, 16);
     }
 
     .ingredient-card__img {
@@ -129,18 +98,10 @@
     }
 
     .ingredient-card__name {
-        font-size: var(--size_14);
-
-        @include media.L {
-            font-size: var(--size_16);
-        }
+        font-size: fluid(14, 16);
     }
 
     .ingredient-card__desc {
-        font-size: var(--size_12);
-
-        @include media.L {
-            font-size: var(--size_14);
-        }
+        font-size: fluid(12, 14);
     }
 }

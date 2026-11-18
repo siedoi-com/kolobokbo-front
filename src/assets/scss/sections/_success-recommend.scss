@@ -1,65 +1,45 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .success-recommend {
-    border-bottom: 1px solid var(--color-black);
+    --related-gap: #{fluid(16, 24)};
+
+    border-block-end: 1px solid var(--color-black);
 
     &__container {
         display: flex;
         flex-direction: column;
         gap: var(--size_24);
-        padding: var(--size_38) var(--size_16);
-
-        @include media.L {
-            padding: var(--size_52) var(--size_48);
-        }
-
-        @include media.XL {
-            padding: var(--size_60) var(--size_80);
-        }
+        padding-block: fluid(38, 60);
+        padding-inline: fluid(16, 80);
     }
 
     &__heading {
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 900;
         text-transform: uppercase;
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-        }
     }
 
     &__items {
-        gap: var(--size_16);
-
-        @include media.L {
-            gap: var(--size_24);
-        }
+        gap: var(--related-gap);
     }
 
     .product-card.embla__slide {
         flex: 0 0 100%;
 
         @include media.L {
-            flex: 0 0 calc(50% - var(--size_12));
+            flex: 0 0 calc(50% - var(--related-gap) / 2);
         }
 
         @include media.XL {
-            flex: 0 0 calc(25% - var(--size_18));
+            flex: 0 0 calc(25% - var(--related-gap) * 0.75);
         }
     }
 
     &__slider-controls {
         @include media.L {
-            margin-top: var(--size_8);
-        }
-
-        @include media.XL {
-            margin-top: var(--size_20);
+            margin-block-start: fluid(8, 20, 1024, 1440);
         }
     }
 }

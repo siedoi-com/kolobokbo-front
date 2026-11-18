@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .success-hero {
     position: relative;
@@ -7,16 +8,9 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: var(--size_48) var(--size_16) var(--size_36);
-    border-bottom: 1px solid var(--color-black);
-
-    @include media.L {
-        padding: var(--size_64) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_64) var(--size_80);
-    }
+    padding-block: fluid(48, 64) fluid(36, 64);
+    padding-inline: fluid(16, 80);
+    border-block-end: 1px solid var(--color-black);
 
     &__bg {
         position: absolute;
@@ -30,49 +24,26 @@
     &__character {
         position: relative;
         z-index: 1;
-        width: 15.5rem;
-        height: 10rem;
-
-        @include media.L {
-            width: 36.875rem;
-            height: 23.75rem;
-        }
+        width: fluid(248, 590);
+        height: fluid(160, 380);
     }
 
     &__title {
         position: relative;
         z-index: 1;
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 900;
         text-transform: uppercase;
-        margin-top: var(--size_16);
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-            margin-top: var(--size_34);
-        }
+        margin-block-start: fluid(16, 34);
     }
 
     &__text {
         position: relative;
         z-index: 1;
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 20);
         line-height: 1.5;
-        margin-top: var(--size_8);
-
-        @include media.L {
-            font-size: var(--size_18);
-        }
-
-        @include media.XL {
-            font-size: var(--size_20);
-            margin-top: var(--size_32);
-        }
+        margin-block-start: fluid(8, 32);
     }
 }

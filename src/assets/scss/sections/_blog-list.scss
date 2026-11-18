@@ -1,26 +1,19 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .blog-list {
     background: var(--color-white);
-    padding: var(--size_32) var(--size_16);
-
-    @include media.L {
-        padding: var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_64) var(--size_80);
-    }
+    padding-block: fluid(32, 64);
+    padding-inline: fluid(16, 80);
 
     &__grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--size_16);
-        margin-top: var(--size_24);
+        gap: fluid(16, 24);
+        margin-block-start: var(--size_24);
 
         @include media.L {
             grid-template-columns: repeat(2, 1fr);
-            gap: var(--size_24);
         }
 
         @include media.XL {
@@ -39,23 +32,20 @@
     }
 
     &__slider-controls {
-        margin-top: var(--size_18);
+        margin-block-start: var(--size_18);
     }
 
     // context override: article-card styling specific to the blog grid only
     .article-card {
-        padding: var(--size_24) var(--size_8);
-
-        @include media.XL {
-            padding: var(--size_24) var(--size_16);
-        }
+        padding-block: var(--size_24);
+        padding-inline: fluid(8, 16);
 
         &__image-wrap {
             position: relative;
             width: 100%;
 
             .article-badge {
-                top: 0.625rem;
+                inset-block-start: 0.625rem;
                 inset-inline-start: 0.9375rem;
             }
         }
@@ -68,18 +58,15 @@
         }
 
         &__bottom {
-            padding: 0 0 var(--size_14) 0;
+            padding-block: 0 var(--size_14);
+            padding-inline: 0;
         }
 
         &__title {
-            font-size: var(--size_14);
+            font-size: fluid(14, 16);
             font-weight: 900;
             line-height: 1.4;
             width: 50%;
-
-            @include media.L {
-                font-size: var(--size_16);
-            }
 
             @include media.XL {
                 width: 70%;
@@ -88,11 +75,8 @@
 
         &__meta {
             gap: var(--size_8);
-            margin-bottom: var(--size_8);
-
-            @include media.L {
-                font-size: var(--size_14);
-            }
+            margin-block-end: var(--size_8);
+            font-size: fluid(12, 14);
         }
     }
 }

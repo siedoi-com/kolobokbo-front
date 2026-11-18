@@ -32,7 +32,7 @@ PART 1.0 accepted. Execute PART 1.1 from docs/PHASE-1-MARKUP.md.
 | Root | `src/` |
 | Styles | `src/assets/scss/` → imported via `src/assets/js/main.js` |
 | Figma | https://www.figma.com/design/heqjRfc2E10M3zeAwMATHQ/Колобок--New--1?node-id=284-1695&m=dev |
-| Breakpoints | Mobile base (design width 420) → tablet `1024` (`media.L`) → desktop `1440` (`media.XL`) |
+| Breakpoints | Rules scale: `sm/md/lg/xl/2xl`; legacy `media.L`→`lg` (1024), `media.XL`→`2xl` (1440). Rem: `1rem = 16px`. Sizing: `fluid()` — see `docs/RULES-ALIGNMENT.md` |
 | Target backend (later) | WordPress + WooCommerce; theme architecture ≈ Markilux; catalog = Woo (not CPT) |
 
 ### Pages

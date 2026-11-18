@@ -1,22 +1,18 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .contact-details {
     display: flex;
     flex-direction: column;
-    gap: var(--size_32);
+    gap: fluid(32, 48);
     background: var(--color-white);
-    padding: var(--size_42) var(--size_16) var(--size_32);
+    padding-block: fluid(42, 64) fluid(32, 64);
+    padding-inline: fluid(16, 80);
 
     @include media.L {
         flex-direction: row;
         align-items: flex-start;
         justify-content: space-between;
-        gap: var(--size_48);
-        padding: var(--size_64) var(--size_48) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_64) var(--size_80);
     }
 
     &__info {
@@ -31,46 +27,27 @@
 
     &__title {
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 600;
         text-transform: uppercase;
 
         @include media.L {
-            font-size: var(--size_32);
-            margin-top: var(--size_30);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
+            margin-block-start: var(--size_30);
         }
     }
 
     &__list {
         display: flex;
         flex-direction: column;
-        gap: var(--size_14);
-        margin-top: var(--size_20);
-
-        @include media.L {
-            margin-top: var(--size_32);
-            gap: var(--size_24);
-        }
-
-        @include media.XL {
-            margin-top: var(--size_24);
-            gap: var(--size_48);
-        }
+        gap: fluid(14, 48);
+        margin-block-start: fluid(20, 24);
     }
 
     &__item {
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        gap: var(--size_8);
-
-        @include media.L {
-            gap: var(--size_14);
-        }
+        gap: fluid(8, 14);
     }
 
     &__icon-wrap {
@@ -92,21 +69,14 @@
 
     &__item-title {
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 20);
         font-weight: 700;
-        margin-bottom: var(--size_4);
-
-        @include media.L {
-            font-size: var(--size_18);
-        }
-
-        @include media.XL {
-            font-size: var(--size_20);
-        }
+        margin-block-end: var(--size_4);
     }
 
     &__item-value {
         color: var(--color-black);
+        font-size: fluid(14, 16);
         line-height: 1.4;
 
         a {
@@ -118,51 +88,30 @@
                 opacity: 0.7;
             }
         }
-
-        @include media.L {
-            font-size: var(--size_16);
-        }
     }
 
     &__item-note {
         color: var(--color-text-additional);
-        font-size: var(--size_14);
-
-        @include media.XL {
-            font-size: var(--size_16);
-        }
+        font-size: fluid(14, 16);
     }
 
     &__form-wrapper {
         background: var(--color-bg-cream);
         box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.16);
-        padding: var(--size_24);
+        padding-block: fluid(24, 20) fluid(24, 32);
+        padding-inline: fluid(24, 32);
 
         @include media.L {
             width: 50%;
-        }
-
-        @include media.XL {
-            padding: var(--size_20) var(--size_32) var(--size_32);
         }
     }
 
     &__form-title {
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 600;
         text-transform: uppercase;
-        margin-bottom: var(--size_24);
-
-        @include media.L {
-            font-size: var(--size_20);
-            margin-bottom: var(--size_14);
-        }
-
-        @include media.XL {
-            font-size: var(--size_24);
-            margin-bottom: var(--size_24);
-        }
+        margin-block-end: var(--size_24);
     }
 }
 
@@ -170,15 +119,7 @@
 .contact-form {
     display: flex;
     flex-direction: column;
-    gap: var(--size_8);
-
-    @include media.L {
-        gap: var(--size_12);
-    }
-
-    @include media.XL {
-        gap: var(--size_20);
-    }
+    gap: fluid(8, 20);
 
     &__field {
         input,
@@ -186,20 +127,12 @@
             width: 100%;
             background: var(--color-white);
             border: 1px solid var(--color-card-border);
-            padding: var(--size_12) var(--size_8);
-            font-size: var(--size_12);
+            padding-block: var(--size_12);
+            padding-inline: fluid(8, 16);
+            font-size: fluid(12, 14);
             color: var(--color-text-additional);
             resize: none;
             transition: border-color 0.2s ease;
-
-            @include media.L {
-                padding: var(--size_12);
-                font-size: var(--size_14);
-            }
-
-            @include media.XL {
-                padding: var(--size_12) var(--size_16);
-            }
 
             &::placeholder {
                 color: var(--color-grey);
@@ -215,14 +148,6 @@
     .button {
         width: 100%;
         justify-content: center;
-        margin-top: var(--size_40);
-
-        @include media.L {
-            margin-top: var(--size_28);
-        }
-
-        @include media.XL {
-            margin-top: var(--size_38);
-        }
+        margin-block-start: fluid(40, 38);
     }
 }

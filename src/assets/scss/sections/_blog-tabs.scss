@@ -1,25 +1,22 @@
 @use "../global/media";
 @use "../global/mixins";
+@use "../global/functions" as *;
 
 .blog-tabs {
     display: flex;
     align-items: center;
-    gap: var(--size_24);
+    gap: fluid(24, 48);
     list-style: none;
-    margin-top: var(--size_10);
-
-    @include media.XL{
-        margin-top: 0;
-        gap: var(--size_48);
-    }
+    margin-block-start: fluid(10, 0);
 
     &__btn {
-        padding: var(--size_8) 0;
+        padding-block: var(--size_8);
+        padding-inline: 0;
         border: none;
-        border-bottom: 0.125rem solid transparent;
+        border-block-end: 0.125rem solid transparent;
         background: transparent;
         color: var(--color-text-additional);
-        font-size: var(--size_16);
+        font-size: fluid(16, 18);
         cursor: pointer;
         transition: var(--transition);
 
@@ -28,13 +25,9 @@
         }
 
         &--active {
-            border-bottom-color: var(--color-black);
+            border-block-end-color: var(--color-black);
             color: var(--color-black);
             font-weight: 700;
-        }
-
-        @include media.XL{
-            font-size: var(--size_18);
         }
     }
 }

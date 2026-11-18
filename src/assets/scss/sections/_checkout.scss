@@ -1,20 +1,14 @@
 @use "../global/media";
 @use "../global/mixins";
+@use "../global/functions" as *;
 
 .checkout {
     position: relative;
     overflow: hidden;
     background: var(--color-white);
-    padding: var(--size_50) var(--size_16);
-    border-bottom: 1px solid var(--color-black);
-
-    @include media.L {
-        padding: var(--size_72) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_32) var(--size_80) var(--size_80);
-    }
+    padding-block: fluid(50, 32) fluid(50, 80);
+    padding-inline: fluid(16, 80);
+    border-block-end: 1px solid var(--color-black);
 
    &__decor {
     position: absolute;
@@ -26,7 +20,7 @@
     &--top {
         color: var(--color-accent);
         inset-inline-start: -20rem;
-        top: -11.875rem;
+        inset-block-start: -11.875rem;
         width: 29.25rem;
         height: 22.0625rem;
     }
@@ -35,16 +29,15 @@
         color: var( --color-secondary-accent);
         width: 27.375rem;
         height: 20.8125rem;
-    inset-inline-end: -9.375rem;
-    bottom: -11.25rem;
-    transform: rotate(-13deg);
-
+        inset-inline-end: -9.375rem;
+        inset-block-end: -11.25rem;
+        transform: rotate(-13deg);
     }
 }
 
-    &__form-block{
-        @include media.XL{
-            margin-top: var(--size_60);
+    &__form-block {
+        @include media.L {
+            margin-block-start: fluid(0, 60, 1024, 1440);
         }
     }
 
@@ -52,17 +45,9 @@
         position: relative;
         z-index: 1;
         color: var(--color-black);
-        font-size: var(--size_24);
+        font-size: fluid(24, 40);
         font-weight: 900;
         text-transform: uppercase;
-
-        @include media.L {
-            font-size: var(--size_32);
-        }
-
-        @include media.XL {
-            font-size: var(--size_40);
-        }
     }
 
     &__title-underline {
@@ -71,7 +56,6 @@
         height: 0.625rem;
         color: var(--color-accent);
         margin-inline-start: -2.5rem;
-
     }
 
    &__grid {
@@ -80,13 +64,12 @@
     display: flex;
     flex-direction: column;
     gap: var(--size_32);
-    margin-top: var(--size_10);
+    margin-block-start: var(--size_10);
 
     @include media.XL {
         flex-direction: row;
         align-items: flex-start;
-        gap: var(--size_32);
-        max-width: 92.5rem; 
+        max-width: 92.5rem;
         margin-inline: auto;
     }
 }
@@ -97,38 +80,25 @@
     display: flex;
     flex-direction: column;
     background: var(--color-bg-cream);
-    padding: var(--size_24);
-    margin-top: var(--size_24);
-
-    @include media.XL {
-        padding: var(--size_32) var(--size_24);
-    }
+    padding-block: fluid(24, 32);
+    padding-inline: var(--size_24);
+    margin-block-start: var(--size_24);
 
     &__title {
         display: flex;
         align-items: center;
         position: relative;
-        gap: var(--size_8);
+        gap: fluid(8, 12);
         color: var(--color-black);
-        font-size: var(--size_18);
+        font-size: fluid(18, 24);
         font-weight: 900;
         text-transform: uppercase;
-
-        @include media.L {
-            font-size: var(--size_20);
-            gap: var(--size_12);
-        }
-
-        @include media.XL{
-               font-size: var(--size_24);
-               
-        }
     }
 
     &__title-decor {
         position: absolute;
         inset-inline-end: 6.875rem;
-        bottom: 0rem;
+        inset-block-end: 0rem;
         width: 1.625rem;
         height: 1.75rem;
         transform: rotate(108deg);
@@ -145,49 +115,34 @@
         min-height: auto;
         max-height: 25.625rem;
 
-        @include media.L{
+        @include media.L {
             max-height: 28.125rem;
-        }
-
-         @include media.XL{
-            margin-top: var(--size_32);
+            margin-block-start: fluid(0, 32, 1024, 1440);
         }
 
         .cart-item {
             min-width: 0;
             padding-inline-start: 0;
-            padding-top: var(--size_20);
-            gap: var(--size_8);
-            @include media.L{
-                gap: var(--size_24);
-            }
+            padding-block-start: var(--size_20);
+            gap: fluid(8, 24);
 
             &__image {
-
-                @include media.L{
-                    width: 8.75rem ;
-                height: 7.5rem ;
+                @include media.L {
+                    width: 8.75rem;
+                    height: 7.5rem;
                 }
             }
 
             &__info {
-                margin-top: var(--size_8);
+                margin-block-start: var(--size_8);
             }
 
             &__name {
-                @include media.L{
-                    font-size: var(--size_16);
-                }
+                font-size: fluid(14, 16);
             }
 
             &__price {
-                @include media.L{
-                    font-size: var(--size_20);
-                }
-
-                @include media.L{
-                    font-size: var(--size_24);
-                }
+                font-size: fluid(18, 24);
             }
 
             &__remove {
@@ -201,13 +156,9 @@
         display: flex;
         flex-direction: column;
         gap: var(--size_8);
-        margin-top: var(--size_24);
-        padding-top: var(--size_16);
-        border-top: 1px solid var(--color-card-border);
-
-        @include media.XL{
-              padding-top: var(--size_64);
-        }
+        margin-block-start: var(--size_24);
+        padding-block-start: fluid(16, 64);
+        border-block-start: 1px solid var(--color-card-border);
     }
 
     &__row {
@@ -215,34 +166,20 @@
         align-items: center;
         justify-content: space-between;
         color: var(--color-black);
-        font-size: var(--size_14);
-
-        @include media.L {
-            font-size: var(--size_16);
-        }
+        font-size: fluid(14, 16);
     }
 
     .mini-cart__total {
-        margin-top: var(--size_18);
-
-        @include media.XL{
-            margin-top: var(--size_32);
-        }
+        margin-block-start: fluid(18, 32);
 
         &-value {
-            font-size: var(--size_18);
-            @include media.L{
-                font-size: var(--size_20);
-            }
-            @include media.XL{
-                font-size: var(--size_24);
-            }
+            font-size: fluid(18, 24);
         }
     }
 
     &__submit {
         width: 100%;
         justify-content: center;
-        margin-top: var(--size_24);
+        margin-block-start: var(--size_24);
     }
 }

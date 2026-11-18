@@ -23,14 +23,14 @@
 
 @mixin push-full {
   inset-inline-start: 0;
-  top: 0;
+  inset-block-start: 0;
   width: 100%;
   height: 100%;
 }
 
 @mixin push--center-middle {
   inset-inline-start: 50%;
-  top: 50%;
+  inset-block-start: 50%;
   transform: translate(-50%, -50%);
 }
 
@@ -40,7 +40,7 @@
 }
 
 @mixin push--middle {
-  top: 50%;
+  inset-block-start: 50%;
   transform: translateY(-50%);
 }
 

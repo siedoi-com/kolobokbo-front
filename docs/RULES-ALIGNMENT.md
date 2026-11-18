@@ -92,6 +92,14 @@ promo-line, hero, categories, running-line, product, partners, ingredients, prod
 
 shop/catalog, product detail, about, blog/article, contact, checkout/success, legal.
 
+### DoD
+
+- [x] Page heroes → `fluid()` (catalog, about, blog, contact, article, legal, offer, success)
+- [x] Remaining sections + page components → `fluid()`; `@media` for layout only
+- [x] Build OK
+
+**Result (PART 3):** Inner pages aligned. Spot-check shop / product / about / blog / contact / checkout at 420 / 1024 / 1440. Non-monotonic mid breakpoints approximate ends (375↔1440).
+
 ---
 
 ## PART 4 — Cleanup & Project rules
@@ -101,6 +109,16 @@ shop/catalog, product detail, about, blog/article, contact, checkout/success, le
 - Nesting depth ≤ 2
 - Sync `docs/LAYOUT-CONTAINER.md` + `PHASE-1-MARKUP.md` breakpoint/rem notes
 - Fill `# Project rules` in `.cursorrules` / `CLAUDE.md`
+
+### DoD
+
+- [x] Physical margin/padding/border/inset → logical (active code)
+- [x] Docs synced: `LAYOUT-CONTAINER.md`, `PHASE-1-MARKUP.md` rem/breakpoint notes
+- [x] `.cursorrules` / `CLAUDE.md` Project rules updated (PART 0–4 done)
+- [x] Tag selectors in `header-menu` deferred (needs HTML `__item`/`__link`) — noted in Project rules
+- [x] Build OK
+
+**Result (PART 4):** Cleanup complete. Full rules alignment PART 0–4 finished.
 
 ---
 

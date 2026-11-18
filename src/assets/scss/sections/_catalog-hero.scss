@@ -1,82 +1,75 @@
 @use "../global/media";
-@use "../global/mixins";
+@use "../global/functions" as *;
 
 .catalog-hero {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: var(--size_24) var(--size_16) var(--size_80);
+    padding-block: fluid(24, 120) fluid(80, 0);
+    padding-inline: fluid(16, 80) fluid(16, 0);
     background: rgba(253, 248, 243, 1);
-    border-bottom: 1px solid var(--color-black);
+    border-block-end: 1px solid var(--color-black);
     overflow: hidden;
 
     @include media.L {
-        padding: var(--size_48);
-        height: 35rem;
+        height: fluid(560, 720, 1024, 1440);
+        padding-block: var(--size_48);
+        padding-inline: var(--size_48);
     }
 
     @include media.XL {
-        height: 45rem;
-        padding: 7.5rem 0 0 5rem;
+        padding-block: 7.5rem 0;
+        padding-inline: 5rem 0;
     }
 
-   &__image-wrap {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-
-    @include media.L{
-        height: 38.125rem;
-    }
-
-    @include media.XL{
-        height: 100%;
-    }
-}
-
-&__image {
-    position: absolute;
-    top: 21.875rem;
-    inset-inline-start: 50%;
-    width: 190%;
-    max-width: none;
-    height: auto;
-    transform: translate(-50%, -50%);
-    object-fit: contain;
-
-    @include media.L {
-        position: static;
-        inset-inline-start: auto;
-        transform: none;
-        width: 100%;
-        height: 100%;
-        object-position: right center;
-    }
-
-    @include media.XL {
+    &__image-wrap {
         position: absolute;
-        inset-inline-start: auto;
-        inset-inline-end: 0;
-        top: 0;
-        transform: none;
-        width: auto;
-        max-width: 100%;
-        height: 100%;
-        
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+
+        @include media.L {
+            height: 38.125rem;
+        }
+
+        @include media.XL {
+            height: 100%;
+        }
     }
-}
+
+    &__image {
+        position: absolute;
+        inset-block-start: 21.875rem;
+        inset-inline-start: 50%;
+        width: 190%;
+        max-width: none;
+        height: auto;
+        transform: translate(-50%, -50%);
+        object-fit: contain;
+
+        @include media.L {
+            position: static;
+            inset-inline-start: auto;
+            transform: none;
+            width: 100%;
+            height: 100%;
+            object-position: right center;
+        }
+
+        @include media.XL {
+            position: absolute;
+            inset-inline-end: 0;
+            inset-block-start: 0;
+            width: auto;
+            max-width: 100%;
+        }
+    }
 
     .breadcrumbs {
         position: relative;
         z-index: 1;
-        margin-top: 4.375rem;
+        margin-block-start: fluid(70, 95);
         color: var(--color-text-additional);
-
-        @include media.L {
-            margin-top: 5.9375rem;
-            font-size: var(--size_16);
-        }
     }
 
     &__body {
@@ -86,31 +79,25 @@
         flex-direction: column;
         align-items: flex-start;
         gap: var(--size_8);
-        margin-top: 10.625rem;
+        margin-block-start: 10.625rem;
 
         .button {
             align-self: stretch;
             justify-content: center;
-            margin-top: 2.5rem;
+            margin-block-start: fluid(40, 35);
 
             @include media.L {
                 align-self: flex-start;
-                margin-top: 1.875rem;
                 width: 16.25rem;
-            }
-
-            @include media.XL {
-                margin-top: 2.1875rem;
             }
         }
 
         @include media.L {
-            margin-top: var(--size_32);
+            margin-block-start: fluid(32, 48, 1024, 1440);
             max-width: 50%;
         }
 
         @include media.XL {
-            margin-top: var(--size_48);
             max-width: 35%;
         }
     }
@@ -118,27 +105,19 @@
     &__title {
         position: relative;
         color: var(--color-black);
-        font-size: var(--size_40);
+        font-size: fluid(40, 72);
         font-weight: 950;
         text-transform: uppercase;
         line-height: normal;
-
-        @include media.L {
-            font-size: var(--size_56);
-        }
-
-        @include media.XL {
-            font-size: 4.5rem;
-        }
     }
 
     &__title-decor {
         display: none;
         position: absolute;
-        top: -2.5rem;
+        inset-block-start: -2.5rem;
         inset-inline-end: -5rem;
-        width: 4.0625rem;
-        height: 4.4375rem;
+        width: fluid(65, 75, 1024, 1440);
+        height: fluid(71, 81, 1024, 1440);
         transform: rotate(100deg);
         color: var(--color-black);
         pointer-events: none;
@@ -148,22 +127,15 @@
         }
 
         @include media.XL {
-            top: -1.875rem;
-            inset-inline-end: -5rem;
-            width: 4.6875rem;
-            height: 5.0625rem;
+            inset-block-start: -1.875rem;
         }
     }
 
     &__text {
         color: var(--color-black);
-        font-size: var(--size_16);
+        font-size: fluid(16, 18);
         font-weight: 500;
         line-height: 1.4;
         width: 70%;
-
-        @include media.XL {
-            font-size: var(--size_18);
-        }
     }
 }

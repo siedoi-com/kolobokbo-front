@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .about-team {
     &__slide {
@@ -24,10 +25,6 @@
         @include media.L {
             justify-content: center;
         }
-
-        @include media.XL {
-            justify-content: center;
-        }
     }
 
     &__image {
@@ -37,11 +34,7 @@
     }
 
     .slider-controls {
-        margin-top: var(--size_24);
-
-        @include media.L {
-            margin-top: var(--size_32);
-        }
+        margin-block-start: fluid(24, 32);
     }
 
     .embla__viewport {

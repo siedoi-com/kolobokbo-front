@@ -2,18 +2,16 @@
 
 Guide for **Claude Code / Claude CLI**. Execute this as **one dedicated PART**. Do not mix with page pixel-pass PARTs unless the user says so.
 
+> **Status (rules alignment PART 0+):** rem base is `1rem = 16px`. Gutters are continuous `fluid(16, 80)` via `--container-gutter` (aliases `--layout-gutter`). Outer cap `--container-max: 90rem` (1440). See `docs/RULES-ALIGNMENT.md` and `.cursorrules` Project rules. Prefer `padding-inline: var(--container-gutter)` / `.container` over stepped 16/48/80 media jumps.
+
 ## Verdict (why this exists)
 
 **Using only per-section paddings is not ideal for this project.**
 
 Today:
 
-- Global `.container` (`src/assets/scss/components/_container.scss`) is almost unused.
-- Most sections invent `section__container` with duplicated horizontal gutters:
-  - mobile ≈ `var(--size_16)`
-  - tablet `L` ≈ `var(--size_48)`
-  - desktop `XL` ≈ `var(--size_80)`
-- Vertical padding stays section-specific (good).
+- Global `.container` (`src/assets/scss/components/_container.scss`) uses `--container-max` + `--container-gutter`.
+- Prefer composing `.container` + `section__container` for vertical rhythm only.
 - Some sections **must** break the grid (full-bleed heroes, edge sliders, overflowing category scrollers).
 
 **Goal:** one shared horizontal rhythm + explicit exceptions. Not “wrap every section in `.container` blindly”.
@@ -44,37 +42,23 @@ When done: short report + DoD checklist.
 
 ## Target system
 
-### 1. Gutter tokens (`_vars.scss`)
-
-Add (names may be adjusted, but keep one clear set):
+### 1. Gutter tokens (`_vars.scss`) — current
 
 ```scss
---layout-gutter: var(--size_16);          // mobile
---layout-max: 144rem;                     // optional cap used by some sections already
+--container-max: 90rem;                 // 1440 outer cap
+--container-gutter: #{fluid(16, 80)};   // continuous 16→80
+--layout-gutter: var(--container-gutter);
+--layout-max: var(--container-max);
 ```
-
-And via media mixins / or CSS cascading:
-
-```scss
-// after L
---layout-gutter: var(--size_48);
-
-// after XL
---layout-gutter: var(--size_80);
-```
-
-(Implement tokens the same way other project tokens are applied — `:root` + breakpoint overrides in `_base.scss` or `_container.scss`.)
 
 ### 2. Shared container class
-
-Replace / rewrite `.container` so it matches Figma gutters (rem), not the old unused vw model:
 
 ```scss
 .container {
   width: 100%;
-  max-width: var(--layout-max);
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--layout-gutter);
+  padding-inline: var(--container-gutter);
 }
 ```
 
@@ -99,20 +83,15 @@ Optional modifiers (only if needed):
 **SCSS pattern:**
 
 - Horizontal inset → comes from `.container` (`padding-inline`).
-- Vertical rhythm → stays on `section` or `section__container` (`padding-block` / `padding-top` / `padding-bottom` only).
-- Remove duplicated `padding-inline` / left-right padding that only repeated the global gutter.
+- Vertical rhythm → stays on `section` or `section__container` (`padding-block` only; use `fluid()` when mobile≠desktop).
+- Remove duplicated `padding-inline` that only repeated the global gutter.
 
 Example:
 
 ```scss
 .faq {
   &__container {
-    // was: padding: 4.8rem 1.6rem 4.2rem;
-    padding-block: var(--size_48) var(--size_42);
-
-    @include media.L {
-      padding-block: var(--size_64);
-    }
+    padding-block: fluid(48, 64);
   }
 }
 ```

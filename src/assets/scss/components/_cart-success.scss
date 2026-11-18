@@ -19,7 +19,7 @@
 
 .cart-success {
     position: fixed;
-    top: 0;
+    inset-block-start: 0;
     inset-inline-end: 0;
     height: 100%;
     width: 100%;
@@ -51,13 +51,14 @@
         z-index: 1;
         display: flex;
         flex-direction: column;
-        padding: var(--size_24) var(--size_24) var(--size_48) var(--size_24);
+        padding-block: var(--size_24) var(--size_48);
+        padding-inline: var(--size_24);
         height: 100%;
 
         @include media.L {
             flex-direction: row;
             gap: var(--size_32);
-            padding: var(--size_32) var(--size_32);
+            padding: var(--size_32);
         }
     }
 
@@ -72,7 +73,7 @@
 
         @include media.L {
             position: absolute;
-            top: var(--size_18);
+            inset-block-start: var(--size_18);
             inset-inline-end: var(--size_20);
             z-index: 2;
         }
@@ -95,7 +96,7 @@
             align-self: flex-end;
             flex-shrink: 0;
             margin-inline-start: -3.125rem;
-            margin-bottom: 2.5rem;
+            margin-block-end: 2.5rem;
         }
     }
 
@@ -117,7 +118,7 @@
         font-size: var(--size_18);
         font-weight: 800;
         text-transform: uppercase;
-        margin-top: var(--size_32);
+        margin-block-start: var(--size_32);
         display: inline-block;
     }
 
@@ -132,12 +133,13 @@
         flex-wrap: wrap;
         align-items: center;
         gap: var(--size_16);
-        margin: var(--size_24) 0;
-        padding: 0.75rem 0.75rem 0;
-        border-bottom: 1px solid var(--color-gray-400);
+        margin-block: var(--size_24);
+        padding-block: 0.75rem 0;
+        padding-inline: 0.75rem;
+        border-block-end: 1px solid var(--color-gray-400);
 
         @include media.L {
-            margin: var(--size_12) 0;
+            margin-block: var(--size_12);
             gap: var(--size_8);
         }
     }
@@ -149,7 +151,7 @@
         flex-shrink: 0;
 
         @include media.L {
-            margin-top: 0.625rem;
+            margin-block-start: 0.625rem;
         }
     }
 
@@ -161,7 +163,8 @@
         flex: 1 0 0;
 
         @include media.L {
-            padding: 0 0.625rem 0.625rem 1.25rem;
+            padding-block: 0 0.625rem;
+            padding-inline: 1.25rem 0.625rem;
         }
     }
 
@@ -170,12 +173,12 @@
         align-items: center;
         justify-content: space-between;
         flex-basis: 100%;
-        margin-top: var(--size_22);
-        padding-bottom: var(--size_16);
+        margin-block-start: var(--size_22);
+        padding-block-end: var(--size_16);
 
         @include media.L {
             margin: 0;
-            padding-bottom: var(--size_12);
+            padding-block-end: var(--size_12);
         }
     }
 
@@ -196,11 +199,11 @@
     }
 
     &__cta {
-        margin-top: var(--size_24);
+        margin-block-start: var(--size_24);
         width: 100%;
 
         @include media.L {
-            margin-top: 2.5rem;
+            margin-block-start: 2.5rem;
         }
     }
 
@@ -209,7 +212,7 @@
         flex-direction: column;
         align-items: center;
         align-self: center;
-        margin-top: var(--size_40);
+        margin-block-start: var(--size_40);
         text-align: center;
         color: var(--color-black);
         font-size: var(--size_14);
@@ -226,7 +229,7 @@
         width: 100%;
         height: 0.3125rem;
         color: var(--color-accent);
-        margin-top: 0.125rem;
+        margin-block-start: 0.125rem;
         transition: var(--transition);
     }
 
@@ -236,14 +239,14 @@
         pointer-events: none;
 
         &--yellow {
-            top: -8.75rem;
+            inset-block-start: -8.75rem;
             inset-inline-start: -10.625rem;
             width: 21.5625rem;
             height: 15.3125rem;
             color: var(--color-accent);
 
             @include media.L {
-                top: -10.625rem;
+                inset-block-start: -10.625rem;
                 inset-inline-start: -13.75rem;
                 width: 25.9375rem;
                 height: 19.0625rem;
@@ -251,14 +254,14 @@
         }
 
         &--green {
-            bottom: -1.25rem;
+            inset-block-end: -1.25rem;
             inset-inline-start: -3.75rem;
             width: 10.3125rem;
             height: 7.875rem;
             color: var(--color-blob-vegan);
 
             @include media.L {
-                bottom: -3.75rem;
+                inset-block-end: -3.75rem;
                 inset-inline-start: -4.375rem;
                 width: 14.6875rem;
                 height: 11rem;
@@ -266,14 +269,14 @@
         }
 
         &--pink {
-            bottom: 13.125rem;
+            inset-block-end: 13.125rem;
             inset-inline-end: -8.75rem;
             width: 12.5625rem;
             height: 9.5625rem;
             color: var(--color-secondary-accent);
 
             @include media.L {
-                bottom: -11.875rem;
+                inset-block-end: -11.875rem;
                 inset-inline-end: -10rem;
                 width: 19.4375rem;
                 height: 17.0625rem;

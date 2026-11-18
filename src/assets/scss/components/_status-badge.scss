@@ -1,24 +1,15 @@
-@use "../global/media";
+@use "../global/functions" as *;
 .status-badge {
     display: inline-flex;
     align-items: center;
     gap: var(--size_8);
-    padding: var(--size_8) var(--size_16);
+    padding-block: var(--size_8);
+    padding-inline: var(--size_16);
     border-radius: var(--size_24);
-    font-size: var(--size_16);
+    font-size: fluid(16, 20);
     font-weight: 600;
     color: var(--color-black);
-    width: 8.0625rem;
-
-    @include media.L{
-            font-size: var(--size_18);
-            width: 8.6875rem;
-        }
-
-             @include media.XL{
-            font-size: var(--size_20);
-            width: 9.5rem;
-        }
+    width: fluid(129, 152);
 
     &__dot {
         width: 0.75rem;

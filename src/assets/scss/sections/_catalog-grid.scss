@@ -1,15 +1,9 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .catalog-grid {
-    padding: var(--size_20) var(--size_16);
-
-    @include media.L {
-        padding: var(--size_52) var(--size_48);
-    }
-
-    @include media.XL {
-        padding: var(--size_82) var(--size_80);
-    }
+    padding-block: fluid(20, 82);
+    padding-inline: fluid(16, 80);
 
     &__toolbar {
         display: flex;
@@ -17,11 +11,7 @@
         align-items: center;
         justify-content: space-between;
         gap: var(--size_16);
-        margin-bottom: var(--size_24);
-
-        @include media.L {
-            margin-bottom: var(--size_32);
-        }
+        margin-block-end: fluid(24, 32);
     }
 
     &__items {
@@ -31,7 +21,7 @@
 
         @include media.L {
             grid-template-columns: repeat(2, 1fr);
-            margin-top: var(--size_48);
+            margin-block-start: var(--size_48);
         }
 
         @include media.XL {
@@ -42,10 +32,6 @@
     &__load-more {
         display: flex;
         justify-content: center;
-        margin-top: var(--size_24);
-
-        @include media.L {
-            margin-top: var(--size_48);
-        }
+        margin-block-start: fluid(24, 48);
     }
 }

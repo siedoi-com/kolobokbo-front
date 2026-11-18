@@ -1,4 +1,5 @@
 @use "../global/media";
+@use "../global/functions" as *;
 
 .field {
     display: flex;
@@ -14,11 +15,7 @@
 
     &__label {
         color: var(--color-black);
-        font-size: var(--size_16);
-         
-        @include media.XL{
-            font-size: var(--size_18);
-         }
+        font-size: fluid(16, 18);
     }
 
     &--end {
@@ -27,11 +24,7 @@
         @include media.L {
             align-items: center;
             justify-content: flex-end;
-            gap: var(--size_10);
-        }
-
-        @include media.XL{
-            gap: var(--size_16);
+            gap: fluid(10, 16, 1024, 1440);
         }
     }
 }

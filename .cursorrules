@@ -49,9 +49,11 @@ Stack: SCSS / BEM.
 # Project rules
 
 - Stack: Vite multi-page, HTML + SCSS (BEM) + vanilla JS. Entry: `src/`, styles `src/assets/scss/`, helpers `global/_functions.scss` (`fluid()`, `to-rem()`), breakpoints `global/_media.scss`.
-- Rem base: `1rem = 16px` (no `62.5%` on `html`). Legacy `--size_*` tokens kept during migration (`docs/RULES-ALIGNMENT.md`).
+- Rem base: `1rem = 16px` (no `62.5%` on `html`). Legacy `--size_*` kept as static px-named tokens; new sizes use `fluid(min, max)` or `fluid(min, max, 1024, 1440)` for L-only ranges.
 - Container override (Figma): `--container-max: 90rem` (1440 outer), `--container-gutter: fluid(16, 80)` — not the default 1380 / 16→30. Aliases: `--layout-max`, `--layout-gutter`.
-- Breakpoints: prefer `@include media.media("lg")` etc.; legacy `media.L` / `media.XL` = `lg` / `2xl`.
+- Breakpoints: prefer `@include media.media("lg")` etc.; legacy `media.L` / `media.XL` = `lg` / `2xl`. `@media` only for layout (flex/grid/show-hide), not font/padding/gap jumps.
+- Logical properties only (`margin-inline`, `padding-block`, `inset-block-start`, …).
 - Font: Onest self-hosted woff2 → `--font-main`.
-- Commands: `npm run dev` / `npm run build`. Alignment progress: `docs/RULES-ALIGNMENT.md`.
+- Commands: `npm run dev` / `npm run build`. Alignment checklist: `docs/RULES-ALIGNMENT.md` (PART 0–4 done).
+- Deferred: tag selectors in `header-menu` / some WYSIWYG wrappers until HTML gets `__item`/`__link` classes.
 
