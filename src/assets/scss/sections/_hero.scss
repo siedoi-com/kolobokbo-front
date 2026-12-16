@@ -108,12 +108,12 @@
     &__image-pic {
         width: 100%;
         height: 30rem;
-        object-fit: cover;
-        object-position: left 0 bottom 2.5rem;
+        // Brand pack-shots (Kolobok Bo) — show full product, don't crop like lifestyle stock
+        object-fit: contain;
+        object-position: center;
         display: block;
 
         @include media.L {
-            object-position: center;
             height: fluid(470, 550, 1024, 1440);
         }
     }
